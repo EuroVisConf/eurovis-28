@@ -40,7 +40,7 @@ jobs:
         env:
           PLAYWRIGHT_BASE_URL: http://127.0.0.1:4321/eurovis-test/
           BASE_PATH: /eurovis-test/
-      - uses: actions/upload-artifact@v5
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: failed-production-build
