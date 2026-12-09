@@ -1,0 +1,15 @@
+---
+import { buildProgram } from '../../lib/visualizations/program';
+interface Props { sessions: Parameters<typeof buildProgram>[0]; contributions: Parameters<typeof buildProgram>[1]; timezone: string }
+const { sessions, contributions, timezone } = Astro.props as Props;
+const days = buildProgram(sessions, contributions, timezone);
+const time = (value: string) => new Intl.DateTimeFormat('en-GB', { hour: '2-digit', minute: '2-digit', timeZone: timezone }).format(new Date(value));
+---
+<div class="program-overview">
+  <div class="day-tabs" role="list" aria-label="Program days">{days.map((day) => <a href={`#day-${day.id}`}>{day.label}</a>)}</div>
+  {days.map((day) => <section id={`day-${day.id}`}><h2>{day.label}</h2><div class="sessions">{day.sessions.map((session) => <article><div class="session-time"><time datetime={session.start}>{time(session.start)}</time><span>–</span><time datetime={session.end}>{time(session.end)}</time></div><div><span class="kind">{session.kind}</span><h3>{session.title}</h3><p>{session.room}</p>{session.resolvedContributions.map((contribution) => <div class="contribution"><strong>{contribution.title}</strong><span>{contribution.authors.join(', ')}</span></div>)}</div></article>)}</div></section>)}
+</div>
+<style>
+  .day-tabs{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:2rem}.day-tabs a{padding:.7rem;border:1px solid var(--color-brand);font-weight:800}section{scroll-margin-top:6rem;margin-block:3rem}.sessions{border-top:2px solid var(--color-ink)}article{display:grid;grid-template-columns:10rem 1fr;gap:1.5rem;padding:1.2rem 0;border-bottom:1px solid var(--color-line)}.session-time{display:flex;gap:.35rem;font-variant-numeric:tabular-nums}.kind{color:var(--color-brand);font-size:.75rem;font-weight:800}h3{margin:.2rem 0;font-size:1.35rem}p{margin:0;color:var(--color-muted)}.contribution{display:grid;margin-top:.7rem;padding:.7rem;border-left:3px solid var(--color-focus);background:var(--color-surface-muted)}.contribution span{color:var(--color-muted);font-size:.9rem}@media(max-width:600px){article{grid-template-columns:1fr;gap:.4rem}}
+</style>
+

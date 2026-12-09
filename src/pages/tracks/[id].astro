@@ -1,0 +1,15 @@
+---
+import { getCollection, render } from 'astro:content';
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import { visibleEntries } from '../../lib/queries';
+import { pathFor } from '../../lib/paths';
+import EditionStatusPill from '../../components/content/EditionStatusPill.astro';
+export async function getStaticPaths() {
+  return visibleEntries(await getCollection('tracks')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<ContentLayout {...entry.data}><Fragment slot="aside"><EditionStatusPill status={entry.data.editionStatus} year={entry.data.editionYear} /><p class="status-copy">{entry.data.editionStatus === 'reference' ? `Planning context from EuroVis ${entry.data.editionYear}; verify against the current call before submitting.` : `Confirmed information for EuroVis ${entry.data.editionYear}.`}</p><p><a href={entry.data.provenanceUrl}>View source ↗</a></p><h2>Format</h2><dl><dt>Contribution</dt><dd>{entry.data.contributionType}</dd><dt>Length</dt><dd>{entry.data.limit??'Not specified'}</dd><dt>Review</dt><dd>{entry.data.reviewModel}</dd></dl><a href={pathFor(`/calls/${entry.data.call}/`)}>Read the call</a></Fragment><Content /></ContentLayout>
+<style>.status-copy{max-width:28ch;color:var(--color-muted);font-size:.82rem}dt{color:var(--color-muted);font-size:.78rem;font-weight:800}dd{margin:0 0 1rem}</style>
+

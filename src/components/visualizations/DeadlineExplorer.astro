@@ -1,0 +1,44 @@
+---
+import { buildTimeline } from '../../lib/visualizations/timeline';
+import { formatConferenceDate } from '../../lib/dates';
+const { calls } = Astro.props;
+const model = buildTimeline(calls, new Date());
+---
+<div class="deadline-explorer" data-deadline-explorer>
+  <div class="filters" aria-label="Filter deadlines"><button class="active" type="button" data-filter="all" aria-pressed="true">All tracks</button>{model.lanes.map((lane) => <button type="button" data-filter={lane.id} aria-pressed="false">{lane.title}</button>)}</div>
+  <div class="filters status-filters" aria-label="Filter by publication status"><button class="active" type="button" data-status="all" aria-pressed="true">All statuses</button><button type="button" data-status="published" aria-pressed="false">Published</button><button type="button" data-status="reference" aria-pressed="false">Planning references</button></div>
+  <p class="result-count" aria-live="polite">Showing {model.marks.length} milestones across {model.lanes.length} tracks</p>
+  <div class="timeline" aria-label="Deadline timeline">
+    <div class="timeline-axis" aria-hidden="true">{model.ticks.map((tick) => <span>{tick.label}</span>)}</div>
+    {model.lanes.map((lane) => <div class="lane" data-lane={lane.id}><strong>{lane.title}</strong><div class="plot">{model.marks.filter((mark) => mark.track === lane.id).map((mark) => <a class:list={['mark', mark.kind, { past: mark.isPast }]} style={`--at:${mark.position}%`} data-track={mark.track} data-mark-status={mark.status} href={`#${mark.id}`} aria-label={`${mark.label}, ${formatConferenceDate(mark.at)}, ${mark.status}${mark.referenceYear ? ` from ${mark.referenceYear}` : ''}`}><span>{mark.label}</span></a>)}</div></div>)}
+  </div>
+  <div class="exact-list"><h2>Exact dates</h2>{model.lanes.map((lane) => <section data-list={lane.id}><h3>{lane.title}</h3><ol>{model.marks.filter((mark) => mark.track===lane.id).map((mark) => <li id={mark.id} data-item-status={mark.status}><time datetime={mark.at}>{formatConferenceDate(mark.at)}</time><span><strong>{mark.label}</strong><small>{mark.status === 'reference' ? `Planning reference from ${mark.referenceYear}` : 'Published'} · {mark.kind.replace('-', ' ')} · 23:59 AoE</small></span><a href={mark.provenanceUrl}>Source ↗</a></li>)}</ol></section>)}</div>
+  <div class="no-results" hidden><strong>No milestones match this view.</strong><button type="button" data-reset>Show all tracks</button></div>
+</div>
+<style>
+  .filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}.filters button,.no-results button{min-height:2.75rem;padding:.5rem .8rem;border:1px solid var(--color-brand);color:var(--color-brand);background:white;cursor:pointer}.filters button.active{color:white;background:var(--color-brand)}.result-count{color:var(--color-muted);font-size:.85rem}.timeline{border:1px solid var(--color-line);background:white;box-shadow:var(--shadow)}.timeline-axis{display:grid;grid-template-columns:repeat(4,1fr);padding:.65rem 1rem .65rem 12rem;border-bottom:1px solid var(--color-line);color:var(--color-muted);font-size:.75rem}.lane{display:grid;grid-template-columns:11rem 1fr;min-height:5.2rem;border-bottom:1px solid var(--color-line)}.lane>strong{display:flex;align-items:center;padding:1rem;border-right:1px solid var(--color-line)}.plot{position:relative;margin:0 1rem}.plot::before{position:absolute;top:50%;right:0;left:0;height:2px;background:var(--color-line);content:''}.mark{position:absolute;top:50%;left:var(--at);width:1.15rem;height:1.15rem;border:3px solid white;border-radius:50%;background:var(--color-signal);box-shadow:0 0 0 1px var(--color-signal);transform:translate(-50%,-50%)}.mark.notification{background:var(--color-focus);box-shadow:0 0 0 1px var(--color-focus)}.mark.past{filter:grayscale(1);opacity:.55}.mark span{position:absolute;bottom:1.4rem;left:50%;width:max-content;max-width:8rem;padding:.25rem;color:var(--color-ink);background:white;font-size:.68rem;font-weight:700;opacity:0;transform:translateX(-50%)}.mark:hover span,.mark:focus span{opacity:1}.exact-list{margin-top:3rem}.exact-list section{margin-block:2rem}.exact-list ol{padding:0;list-style:none;border-top:1px solid var(--color-line)}.exact-list li{display:grid;grid-template-columns:10rem 1fr auto;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--color-line)}.exact-list li span{display:grid}.exact-list small{color:var(--color-muted)}.no-results{margin-top:1rem;padding:1rem;background:#fff7e8}.no-results strong{margin-right:1rem}@media(max-width:720px){.timeline-axis{display:none}.timeline{border:0;box-shadow:none}.lane{display:block;margin-block:1.5rem;border:1px solid var(--color-line)}.lane>strong{border:0;border-bottom:1px solid var(--color-line)}.plot{display:grid;gap:0;margin:0;padding:0 1rem}.plot::before{top:0;bottom:0;left:1.55rem;width:2px;height:auto}.mark{position:relative;top:auto;left:auto!important;display:block;width:auto;height:auto;min-height:3.2rem;padding:.8rem 0 .8rem 2rem;border:0;border-radius:0;background:transparent!important;box-shadow:none!important;transform:none}.mark::before{position:absolute;z-index:1;top:1.35rem;left:.1rem;width:.9rem;height:.9rem;border:3px solid white;border-radius:50%;background:var(--color-signal);box-shadow:0 0 0 1px var(--color-signal);content:''}.mark span{position:static;display:block;max-width:none;padding:0;background:transparent;font-size:.85rem;opacity:1;transform:none}.exact-list li{grid-template-columns:1fr auto}.exact-list time{grid-column:1/-1}}
+  .timeline{border-top:2px solid var(--color-brand);border-right:0;border-bottom:1px solid var(--color-line);border-left:0;box-shadow:none}.no-results{background:var(--color-surface-muted)}
+</style>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-deadline-explorer]').forEach((explorer) => {
+    const buttons = [...explorer.querySelectorAll<HTMLButtonElement>('[data-filter]')];
+    const statusButtons = [...explorer.querySelectorAll<HTMLButtonElement>('[data-status]')];
+    let track = 'all';
+    let status = 'all';
+    const apply = () => {
+      explorer.querySelectorAll<HTMLElement>('[data-lane],[data-list]').forEach((item) => { item.hidden = track !== 'all' && (item.dataset.lane ?? item.dataset.list) !== track; });
+      explorer.querySelectorAll<HTMLElement>('[data-mark-status],[data-item-status]').forEach((item) => { item.hidden = status !== 'all' && (item.dataset.markStatus ?? item.dataset.itemStatus) !== status; });
+      buttons.forEach((button) => { const active = button.dataset.filter === track; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); });
+      statusButtons.forEach((button) => { const active = button.dataset.status === status; button.classList.toggle('active', active); button.setAttribute('aria-pressed', String(active)); });
+      const marks = [...explorer.querySelectorAll<HTMLElement>('.mark')].filter((mark) => !mark.hidden && !mark.closest('[hidden]')).length;
+      const count = explorer.querySelector<HTMLElement>('.result-count');
+      const empty = explorer.querySelector<HTMLElement>('.no-results');
+      if (count) count.textContent = `Showing ${marks} milestones`;
+      if (empty) empty.hidden = marks > 0;
+    };
+    buttons.forEach((button) => button.addEventListener('click', () => { track = button.dataset.filter ?? 'all'; apply(); }));
+    statusButtons.forEach((button) => button.addEventListener('click', () => { status = button.dataset.status ?? 'all'; apply(); }));
+    explorer.querySelector('[data-reset]')?.addEventListener('click', () => { track = 'all'; status = 'all'; apply(); });
+  });
+</script>
+

@@ -1,0 +1,18 @@
+---
+interface Props {
+  status: 'current' | 'reference';
+  year: number;
+}
+
+const { status, year } = Astro.props;
+const label = String(year);
+const description = status === 'current'
+  ? `Confirmed information for EuroVis ${year}`
+  : `Planning reference from EuroVis ${year}; not a current call`;
+---
+
+<span class:list={['edition-pill', status]} title={description} aria-label={description}>{label}</span>
+
+<style>
+  .edition-pill{display:inline-flex;align-items:center;width:max-content;padding:.18rem .48rem;border:1px solid currentColor;border-radius:999px;font-size:.68rem;font-weight:800;line-height:1.2;white-space:nowrap}.current{color:var(--color-brand);background:color-mix(in srgb,var(--color-brand) 8%,var(--color-paper))}.reference{color:var(--color-ink);border-color:var(--color-signal);background:color-mix(in srgb,var(--color-signal) 10%,var(--color-paper))}
+</style>

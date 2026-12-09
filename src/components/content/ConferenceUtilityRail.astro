@@ -1,0 +1,19 @@
+---
+import { conference } from '../../data/conference';
+import { assetPath, pathFor } from '../../lib/paths';
+import { conferenceDateLabel, formatConferenceDate } from '../../lib/dates';
+import type { HomeStatus } from '../../lib/home';
+
+const { status } = Astro.props as { status: HomeStatus };
+---
+
+<aside class="utility-rail" aria-label="Conference essentials">
+  <div><span>When</span><strong>{conferenceDateLabel(conference)}</strong></div>
+  <div><span>Where</span><strong>{conference.city}, {conference.country}</strong></div>
+  <div><span>{status.kind === 'deadline' ? 'Next deadline' : 'Submissions'}</span><strong>{status.label}</strong>{status.kind === 'deadline' && <time datetime={status.at}>{formatConferenceDate(status.at)} · 23:59 AoE</time>}</div>
+  <nav aria-label="Conference utility links"><a href={pathFor('/submit/important-dates/')}>Important dates</a><a href={pathFor('/news/')}>Latest news</a><a href={assetPath('/assets/downloads/eurovis-template.zip')} download>Download website template (.zip)</a></nav>
+</aside>
+
+<style>
+  .utility-rail{display:grid;border-top:2px solid var(--color-brand)}.utility-rail>div{display:grid;gap:.15rem;padding:.8rem 0;border-bottom:1px solid var(--color-line)}span{color:var(--color-muted);font-size:.72rem;font-weight:700}strong{font-family:var(--font-display);font-size:1.05rem;font-weight:600}time{font-size:.78rem}nav{display:grid;padding-top:.75rem}nav a{padding:.35rem 0;font-size:.82rem;font-weight:700}
+</style>

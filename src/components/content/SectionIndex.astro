@@ -1,0 +1,16 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { pathFor } from '../../lib/paths';
+interface Item { title: string; href: string; description: string }
+interface Props { kicker: string; title: string; summary: string; items?: Item[] }
+const { kicker, title, summary, items = [] } = Astro.props as Props;
+---
+<BaseLayout {title} description={summary}>
+  <header class="section-hero"><div class="shell"><p>{kicker}</p><h1>{title}</h1><div class="summary">{summary}</div></div></header>
+  <section class="section-links shell" aria-label={`${title} sections`}>{items.map((item) => <a href={pathFor(item.href)}><div><strong>{item.title}</strong><p>{item.description}</p></div></a>)}</section>
+  <div class="shell extra"><slot /></div>
+</BaseLayout>
+<style>
+  .section-hero{padding-block:clamp(2rem,5vw,3.6rem);border-bottom:1px solid var(--color-line);background:var(--color-surface-muted)}.section-hero>div{display:grid;grid-template-columns:minmax(10rem,.35fr) 1fr;gap:.3rem 2rem}.section-hero p{grid-row:1/3;margin:.2rem 0;color:var(--color-brand);font-size:.78rem;font-weight:700}.section-hero h1{margin:0;font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:600;letter-spacing:-.035em;line-height:.95}.summary{max-width:58ch;margin-top:.5rem;font-size:1.08rem}.section-links{display:grid;grid-template-columns:repeat(2,1fr);gap:0 3rem;padding-block:2.5rem}.section-links a{display:block;padding:1rem .25rem;border-top:1px solid var(--color-line);color:var(--color-ink);text-decoration:none}.section-links a:hover{border-color:var(--color-signal);background:var(--color-surface-muted)}.section-links strong{font-family:var(--font-display);font-size:1.1rem;font-weight:600}.section-links p{margin:.2rem 0;color:var(--color-muted);font-size:.88rem}.extra{padding-bottom:3rem}@media(max-width:650px){.section-hero>div,.section-links{grid-template-columns:1fr}.section-hero p{grid-row:auto}.section-links{padding-block:2rem}}
+</style>
+

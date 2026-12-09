@@ -1,0 +1,9 @@
+export default {
+  config: {
+    MD013: false,
+    MD024: { siblings_only: true },
+    MD033: false,
+  },
+  globs: ['**/*.md', '!node_modules', '!dist'],
+};
+

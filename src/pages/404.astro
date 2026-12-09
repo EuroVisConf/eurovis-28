@@ -1,0 +1,15 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { pathFor } from '../lib/paths';
+---
+
+<BaseLayout title="Page not found">
+  <section class="not-found shell">
+    <div class="lost-plot" aria-hidden="true"><i></i><i></i><i></i><b>?</b></div>
+    <div><p>Error 404</p><h1>This point isn’t in the dataset.</h1><p>The page may have moved, or its conference content may not be published yet.</p><nav aria-label="Useful destinations"><a href={pathFor('/')}>Home</a><a href={pathFor('/calls/')}>Calls</a><a href={pathFor('/submit/important-dates/')}>Important dates</a><a href={pathFor('/program/')}>Program</a></nav></div>
+  </section>
+</BaseLayout>
+
+<style>
+  .not-found{display:grid;grid-template-columns:minmax(10rem,.45fr) 1fr;align-items:center;gap:clamp(2rem,7vw,6rem);min-height:55vh;padding-block:3rem}.lost-plot{position:relative;max-width:18rem;aspect-ratio:1.25;border-bottom:2px solid var(--color-brand);border-left:2px solid var(--color-brand)}.lost-plot i{position:absolute;width:.75rem;height:.75rem;border-radius:50%;background:var(--color-brand)}.lost-plot i:nth-child(1){left:15%;bottom:20%}.lost-plot i:nth-child(2){left:45%;bottom:55%;background:var(--color-focus)}.lost-plot i:nth-child(3){left:75%;bottom:32%}.lost-plot b{position:absolute;top:6%;right:7%;color:var(--color-signal);font-family:var(--font-display);font-size:4rem}h1{max-width:16ch;margin:.35rem 0;font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:600;line-height:.95}nav{display:flex;flex-wrap:wrap;gap:1rem;margin-top:1.5rem}@media(max-width:650px){.not-found{grid-template-columns:1fr}.lost-plot{width:12rem}}
+</style>

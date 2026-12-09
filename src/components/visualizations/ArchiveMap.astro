@@ -1,0 +1,49 @@
+---
+import { conferenceEditions } from '../../data/archive';
+import { archiveMapFrame, archiveTooltip, buildArchiveLandPaths, groupEditionHosts } from '../../lib/archive';
+
+const hosts = groupEditionHosts(conferenceEditions);
+const landPaths = buildArchiveLandPaths();
+const yearLabel = (years: number[]) => years.length === 1 ? String(years[0]) : `${years.slice(0, -1).join(', ')} and ${years.at(-1)}`;
+const tooltipVisibilityRules = hosts.map(({ key }) => `.map-plot:has(.marker-link[data-host="${key}"]:is(:hover,:focus)) .marker-tooltip[data-host="${key}"]{opacity:1}`).join('');
+---
+
+<figure class="archive-map">
+  <div class="map-heading"><div><h2>EuroVis across Europe</h2><p>A schematic view of host cities from 1990 to 2027.</p></div><div class="legend"><span><i></i>One edition</span><span><i class="repeat"></i>Repeat host</span></div></div>
+  <div class="map-stage">
+  <svg class="map-plot" viewBox={archiveMapFrame.viewBox} role="group" aria-labelledby="map-title map-desc">
+    <title id="map-title">EuroVis host cities across Europe</title>
+    <desc id="map-desc">Select a city marker to move to its newest edition in the chronological archive.</desc>
+    <rect x={archiveMapFrame.left} y={archiveMapFrame.top} width={archiveMapFrame.right - archiveMapFrame.left} height={archiveMapFrame.bottom - archiveMapFrame.top} class="sea" />
+    <g class="grid" aria-hidden="true"><path d="M92 53H668M92 143H668M92 233H668M92 323H668M92 413H668M238.3 17V503M332.8 17V503M427.2 17V503M521.7 17V503" /></g>
+    <g class="land" aria-hidden="true">{landPaths.map((path) => <path class="land-shape" d={path} />)}</g>
+    <g class="markers">
+      {hosts.map((host) => <a class="marker-link" data-host={host.key} href={`#${host.targetId}`} aria-label={`${host.city} hosted ${yearLabel(host.years)} in ${host.country}; ${host.labels.join('; ')}; go to ${host.years[0]}${host.notes.length ? `. ${host.notes.join(' ')}` : ''}`}>
+        <title>{host.city}, {host.country}. {host.labels.join('; ')}. Click for archive details.</title>
+        {(host.markerX !== host.x || host.markerY !== host.y) && <><line class="leader" x1={host.x} y1={host.y} x2={host.markerX} y2={host.markerY} /><circle class="anchor" cx={host.x} cy={host.y} r="2.5" /></>}
+        <circle class="hit" cx={host.markerX} cy={host.markerY} r="6" />
+        <circle class:list={['mark', { repeat: host.years.length > 1 }]} cx={host.markerX} cy={host.markerY} r={host.years.length > 1 ? 8 : 5} />
+        {host.years.length > 1 && <circle class="ring" cx={host.markerX} cy={host.markerY} r="13" />}
+      </a>)}
+    </g>
+    <g class="tooltip-layer" aria-hidden="true">
+      {hosts.map((host) => <g class="marker-tooltip" data-host={host.key} transform={`translate(${host.tooltipX} ${host.tooltipY})`}>
+          <rect width={archiveTooltip.width} height={host.tooltipHeight} />
+          <text x="10" y="16">
+            <tspan class="tooltip-place">{host.city}, {host.country}</tspan>
+            {host.labels.map((label) => <tspan class="tooltip-edition" x="10" dy="12">{label}</tspan>)}
+            <tspan class="tooltip-action" x="10" dy="14">Click for archive details</tspan>
+          </text>
+        </g>)}
+    </g>
+  </svg>
+  </div>
+  <nav class="city-index" aria-label="Host cities">{hosts.map((host) => <a href={`#${host.targetId}`} aria-label={`${host.city} hosted ${yearLabel(host.years)}; go to ${host.years[0]}`}>{host.city}<span>{yearLabel(host.years)}</span></a>)}</nav>
+  <figcaption>City centres and simplified <a href="https://www.naturalearthdata.com/" rel="external">Natural Earth</a> coastlines share the same geographic projection.</figcaption>
+</figure>
+
+<style>
+  .archive-map{max-width:68rem;margin-inline:auto;border:1px solid var(--color-line);background:var(--color-paper)}.map-heading{display:flex;align-items:end;justify-content:space-between;gap:2rem;padding:1rem 1.2rem;border-bottom:1px solid var(--color-line)}h2{margin:0;font-family:var(--font-display);font-size:clamp(1.5rem,3vw,2.2rem)}p{margin:.25rem 0 0;color:var(--color-muted);font-size:.85rem}.legend{display:flex;gap:1rem;flex:0 0 auto;font-size:.72rem}.legend span{display:flex;align-items:center;gap:.35rem}.legend i{width:.65rem;height:.65rem;border-radius:50%;background:var(--color-brand)}.legend i.repeat{outline:2px solid var(--color-signal);outline-offset:3px}.map-stage{display:grid;place-items:center;background:#e8f2f5}.map-stage svg{display:block;width:100%;height:auto;background:#e8f2f5}.sea{fill:#e8f2f5}.grid path{fill:none;stroke:#b9d2da;stroke-width:1;stroke-dasharray:3 7}.land-shape{fill:#fffdf5;stroke:#8fa5ae;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}.hit{fill:transparent}.leader{stroke:var(--color-ink);stroke-width:1;vector-effect:non-scaling-stroke}.anchor{fill:var(--color-paper);stroke:var(--color-ink);stroke-width:1.5}.mark{fill:var(--color-brand);stroke:var(--color-paper);stroke-width:2}.mark.repeat{fill:var(--color-signal)}.ring{fill:none;stroke:var(--color-ink);stroke-width:2}.markers a:focus .hit{fill:rgb(229 107 47 / 28%);stroke:var(--color-ink);stroke-width:2}.markers a:hover .mark{fill:var(--color-ink)}.marker-tooltip{opacity:0;pointer-events:none}.marker-tooltip rect{fill:var(--color-ink);stroke:var(--color-paper);stroke-width:1;vector-effect:non-scaling-stroke}.marker-tooltip text{fill:var(--color-paper);font-family:var(--font-sans);font-size:9px}.tooltip-place{font-size:8px;font-weight:700}.tooltip-edition{fill:var(--color-surface-muted);font-size:8px}.tooltip-action{fill:var(--color-signal);font-size:8px;font-weight:700}.city-index{display:none}figcaption{padding:.55rem 1.2rem;color:var(--color-muted);font-size:.72rem}figcaption a{color:inherit}.archive-map a:focus-visible{outline:2px solid var(--color-signal);outline-offset:2px}@media(max-width:560px){.archive-map{max-width:none}.map-heading{align-items:start;flex-direction:column;gap:.75rem}.legend{flex-wrap:wrap}.markers,.tooltip-layer{display:none}.city-index{display:grid;grid-template-columns:1fr 1fr;gap:1px;padding:1px;background:var(--color-line)}.city-index a{display:grid;min-height:44px;padding:.5rem;color:var(--color-ink);background:var(--color-paper);font-size:.78rem;text-decoration:none}.city-index span{color:var(--color-muted);font-size:.68rem}figcaption{padding-inline:.8rem}}
+</style>
+<style is:inline set:html={tooltipVisibilityRules}></style>
+

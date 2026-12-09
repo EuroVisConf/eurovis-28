@@ -1,0 +1,12 @@
+---
+import { getCollection, render } from 'astro:content';
+import ContentLayout from '../layouts/ContentLayout.astro';
+import { visibleEntries } from '../lib/queries';
+export async function getStaticPaths() {
+  return visibleEntries(await getCollection('pages')).map((entry) => ({ params: { page: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content } = await render(entry);
+---
+<ContentLayout {...entry.data}><Content /></ContentLayout>
+

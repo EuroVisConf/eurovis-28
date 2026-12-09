@@ -1,0 +1,13 @@
+---
+import { getCollection, render } from 'astro:content';
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import { visibleEntries } from '../../lib/queries';
+export async function getStaticPaths() {
+  return visibleEntries(await getCollection('guidelines')).map((entry) => ({ params: { id: entry.id }, props: { entry } }));
+}
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+---
+<ContentLayout {...entry.data}><Fragment slot="aside"><nav aria-label="On this page"><h2>On this page</h2><ol>{headings.filter(heading=>heading.depth===2).map(heading=><li><a href={`#${heading.slug}`}>{heading.text}</a></li>)}</ol></nav><p class="reviewed">Last reviewed<br/><strong>{entry.data.lastReviewed.toLocaleDateString('en-GB')}</strong></p></Fragment><Content /></ContentLayout>
+<style>ol{padding-left:1.2rem}li{margin-block:.45rem}.reviewed{margin-top:2rem;padding-top:1rem;border-top:1px solid var(--color-line);color:var(--color-muted)}</style>
+

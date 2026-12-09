@@ -1,0 +1,31 @@
+---
+import { getCollection, type CollectionEntry } from 'astro:content';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { visibleEntries } from '../../lib/queries';
+import { pathFor } from '../../lib/paths';
+import { formatConferenceDate } from '../../lib/dates';
+import EditionStatusPill from '../../components/content/EditionStatusPill.astro';
+import { conference } from '../../data/conference';
+const calls = visibleEntries(await getCollection('calls'));
+const tracks = visibleEntries(await getCollection('tracks'));
+const now = new Date();
+const callByTrack = new Map(calls.map((call) => [call.data.track, call]));
+const referenceYears = tracks.filter((track) => track.data.editionStatus === 'reference').map((track) => track.data.editionYear);
+const latestReferenceYear = referenceYears.length ? Math.max(...referenceYears) : conference.year - 1;
+const availability = (track: CollectionEntry<'tracks'>) => {
+  const call = callByTrack.get(track.id);
+  if (!call) return `Expected ${track.data.expected}`;
+  const next = call.data.deadlines.filter((deadline) => deadline.status === 'published' && deadline.kind === 'submission' && new Date(deadline.at) >= now).sort((a, b) => new Date(a.at).valueOf() - new Date(b.at).valueOf())[0];
+  if (next) return `Next: ${formatConferenceDate(next.at)}`;
+  return call.data.state === 'scheduled' ? `Expected ${call.data.expected}` : 'Published; no future submission date';
+};
+---
+<BaseLayout title="Calls & tracks" description="Compare every way to participate in EuroVis.">
+  <header class="index-hero"><div class="shell"><p>Contribute</p><h1>Calls and tracks</h1><div class="hero-note">Compare contribution formats, review models, and publication status. {conference.shortName} {conference.year} calls remain in preparation.</div><div class="status-key" aria-label="Track information status"><span><EditionStatusPill status="current" year={conference.year} /> confirmed for this edition</span><span><EditionStatusPill status="reference" year={latestReferenceYear} /> previous-edition planning context</span></div></div></header>
+  <section class="shell comparison" aria-labelledby="compare"><h2 id="compare">Track landscape</h2><div class="table-wrap"><table><thead><tr><th>Track</th><th>Contribution</th><th>Limit</th><th>Review</th><th>Availability</th></tr></thead><tbody>{tracks.map((track) => <tr><th><a href={pathFor(`/tracks/${track.id}/`)}>{track.data.shortTitle}</a><EditionStatusPill status={track.data.editionStatus} year={track.data.editionYear} /></th><td>{track.data.contributionType}</td><td>{track.data.limit ?? 'Not specified'}</td><td>{track.data.reviewModel}</td><td>{availability(track)}</td></tr>)}</tbody></table></div></section>
+  <section class="shell calls"><h2>Calls</h2><div class="call-list">{calls.map((call) => { const published = call.data.deadlines.filter((item) => item.status === 'published').length; const references = call.data.deadlines.filter((item) => item.status === 'reference').length; return <article><div><span>{call.data.state === 'scheduled' ? 'In preparation' : 'Published call'}</span><h3><a href={pathFor(`/calls/${call.id}/`)}>{call.data.title}</a></h3><p>{call.data.summary}</p></div><strong>{published ? `${published} confirmed milestone${published === 1 ? '' : 's'}` : references ? `${references} planning reference${references === 1 ? '' : 's'}` : call.data.expected}</strong></article>; })}</div></section>
+</BaseLayout>
+<style>
+  .index-hero{padding-block:clamp(2rem,5vw,3.6rem);border-bottom:1px solid var(--color-line);background:var(--color-surface-muted)}.index-hero>div{display:grid;grid-template-columns:minmax(10rem,.35fr) 1fr;gap:.4rem 2rem}.index-hero p{grid-row:1/4;margin:.2rem 0;color:var(--color-brand);font-size:.78rem;font-weight:700}.index-hero h1{margin:0;font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4.5rem);font-weight:600;letter-spacing:-.035em;line-height:.95}.hero-note{max-width:58ch;margin-top:.4rem}.status-key{display:flex;flex-wrap:wrap;gap:.55rem 1rem;margin-top:.65rem}.status-key span{display:flex;align-items:center;gap:.4rem;color:var(--color-muted);font-size:.72rem}.comparison,.calls{padding-block:2rem 3rem}.comparison{border-bottom:1px solid var(--color-line)}h2{font-family:var(--font-display);font-size:2rem;font-weight:600}.table-wrap{overflow-x:auto}table{width:100%;border-collapse:collapse;text-align:left}th,td{padding:.75rem;border-bottom:1px solid var(--color-line);font-size:.88rem}tbody th{min-width:10rem}tbody th>a{display:block;margin-bottom:.35rem}thead{border-top:2px solid var(--color-brand);background:var(--color-surface-muted)}.call-list{border-top:2px solid var(--color-brand)}article{display:grid;grid-template-columns:1fr auto;gap:2rem;padding:1rem 0;border-bottom:1px solid var(--color-line)}article span{color:var(--color-muted);font-size:.72rem;font-weight:700}article h3{margin:.15rem 0;font-family:var(--font-display);font-size:1.2rem}article p{max-width:60ch;margin:0;font-size:.88rem}@media(max-width:700px){.index-hero>div{grid-template-columns:1fr}.index-hero p{grid-row:auto}article{grid-template-columns:1fr;gap:.4rem}}
+</style>
+

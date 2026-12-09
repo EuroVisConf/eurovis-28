@@ -1,0 +1,17 @@
+:root {
+  --color-brand: #123f66;
+  --color-focus: #58b8c7;
+  --color-signal: #e56b2f;
+  --color-ink: #202a32;
+  --color-muted: #536675;
+  --color-surface-muted: #eef3f5;
+  --color-paper: #fff;
+  --color-line: #c8d3d8;
+  --font-sans: "Avenir Next", Avenir, "Segoe UI", sans-serif;
+  --font-display: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+  --measure: 74ch;
+  --page: 78rem;
+  --radius-sm: 0.25rem;
+  --shadow: 0 .3rem 1rem rgb(18 63 102 / 8%);
+}
+

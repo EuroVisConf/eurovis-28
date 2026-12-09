@@ -1,0 +1,31 @@
+---
+import { conference } from '../../data/conference';
+import { pathFor } from '../../lib/paths';
+import { conferenceDateLabel } from '../../lib/dates';
+import ChickenRunner from '../easter-eggs/ChickenRunner.astro';
+const dateLabel = conferenceDateLabel(conference);
+---
+
+<footer class="site-footer">
+  <div class="shell footer-grid">
+    <div><strong>{conference.name}</strong><p>{dateLabel}<br />{conference.venue}</p></div>
+    <section class="standards" aria-labelledby="standards-heading"><h2 id="standards-heading">Community standards</h2><a href={pathFor('/guidelines/reviewers/')}><strong>Reviewer guidelines</strong><span>How to write fair, useful reviews.</span></a><a href={pathFor('/code-of-conduct/')}><strong>Code of conduct</strong><span>The behavior and reporting standard for everyone.</span></a><p><a href={pathFor('/about/#contact')}>Contact the organizing team</a></p></section>
+    <div class="footer-end">
+      <button class="plot-mark" type="button" aria-label="A curious plotted data point">●</button>
+      <p>Built as a reusable Astro template.<br />No cookies or trackers.</p>
+    </div>
+  </div>
+</footer>
+<ChickenRunner />
+
+<style>
+  .site-footer { margin-top: 4rem; padding-block: 2rem; border-top: 1px solid var(--color-line); color: var(--color-ink); background: var(--color-surface-muted); }
+  .footer-grid { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 2rem; }
+  .site-footer p { margin: .35rem 0 0; color: var(--color-muted); font-size: .82rem; }
+  .site-footer a { color: var(--color-brand); }
+  .standards h2{margin:0 0 .55rem;font-family:var(--font-display);font-size:1.05rem}.standards>a{display:grid;margin-top:.4rem;padding:.55rem .65rem;border-left:3px solid var(--color-signal);background:white;text-decoration:none}.standards>a span{color:var(--color-muted);font-size:.72rem}.standards>p{padding-left:.65rem}
+  .footer-end { text-align: right; }
+  .plot-mark { min-width: 44px; min-height: 44px; padding: .25rem .5rem; border: 0; color: var(--color-signal); background: transparent; cursor: help; font-size: 1.4rem; }
+  @media (max-width: 650px) { .footer-grid { grid-template-columns: 1fr; } .footer-end { text-align: left; } }
+</style>
+

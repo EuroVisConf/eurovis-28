@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-labelledby="ev-title">
+  <title id="ev-title">EuroVis EV</title>
+  <rect width="64" height="64" rx="8" fill="#123f66"/>
+  <path data-letter="E" fill="#fff" d="M9 14h23v7H17v7h13v7H17v8h15v7H9z"/>
+  <path data-letter="V" fill="#e56b2f" d="M34 14h8l6 25 6-25h8L52 50h-8z"/>
+</svg>

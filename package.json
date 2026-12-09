@@ -1,0 +1,45 @@
+{
+  "name": "eurovis-conference-template",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "engines": {
+    "node": ">=24 <25"
+  },
+  "scripts": {
+    "dev": "astro dev",
+    "start": "astro dev",
+    "check": "astro check",
+    "validate:content": "astro sync",
+    "test": "vitest run",
+    "test:unit": "vitest run",
+    "package:template": "node scripts/package-template.mjs",
+    "prebuild": "npm run package:template",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test:e2e": "playwright test",
+    "lint": "eslint . && markdownlint-cli2 '**/*.md' '#node_modules' '#dist'",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "astro": "5.14.3"
+  },
+  "devDependencies": {
+    "@astrojs/check": "latest",
+    "@axe-core/playwright": "latest",
+    "@playwright/test": "1.63.0",
+    "@types/node": "latest",
+    "eslint": "latest",
+    "eslint-plugin-astro": "latest",
+    "markdownlint-cli2": "latest",
+    "prettier": "latest",
+    "prettier-plugin-astro": "latest",
+    "typescript": "5.8.3",
+    "typescript-eslint": "latest",
+    "vitest": "latest",
+    "yaml": "2.8.1"
+  }
+}
+

@@ -1,0 +1,5 @@
+# Copy to CODEOWNERS and replace placeholders with actual yearly maintainers.
+/src/content/guidelines/ @papers-chairs
+/src/content/pages/code-of-conduct.md @general-chairs
+/.github/workflows/ @web-chairs
+
