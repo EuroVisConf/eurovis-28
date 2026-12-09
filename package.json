@@ -36,7 +36,7 @@
     "markdownlint-cli2": "^0.24.2",
     "prettier": "latest",
     "prettier-plugin-astro": "latest",
-    "typescript": "7.0.2",
+    "typescript": "6.0.3",
     "typescript-eslint": "latest",
     "vitest": "latest",
     "yaml": "2.9.1"
