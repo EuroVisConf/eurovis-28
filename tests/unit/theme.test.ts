@@ -13,10 +13,27 @@ describe('theme tokens', () => {
   });
 
   it('uses the EuroVis wordmark and resolves absent annual marks to a deliberate placeholder', () => {
-    expect(theme.logo).toEqual({ src: '/brand/logo.svg', alt: 'EuroVis', placeholder: false });
-    expect(resolveLogoView(theme.logo)).toEqual({ kind: 'image', src: '/brand/logo.svg', alt: 'EuroVis' });
-    expect(resolveLogoView({ alt: 'EuroVis', placeholder: true })).toEqual({ kind: 'placeholder', label: 'Conference logo' });
-    expect(resolveLogoView({ alt: 'EuroVis', placeholder: false })).toEqual({ kind: 'placeholder', label: 'Conference logo' });
-    expect(resolveLogoView(undefined)).toEqual({ kind: 'placeholder', label: 'Conference logo' });
+    expect(theme.logo).toEqual({
+      src: '/brand/logo.svg',
+      alt: 'EuroVis',
+      placeholder: false,
+    });
+    expect(resolveLogoView(theme.logo)).toEqual({
+      kind: 'image',
+      src: '/brand/logo.svg',
+      alt: 'EuroVis',
+    });
+    expect(resolveLogoView({ alt: 'EuroVis', placeholder: true })).toEqual({
+      kind: 'placeholder',
+      label: 'Conference logo',
+    });
+    expect(resolveLogoView({ alt: 'EuroVis', placeholder: false })).toEqual({
+      kind: 'placeholder',
+      label: 'Conference logo',
+    });
+    expect(resolveLogoView(undefined)).toEqual({
+      kind: 'placeholder',
+      label: 'Conference logo',
+    });
   });
 });

@@ -1,6 +1,8 @@
 ---
 title: Venue & travel
-summary: EuroVis 2028 will take place in Paris, France; venue and travel details are being prepared.
+summary:
+  EuroVis 2028 will take place in Paris, France; venue and travel details are
+  being prepared.
 state: scheduled
 expected: Venue details to be announced
 nextAction:
@@ -23,4 +25,3 @@ stops after the venue is confirmed.
 
 The organizing team will publish step-free entrance, seating, hearing-support,
 quiet-room, dietary, and assistance information before registration opens.
-

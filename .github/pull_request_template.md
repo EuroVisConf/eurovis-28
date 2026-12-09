@@ -9,4 +9,3 @@
 - [ ] Narrow and wide layouts were checked
 - [ ] Keyboard and no-JavaScript behavior were checked where relevant
 - [ ] `npm run check && npm run test:unit && npm run build`
-

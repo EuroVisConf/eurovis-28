@@ -7,9 +7,14 @@ import { assetPath, pathFor } from '../lib/paths';
 import '../styles/global.css';
 
 const { title, description = conference.description } = Astro.props;
-const pageTitle = title === conference.name ? title : `${title} · ${conference.name}`;
-const canonical = new URL(pathFor(Astro.url.pathname), Astro.site ?? Astro.url.origin);
+const pageTitle =
+  title === conference.name ? title : `${title} · ${conference.name}`;
+const canonical = new URL(
+  pathFor(Astro.url.pathname),
+  Astro.site ?? Astro.url.origin,
+);
 ---
+
 <!doctype html>
 <html lang="en" style={themeCss()}>
   <head>
@@ -22,23 +27,56 @@ const canonical = new URL(pathFor(Astro.url.pathname), Astro.site ?? Astro.url.o
     <title>{pageTitle}</title>
   </head>
   <body>
-    <a class="skip-link" href="#main">Skip to content</a>
+    <a class="skip-link" href="#main">
+      Skip to content
+    </a>
     <div class="navigation-progress" aria-hidden="true"></div>
     <SiteHeader />
-    <main id="main"><slot /></main>
+    <main id="main">
+      <slot />
+    </main>
     <SiteFooter />
     <script>
       document.addEventListener('click', (event) => {
-        const link = event.target instanceof Element ? event.target.closest('a') : null;
-        if (link?.origin === location.origin && !link.hash && !link.hasAttribute('download') && !event.metaKey && !event.ctrlKey) document.body.classList.add('is-navigating');
+        const link =
+          event.target instanceof Element ? event.target.closest('a') : null;
+        if (
+          link?.origin === location.origin &&
+          !link.hash &&
+          !link.hasAttribute('download') &&
+          !event.metaKey &&
+          !event.ctrlKey
+        )
+          document.body.classList.add('is-navigating');
       });
     </script>
   </body>
 </html>
 <style is:global>
-  .skip-link { position: fixed; z-index: 100; top: .5rem; left: .5rem; padding: .7rem 1rem; color: white; background: var(--color-ink); transform: translateY(-150%); }
-  .skip-link:focus { transform: none; }
-  .navigation-progress { position: fixed; z-index: 100; top: 0; left: 0; width: 0; height: 3px; background: var(--color-signal); }
-  .is-navigating .navigation-progress { width: 90%; transition: width 1.5s cubic-bezier(.2,.8,.2,1); }
+  .skip-link {
+    position: fixed;
+    z-index: 100;
+    top: 0.5rem;
+    left: 0.5rem;
+    padding: 0.7rem 1rem;
+    color: white;
+    background: var(--color-ink);
+    transform: translateY(-150%);
+  }
+  .skip-link:focus {
+    transform: none;
+  }
+  .navigation-progress {
+    position: fixed;
+    z-index: 100;
+    top: 0;
+    left: 0;
+    width: 0;
+    height: 3px;
+    background: var(--color-signal);
+  }
+  .is-navigating .navigation-progress {
+    width: 90%;
+    transition: width 1.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
 </style>
-

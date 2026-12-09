@@ -1,5 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { assertScheduledMetadata, isProductionVisible } from '../../src/lib/content-state';
+import {
+  assertScheduledMetadata,
+  isProductionVisible,
+} from '../../src/lib/content-state';
 
 describe('content publication states', () => {
   it('excludes only drafts from production', () => {
@@ -9,8 +12,11 @@ describe('content publication states', () => {
   });
 
   it('rejects scheduled content without expectation and next action', () => {
-    expect(() => assertScheduledMetadata({ state: 'scheduled' })).toThrow(/expected/i);
-    expect(() => assertScheduledMetadata({ state: 'scheduled', expected: 'Spring' })).toThrow(/next action/i);
+    expect(() => assertScheduledMetadata({ state: 'scheduled' })).toThrow(
+      /expected/i,
+    );
+    expect(() =>
+      assertScheduledMetadata({ state: 'scheduled', expected: 'Spring' }),
+    ).toThrow(/next action/i);
   });
 });
-

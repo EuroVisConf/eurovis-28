@@ -1,7 +1,8 @@
 ---
 title: Dirk Bartz Prize
 shortTitle: Dirk Bartz Prize
-summary: Visual-computing work with demonstrated impact in medicine and life sciences.
+summary:
+  Visual-computing work with demonstrated impact in medicine and life sciences.
 state: scheduled
 expected: Future prize call to be announced
 nextAction:

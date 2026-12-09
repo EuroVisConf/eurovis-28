@@ -6,4 +6,3 @@ export default {
   },
   globs: ['**/*.md', '!node_modules', '!dist'],
 };
-

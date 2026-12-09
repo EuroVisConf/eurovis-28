@@ -22,4 +22,3 @@ and pronouns, and stop behaviour when asked.
 
 Official confidential reporting contacts and response procedures will be
 published here before registration opens.
-

@@ -1,7 +1,60 @@
 ---
-import { getCollection, render } from 'astro:content'; import ContentLayout from '../../../layouts/ContentLayout.astro'; import ContentStateNotice from '../../../components/states/ContentStateNotice.astro'; import { visibleEntries } from '../../../lib/queries';
-export async function getStaticPaths(){return [{params:{type:'workshops'},props:{kind:'workshop',title:'Workshops'}},{params:{type:'colocated'},props:{kind:'colocated',title:'Colocated events'}}]}
-const {kind,title}=Astro.props; const events=visibleEntries(await getCollection('events')).filter(event=>event.data.type===kind);
+import { getCollection, render } from 'astro:content';
+import ContentLayout from '../../../layouts/ContentLayout.astro';
+import ContentStateNotice from '../../../components/states/ContentStateNotice.astro';
+import { visibleEntries } from '../../../lib/queries';
+export async function getStaticPaths() {
+  return [
+    {
+      params: { type: 'workshops' },
+      props: { kind: 'workshop', title: 'Workshops' },
+    },
+    {
+      params: { type: 'colocated' },
+      props: { kind: 'colocated', title: 'Colocated events' },
+    },
+  ];
+}
+const { kind, title } = Astro.props;
+const events = visibleEntries(await getCollection('events')).filter(
+  (event) => event.data.type === kind,
+);
 ---
-<ContentLayout {title} summary={`Focused ${title.toLowerCase()} alongside the EuroVis program.`} state="published"><div class="events">{await Promise.all(events.map(async event=>{const {Content}=await render(event);return <article><h2>{event.data.title}</h2><ContentStateNotice state={event.data.state} expected={event.data.expected} summary={event.data.summary} nextAction={event.data.nextAction} /><Content /></article>}))}</div></ContentLayout>
-<style>article{padding-block:1.5rem;border-top:1px solid var(--color-line)}.status{display:inline-block;padding:.35rem .6rem;background:#fff7e8;font-weight:800}</style>
+
+<ContentLayout
+  {title}
+  summary={`Focused ${title.toLowerCase()} alongside the EuroVis program.`}
+  state="published"
+>
+  <div class="events">
+    {await Promise.all(
+      events.map(async (event) => {
+        const { Content } = await render(event);
+        return (
+          <article>
+            <h2>{event.data.title}</h2>
+            <ContentStateNotice
+              state={event.data.state}
+              expected={event.data.expected}
+              summary={event.data.summary}
+              nextAction={event.data.nextAction}
+            />
+            <Content />
+          </article>
+        );
+      }),
+    )}
+  </div>
+</ContentLayout>
+<style>
+  article {
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--color-line);
+  }
+  .status {
+    display: inline-block;
+    padding: 0.35rem 0.6rem;
+    background: #fff7e8;
+    font-weight: 800;
+  }
+</style>

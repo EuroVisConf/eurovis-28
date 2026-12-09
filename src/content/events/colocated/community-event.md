@@ -10,6 +10,5 @@ type: colocated
 order: 10
 ---
 
-Organizers of confirmed colocated events will provide schedules and participation
-links as they become available.
-
+Organizers of confirmed colocated events will provide schedules and
+participation links as they become available.

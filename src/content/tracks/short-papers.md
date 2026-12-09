@@ -24,4 +24,3 @@ provocative ideas supported by appropriate evidence.
 
 This description and page limit reflect EuroVis 2027 and are planning
 references, not confirmed EuroVis 2028 requirements.
-

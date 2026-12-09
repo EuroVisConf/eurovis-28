@@ -4,14 +4,22 @@ import { parse } from 'yaml';
 import { describe, expect, it } from 'vitest';
 
 async function markdownFiles(directory: string): Promise<string[]> {
-  return (await readdir(directory)).filter((name) => name.endsWith('.md')).map((name) => resolve(directory, name));
+  return (await readdir(directory))
+    .filter((name) => name.endsWith('.md'))
+    .map((name) => resolve(directory, name));
 }
 
 async function sourceFiles(directory: string): Promise<string[]> {
   const entries = await readdir(directory, { withFileTypes: true });
-  return (await Promise.all(entries.map((entry) => entry.isDirectory()
-    ? sourceFiles(resolve(directory, entry.name))
-    : [resolve(directory, entry.name)]))).flat();
+  return (
+    await Promise.all(
+      entries.map((entry) =>
+        entry.isDirectory()
+          ? sourceFiles(resolve(directory, entry.name))
+          : [resolve(directory, entry.name)],
+      ),
+    )
+  ).flat();
 }
 
 async function frontmatter(path: string) {
@@ -37,7 +45,9 @@ describe('EuroVis 2028 migration', () => {
   });
 
   it('does not publish inherited 2027 sessions or stale host-city copy', async () => {
-    for (const file of await markdownFiles(resolve('src/content/program/sessions'))) {
+    for (const file of await markdownFiles(
+      resolve('src/content/program/sessions'),
+    )) {
       expect((await frontmatter(file)).data.state, file).not.toBe('published');
     }
     const contentFiles = [
@@ -50,14 +60,22 @@ describe('EuroVis 2028 migration', () => {
     }
     const provisional = [
       ...(await markdownFiles(resolve('src/content/tracks'))),
-      ...(await sourceFiles(resolve('src/content/events'))).filter((path) => path.endsWith('.md')),
+      ...(await sourceFiles(resolve('src/content/events'))).filter((path) =>
+        path.endsWith('.md'),
+      ),
     ];
     for (const file of provisional) {
       const { data } = await frontmatter(file);
-      if (data.state === 'scheduled') expect(data.expected, file).not.toMatch(/2027/);
+      if (data.state === 'scheduled')
+        expect(data.expected, file).not.toMatch(/2027/);
     }
-    for (const file of (await sourceFiles(resolve('src/pages'))).filter((path) => path.endsWith('.astro') && !path.endsWith('/about/archive.astro'))) {
-      expect(await readFile(file, 'utf8'), file).not.toMatch(/EuroVis 2027|Stuttgart|Come to Stuttgart/);
+    for (const file of (await sourceFiles(resolve('src/pages'))).filter(
+      (path) =>
+        path.endsWith('.astro') && !path.endsWith('/about/archive.astro'),
+    )) {
+      expect(await readFile(file, 'utf8'), file).not.toMatch(
+        /EuroVis 2027|Stuttgart|Come to Stuttgart/,
+      );
     }
   });
 });

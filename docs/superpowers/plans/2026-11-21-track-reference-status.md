@@ -1,19 +1,27 @@
 # Track Reference Status Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans
+> to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for
+> tracking.
 
-**Goal:** Add the complete 2027 track set and distinguish confirmed current information from previous-year planning references.
+**Goal:** Add the complete 2027 track set and distinguish confirmed current
+information from previous-year planning references.
 
-**Architecture:** Extend track frontmatter with validated edition/provenance fields, add the three missing track and call records, and render one reusable status pill in comparison and detail contexts. Keep reference dates in call Markdown and preserve the existing deadline provenance model.
+**Architecture:** Extend track frontmatter with validated edition/provenance
+fields, add the three missing track and call records, and render one reusable
+status pill in comparison and detail contexts. Keep reference dates in call
+Markdown and preserve the existing deadline provenance model.
 
-**Tech Stack:** Astro content collections, Markdown, Zod, Astro components, Vitest, Playwright
+**Tech Stack:** Astro content collections, Markdown, Zod, Astro components,
+Vitest, Playwright
 
 **Spec:** `docs/superpowers/specs/2026-11-21-track-reference-status-design.md`
 
 ## Global Constraints
 
 - Seven track Markdown records and seven matching call records.
-- All inherited details remain explicitly labeled as 2027 references until confirmed for 2028.
+- All inherited details remain explicitly labeled as 2027 references until
+  confirmed for 2028.
 - Reference status requires a year and official provenance URL.
 - Status text may not rely on color alone.
 
@@ -48,11 +56,15 @@
 
 **Interfaces:**
 
-- Consumes: structured track/call Markdown and official EuroVis 2027 provenance URLs.
+- Consumes: structured track/call Markdown and official EuroVis 2027 provenance
+  URLs.
 - Produces: validated edition metadata and `EditionStatusPill` rendering.
 
-- [x] Write failing tests for the seven IDs, matching calls, and reference provenance.
+- [x] Write failing tests for the seven IDs, matching calls, and reference
+      provenance.
 - [x] Extend the collection schema and add/update Markdown records.
 - [x] Render the reusable year-only pill and calls-page reference key.
 - [x] Add browser assertions for the seven rows and reference labels.
-- [x] Run complete diagnostics, tests, builds, link checks, ZIP validation, and built-output inspection. (Interactive browser execution remains delegated to CI because this sandbox rejects localhost listeners.)
+- [x] Run complete diagnostics, tests, builds, link checks, ZIP validation, and
+      built-output inspection. (Interactive browser execution remains delegated
+      to CI because this sandbox rejects localhost listeners.)

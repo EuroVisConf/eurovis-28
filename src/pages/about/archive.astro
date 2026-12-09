@@ -5,28 +5,176 @@ import { conferenceEditions } from '../../data/archive';
 import { groupEditionHosts, groupEditionsByDecade } from '../../lib/archive';
 
 const decades = groupEditionsByDecade(conferenceEditions);
-const repeatYears = new Map(groupEditionHosts(conferenceEditions).flatMap((host) => host.years.map((year) => [year, host.years.filter((other) => other !== year)] as const)));
+const repeatYears = new Map(
+  groupEditionHosts(conferenceEditions).flatMap((host) =>
+    host.years.map(
+      (year) => [year, host.years.filter((other) => other !== year)] as const,
+    ),
+  ),
+);
 ---
 
-<BaseLayout title="Previous EuroVis editions" description="A map and chronological archive of EuroVis, VisSym, and EG ViSC conferences from 1990 to 2027.">
+<BaseLayout
+  title="Previous EuroVis editions"
+  description="A map and chronological archive of EuroVis, VisSym, and EG ViSC conferences from 1990 to 2027."
+>
   <div class="archive-page shell">
-    <header class="archive-intro"><p>About EuroVis</p><h1>Previous EuroVis editions</h1><p>Thirty-eight editions, many returning cities, and one visualization community evolving across Europe. The list below follows the preserved conference archive and links to surviving sites where available.</p></header>
+    <header class="archive-intro">
+      <p>About EuroVis</p>
+      <h1>Previous EuroVis editions</h1>
+      <p>
+        Thirty-eight editions, many returning cities, and one visualization
+        community evolving across Europe. The list below follows the preserved
+        conference archive and links to surviving sites where available.
+      </p>
+    </header>
     <ArchiveMap />
     <div class="archive-list" aria-label="Chronological conference archive">
-      {decades.map((group) => <section aria-labelledby={`decade-${group.decade}`}>
-        <h2 id={`decade-${group.decade}`}>{group.decade}s</h2>
-        <div>{group.editions.map((edition) => <article class="edition-row" id={`edition-${edition.year}`} tabindex="-1">
-          <time datetime={String(edition.year)}>{edition.year}</time>
-          <span><strong>{edition.city}, {edition.country}</strong><small>{edition.label}{edition.note ? ` · ${edition.note}` : ''}{repeatYears.get(edition.year)?.length ? <> · Also hosted in {repeatYears.get(edition.year)?.map((year, index) => <>{index ? ', ' : ''}<a href={`#edition-${year}`}>{year}</a></>)}</> : ''}</small></span>
-          <span class="edition-link">{edition.url ? <a href={edition.url}>{edition.archived ? 'Archived site' : 'Conference site'} <span aria-hidden="true">↗</span></a> : <span>No surviving site listed</span>}</span>
-        </article>)}</div>
-      </section>)}
+      {decades.map((group) => (
+        <section aria-labelledby={`decade-${group.decade}`}>
+          <h2 id={`decade-${group.decade}`}>{group.decade}s</h2>
+          <div>
+            {group.editions.map((edition) => (
+              <article
+                class="edition-row"
+                id={`edition-${edition.year}`}
+                tabindex="-1"
+              >
+                <time datetime={String(edition.year)}>{edition.year}</time>
+                <span>
+                  <strong>
+                    {edition.city}, {edition.country}
+                  </strong>
+                  <small>
+                    {edition.label}
+                    {edition.note ? ` · ${edition.note}` : ''}
+                    {repeatYears.get(edition.year)?.length ? (
+                      <>
+                        {' '}
+                        · Also hosted in{' '}
+                        {repeatYears.get(edition.year)?.map((year, index) => (
+                          <>
+                            {index ? ', ' : ''}
+                            <a href={`#edition-${year}`}>{year}</a>
+                          </>
+                        ))}
+                      </>
+                    ) : (
+                      ''
+                    )}
+                  </small>
+                </span>
+                <span class="edition-link">
+                  {edition.url ? (
+                    <a href={edition.url}>
+                      {edition.archived ? 'Archived site' : 'Conference site'}{' '}
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                  ) : (
+                    <span>No surviving site listed</span>
+                  )}
+                </span>
+              </article>
+            ))}
+          </div>
+        </section>
+      ))}
     </div>
-    <p class="source">Archive provenance: <a href="https://eurovis27.github.io/web/archive/">EuroVis 2027 previous events</a>. Stuttgart 2027 is included for this 2028 template.</p>
+    <p class="source">
+      Archive provenance:{' '}
+      <a href="https://eurovis27.github.io/web/archive/">
+        EuroVis 2027 previous events
+      </a>
+      . Stuttgart 2027 is included for this 2028 template.
+    </p>
   </div>
 </BaseLayout>
 
 <style>
-  .archive-page{padding-block:clamp(2rem,5vw,4rem)}.archive-intro{max-width:52rem;margin-bottom:2rem}.archive-intro>p:first-child{margin:0;color:var(--color-signal);font-size:.75rem;font-weight:800}.archive-intro h1{margin:.3rem 0;font-family:var(--font-display);font-size:clamp(2.5rem,6vw,4.7rem);font-weight:600;line-height:1}.archive-intro p:last-child{max-width:68ch;color:var(--color-muted)}.archive-list{margin-top:3rem}.archive-list section{display:grid;grid-template-columns:7rem minmax(0,1fr);border-top:2px solid var(--color-brand)}.archive-list h2{margin:0;padding-top:1rem;color:var(--color-brand);font-family:var(--font-display)}.edition-row{display:grid;grid-template-columns:4rem minmax(0,1fr) auto;align-items:start;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--color-line);scroll-margin-top:2rem}.edition-row:focus{outline:3px solid var(--color-signal);outline-offset:4px}.edition-row time{color:var(--color-brand);font-weight:800}.edition-row>span{display:grid}.edition-row small,.edition-link{color:var(--color-muted);font-size:.78rem}.edition-link{text-align:right}.source{margin:2rem 0 0;color:var(--color-muted);font-size:.8rem}@media(max-width:600px){.archive-list section{grid-template-columns:1fr}.archive-list h2{padding-bottom:.5rem}.edition-row{grid-template-columns:3.2rem minmax(0,1fr)}.edition-link{grid-column:2;text-align:left}}
+  .archive-page {
+    padding-block: clamp(2rem, 5vw, 4rem);
+  }
+  .archive-intro {
+    max-width: 52rem;
+    margin-bottom: 2rem;
+  }
+  .archive-intro > p:first-child {
+    margin: 0;
+    color: var(--color-signal);
+    font-size: 0.75rem;
+    font-weight: 800;
+  }
+  .archive-intro h1 {
+    margin: 0.3rem 0;
+    font-family: var(--font-display);
+    font-size: clamp(2.5rem, 6vw, 4.7rem);
+    font-weight: 600;
+    line-height: 1;
+  }
+  .archive-intro p:last-child {
+    max-width: 68ch;
+    color: var(--color-muted);
+  }
+  .archive-list {
+    margin-top: 3rem;
+  }
+  .archive-list section {
+    display: grid;
+    grid-template-columns: 7rem minmax(0, 1fr);
+    border-top: 2px solid var(--color-brand);
+  }
+  .archive-list h2 {
+    margin: 0;
+    padding-top: 1rem;
+    color: var(--color-brand);
+    font-family: var(--font-display);
+  }
+  .edition-row {
+    display: grid;
+    grid-template-columns: 4rem minmax(0, 1fr) auto;
+    align-items: start;
+    gap: 1rem;
+    padding: 0.85rem 0;
+    border-bottom: 1px solid var(--color-line);
+    scroll-margin-top: 2rem;
+  }
+  .edition-row:focus {
+    outline: 3px solid var(--color-signal);
+    outline-offset: 4px;
+  }
+  .edition-row time {
+    color: var(--color-brand);
+    font-weight: 800;
+  }
+  .edition-row > span {
+    display: grid;
+  }
+  .edition-row small,
+  .edition-link {
+    color: var(--color-muted);
+    font-size: 0.78rem;
+  }
+  .edition-link {
+    text-align: right;
+  }
+  .source {
+    margin: 2rem 0 0;
+    color: var(--color-muted);
+    font-size: 0.8rem;
+  }
+  @media (max-width: 600px) {
+    .archive-list section {
+      grid-template-columns: 1fr;
+    }
+    .archive-list h2 {
+      padding-bottom: 0.5rem;
+    }
+    .edition-row {
+      grid-template-columns: 3.2rem minmax(0, 1fr);
+    }
+    .edition-link {
+      grid-column: 2;
+      text-align: left;
+    }
+  }
 </style>
-

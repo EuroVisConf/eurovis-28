@@ -1,6 +1,7 @@
 ---
 title: Reviewer guidelines
-summary: Review EuroVis work fairly, constructively, consistently, and confidentially.
+summary:
+  Review EuroVis work fairly, constructively, consistently, and confidentially.
 audience: reviewers
 state: scheduled
 expected: Before reviewer assignments
@@ -25,8 +26,8 @@ When uncertain, ask the chairs before opening supplementary material.
 ## Confidentiality
 
 Treat submissions, discussions, identities, and supplementary material as
-confidential. Do not upload submission content to external AI systems or share it
-outside the review process.
+confidential. Do not upload submission content to external AI systems or share
+it outside the review process.
 
 ## Evaluation criteria
 
@@ -47,12 +48,12 @@ attempt to deanonymize a submission.
 
 ## Scores and confidence
 
-Use the full scoring scale as defined in PCS. Calibrate confidence to your actual
-expertise and explain uncertainty in the confidential comments when relevant.
+Use the full scoring scale as defined in PCS. Calibrate confidence to your
+actual expertise and explain uncertainty in the confidential comments when
+relevant.
 
 ## Discussion and escalation
 
 Engage with other reviewers respectfully and update your position when evidence
-warrants it. Escalate deadlocks, serious policy questions, or unsafe interactions
-to the chairs.
-
+warrants it. Escalate deadlocks, serious policy questions, or unsafe
+interactions to the chairs.

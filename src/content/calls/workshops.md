@@ -1,6 +1,8 @@
 ---
 title: Call for Workshops
-summary: Plan an interactive visualization workshop using the previous-edition call as a reference.
+summary:
+  Plan an interactive visualization workshop using the previous-edition call as
+  a reference.
 state: scheduled
 expected: EuroVis 2028 dates to be announced
 nextAction:
@@ -11,14 +13,14 @@ order: 60
 deadlines:
   - id: proposal
     label: Workshop proposal
-    at: "2026-10-12T23:59:00-12:00"
+    at: '2026-10-12T23:59:00-12:00'
     kind: submission
     status: reference
     referenceYear: 2027
     provenanceUrl: https://eurovis27.github.io/web/submissions/workshops/
   - id: notification
     label: Notification (extended in 2027)
-    at: "2026-11-02T23:59:00-12:00"
+    at: '2026-11-02T23:59:00-12:00'
     kind: notification
     status: reference
     referenceYear: 2027

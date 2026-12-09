@@ -31,4 +31,3 @@ export const conference: ConferenceConfig = {
   registrationExpected: 'to be announced',
   programExpected: 'to be announced',
 };
-

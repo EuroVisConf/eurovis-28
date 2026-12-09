@@ -17,8 +17,8 @@ SITE_URL=https://<github-org>.github.io
 BASE_PATH=/<repository>/
 ```
 
-Choose GitHub Actions as the Pages source. The deploy workflow publishes protected
-`main`; pull requests only validate and build artifacts.
+Choose GitHub Actions as the Pages source. The deploy workflow publishes
+protected `main`; pull requests only validate and build artifacts.
 
 ## Custom domain
 
@@ -30,8 +30,8 @@ When `<conference-domain>` and its DNS owner are known:
 4. use GitHub's current documented DNS records at the DNS provider;
 5. wait for certificate issuance and enable **Enforce HTTPS**.
 
-Do not copy DNS IP addresses from old documentation. GitHub cannot mutate the DNS
-provider, so domain setup requires the account that owns the zone.
+Do not copy DNS IP addresses from old documentation. GitHub cannot mutate the
+DNS provider, so domain setup requires the account that owns the zone.
 
 ## Protection and rollback
 

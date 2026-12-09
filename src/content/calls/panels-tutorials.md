@@ -1,6 +1,8 @@
 ---
 title: Call for Panels & Tutorials
-summary: Current details are not yet available; the previous-edition route is retained for planning.
+summary:
+  Current details are not yet available; the previous-edition route is retained
+  for planning.
 state: scheduled
 expected: Dates and requirements to be announced
 nextAction:

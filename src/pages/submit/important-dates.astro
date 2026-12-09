@@ -4,11 +4,45 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
 import DeadlineExplorer from '../../components/visualizations/DeadlineExplorer.astro';
 import EmptyState from '../../components/states/EmptyState.astro';
 import { visibleEntries } from '../../lib/queries';
-const calls = visibleEntries(await getCollection('calls')).filter((call) => call.data.deadlines.length);
-const hasPublished = calls.some((call) => call.data.deadlines.some((deadline) => deadline.status === 'published'));
+const calls = visibleEntries(await getCollection('calls')).filter(
+  (call) => call.data.deadlines.length,
+);
+const hasPublished = calls.some((call) =>
+  call.data.deadlines.some((deadline) => deadline.status === 'published'),
+);
 ---
-<ContentLayout title="Important dates" summary="See how every EuroVis submission and decision milestone fits together." state="published">
-  <p>{hasPublished ? 'Confirmed EuroVis 2028 deadlines and historical planning references are shown together, with their status and source.' : 'EuroVis 2028 deadlines are not announced. The timeline currently shows inherited 2027 planning references, each linked to its source.'} Confirmed deadlines close at 23:59 Anywhere on Earth (AoE) unless a call states otherwise.</p>
-  {calls.length ? <DeadlineExplorer calls={calls} /> : <EmptyState title="Dates are being prepared" message="No confirmed deadlines or planning references are available yet." action="Review the calls" href="/calls/" />}
+
+<ContentLayout
+  title="Important dates"
+  summary="See how every EuroVis submission and decision milestone fits together."
+  state="published"
+>
+  <p>
+    {hasPublished
+      ? 'Confirmed EuroVis 2028 deadlines and historical planning references are shown together, with their status and source.'
+      : 'EuroVis 2028 deadlines are not announced. The timeline currently shows inherited 2027 planning references, each linked to its source.'}{' '}
+    Confirmed deadlines close at 23:59 Anywhere on Earth (AoE) unless a call
+    states otherwise.
+  </p>
+  {calls.length ? (
+    <DeadlineExplorer calls={calls} />
+  ) : (
+    <EmptyState
+      title="Dates are being prepared"
+      message="No confirmed deadlines or planning references are available yet."
+      action="Review the calls"
+      href="/calls/"
+    />
+  )}
 </ContentLayout>
-<style is:global>.content-grid:has(.deadline-explorer){display:block}.content-grid:has(.deadline-explorer) .prose{max-width:none}.content-grid:has(.deadline-explorer) .side{display:none}</style>
+<style is:global>
+  .content-grid:has(.deadline-explorer) {
+    display: block;
+  }
+  .content-grid:has(.deadline-explorer) .prose {
+    max-width: none;
+  }
+  .content-grid:has(.deadline-explorer) .side {
+    display: none;
+  }
+</style>

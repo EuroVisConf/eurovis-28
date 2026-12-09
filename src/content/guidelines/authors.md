@@ -51,11 +51,10 @@ Reviewers may not be able to access external services that require accounts.
 
 ## Camera-ready material
 
-Address the decision letter, proofread author metadata, and complete the required
-publishing agreement before the camera-ready deadline.
+Address the decision letter, proofread author metadata, and complete the
+required publishing agreement before the camera-ready deadline.
 
 ## Questions and escalation
 
 Contact the chairs before the deadline if a policy affects your ability to
 submit. Do not include confidential submission details in a public issue.
-

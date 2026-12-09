@@ -11,12 +11,57 @@ export async function getStaticPaths() {
   const trackById = new Map(tracks.map((track) => [track.id, track]));
   return calls.map((entry) => {
     const track = trackById.get(entry.data.track);
-    if (!track || track.data.call !== entry.id) throw new Error(`Call/track link mismatch for ${entry.id}`);
+    if (!track || track.data.call !== entry.id)
+      throw new Error(`Call/track link mismatch for ${entry.id}`);
     return { params: { id: entry.id }, props: { entry, track } };
   });
 }
-const { entry, track } = Astro.props; const { Content } = await render(entry);
+const { entry, track } = Astro.props;
+const { Content } = await render(entry);
 ---
-<ContentLayout {...entry.data}><Fragment slot="aside"><h2>At a glance</h2><EditionStatusPill status={track.data.editionStatus} year={track.data.editionYear} /><p>{track.data.editionStatus === 'reference' ? 'Previous-edition planning context; not a current call.' : 'Confirmed for the current edition.'}</p><p>{entry.data.deadlines.length} {track.data.editionStatus === 'reference' ? 'reference' : 'announced'} milestones</p>{entry.data.submissionUrl && <a class="submit" href={entry.data.submissionUrl}>Open submission system ↗</a>}<p><a href={pathFor(`/tracks/${entry.data.track}/`)}>About this track</a></p></Fragment><Content /><h2>Important dates</h2>{entry.data.deadlines.length ? <DeadlineList deadlines={entry.data.deadlines} /> : <p>Dates will appear here when confirmed.</p>}</ContentLayout>
-<style>.submit{display:block;padding:.8rem;color:white;background:var(--color-brand);font-weight:800;text-align:center;text-decoration:none}</style>
 
+<ContentLayout {...entry.data}>
+  <Fragment slot="aside">
+    <h2>At a glance</h2>
+    <EditionStatusPill
+      status={track.data.editionStatus}
+      year={track.data.editionYear}
+    />
+    <p>
+      {track.data.editionStatus === 'reference'
+        ? 'Previous-edition planning context; not a current call.'
+        : 'Confirmed for the current edition.'}
+    </p>
+    <p>
+      {entry.data.deadlines.length}{' '}
+      {track.data.editionStatus === 'reference' ? 'reference' : 'announced'}{' '}
+      milestones
+    </p>
+    {entry.data.submissionUrl && (
+      <a class="submit" href={entry.data.submissionUrl}>
+        Open submission system ↗
+      </a>
+    )}
+    <p>
+      <a href={pathFor(`/tracks/${entry.data.track}/`)}>About this track</a>
+    </p>
+  </Fragment>
+  <Content />
+  <h2>Important dates</h2>
+  {entry.data.deadlines.length ? (
+    <DeadlineList deadlines={entry.data.deadlines} />
+  ) : (
+    <p>Dates will appear here when confirmed.</p>
+  )}
+</ContentLayout>
+<style>
+  .submit {
+    display: block;
+    padding: 0.8rem;
+    color: white;
+    background: var(--color-brand);
+    font-weight: 800;
+    text-align: center;
+    text-decoration: none;
+  }
+</style>

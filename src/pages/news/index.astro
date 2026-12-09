@@ -1,7 +1,41 @@
 ---
-import { getCollection } from 'astro:content'; import ContentLayout from '../../layouts/ContentLayout.astro'; import { visibleEntries } from '../../lib/queries'; import { pathFor } from '../../lib/paths';
-const news=visibleEntries(await getCollection('news')).sort((a,b)=>b.data.publishedAt.valueOf()-a.data.publishedAt.valueOf());
+import { getCollection } from 'astro:content';
+import ContentLayout from '../../layouts/ContentLayout.astro';
+import { visibleEntries } from '../../lib/queries';
+import { pathFor } from '../../lib/paths';
+const news = visibleEntries(await getCollection('news')).sort(
+  (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
+);
 ---
-<ContentLayout title="News" summary="Confirmed calls, deadlines, speakers, and practical conference updates." state="published"><div class="news-list">{news.map(item=><article><time datetime={item.data.publishedAt.toISOString()}>{item.data.publishedAt.toLocaleDateString('en-GB')}</time><h2><a href={pathFor(`/news/${item.id}/`)}>{item.data.title}</a></h2><p>{item.data.summary}</p></article>)}</div></ContentLayout>
-<style>article{padding-block:1.5rem;border-bottom:1px solid var(--color-line)}time{color:var(--color-muted)}h2{margin:.3rem 0}</style>
 
+<ContentLayout
+  title="News"
+  summary="Confirmed calls, deadlines, speakers, and practical conference updates."
+  state="published"
+>
+  <div class="news-list">
+    {news.map((item) => (
+      <article>
+        <time datetime={item.data.publishedAt.toISOString()}>
+          {item.data.publishedAt.toLocaleDateString('en-GB')}
+        </time>
+        <h2>
+          <a href={pathFor(`/news/${item.id}/`)}>{item.data.title}</a>
+        </h2>
+        <p>{item.data.summary}</p>
+      </article>
+    ))}
+  </div>
+</ContentLayout>
+<style>
+  article {
+    padding-block: 1.5rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  time {
+    color: var(--color-muted);
+  }
+  h2 {
+    margin: 0.3rem 0;
+  }
+</style>

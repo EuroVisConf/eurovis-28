@@ -112,10 +112,10 @@ than copying unavailable files.
 Use local Markdown content collections, strict schemas, build-time rendering,
 and small progressively enhanced visualizations. Git is the editorial workflow.
 
-This offers readable diffs, durable history, low hosting cost, strong performance,
-and a simple yearly handoff. It fits a volunteer-maintained conference whose
-content changes through reviewable announcements rather than minute-by-minute
-updates.
+This offers readable diffs, durable history, low hosting cost, strong
+performance, and a simple yearly handoff. It fits a volunteer-maintained
+conference whose content changes through reviewable announcements rather than
+minute-by-minute updates.
 
 ### B. Headless CMS backed Astro site
 
@@ -413,9 +413,9 @@ when a concrete visualization cannot reasonably be expressed with these tools.
 ### Direction
 
 The visual idea is a “visualization conference field guide”: precise plotting,
-clear annotations, and deliberate use of the conference's own data. The signature
-element is the live conference timeline/plotting language. Surrounding surfaces
-remain calm and typographically disciplined.
+clear annotations, and deliberate use of the conference's own data. The
+signature element is the live conference timeline/plotting language. Surrounding
+surfaces remain calm and typographically disciplined.
 
 The design avoids decorative gradients, repetitive floating cards, arbitrary
 dashboard metrics, and motion applied to every section.
@@ -438,12 +438,12 @@ Typography uses a self-hosted variable sans face selected by the yearly team,
 with a system fallback. The starter may use Atkinson Hyperlegible Next (subject
 to its redistributed font license) for unusually clear UI/body text and a
 contrasting, restrained display face only if it materially supports that year's
-identity. Font files and license notices live in `public/fonts/`. Body measure is
-limited to approximately 72 characters.
+identity. Font files and license notices live in `public/fonts/`. Body measure
+is limited to approximately 72 characters.
 
-`src/data/theme.ts` maps semantic roles to CSS custom properties. A yearly update
-changes this file and assets under `public/brand/`; components never contain raw
-brand colors or logo paths.
+`src/data/theme.ts` maps semantic roles to CSS custom properties. A yearly
+update changes this file and assets under `public/brand/`; components never
+contain raw brand colors or logo paths.
 
 ### Responsive composition
 
@@ -477,9 +477,10 @@ as the 404 page. Navigation and program interactions have visible focus states,
   schema validation in `src/content.config.ts`.
 - **UI:** Astro components and semantic HTML; vanilla TypeScript only where an
   interaction cannot be expressed accessibly without JavaScript.
-- **Styling:** plain layered CSS, CSS custom properties, and locally hosted fonts.
-- **Unit/content tests:** Vitest for schema helpers, date handling, status logic,
-  path generation, and visualization geometry.
+- **Styling:** plain layered CSS, CSS custom properties, and locally hosted
+  fonts.
+- **Unit/content tests:** Vitest for schema helpers, date handling, status
+  logic, path generation, and visualization geometry.
 - **Browser tests:** Playwright against the production build for navigation,
   empty states, 404 behavior, base-path behavior, responsive journeys, and core
   accessibility checks.
@@ -554,8 +555,8 @@ Two modes are supported by `astro.config.mjs`:
 
 1. **Initial repository URL:** `site` is `https://<org>.github.io` and `base` is
    `/<repository>`. This allows deployment before DNS is ready.
-2. **Custom domain:** `site` is `https://<conference-domain>`, `base` is `/`, and
-   `public/CNAME` contains only `<conference-domain>`.
+2. **Custom domain:** `site` is `https://<conference-domain>`, `base` is `/`,
+   and `public/CNAME` contains only `<conference-domain>`.
 
 All internal URLs are created through Astro's URL handling or a tested `pathFor`
 helper; no component assumes root deployment. Canonical URLs, RSS, sitemap,
@@ -589,8 +590,8 @@ domain are known.
 
 ### Rollback and continuity
 
-Every production deployment maps to a Git commit. Rollback is a revert on
-`main` followed by the normal deploy, or a manual redeploy of the last known good
+Every production deployment maps to a Git commit. Rollback is a revert on `main`
+followed by the normal deploy, or a manual redeploy of the last known good
 commit. The generated `dist/` directory is never committed. GitHub is not the
 only copy: the repository can build on any static host, and the domain can be
 repointed without changing content.
@@ -643,15 +644,15 @@ Provides contribution routes for:
 - changing the yearly theme;
 - changing components or infrastructure.
 
-It includes frontmatter examples, local validation commands, content-state rules,
-image attribution/alt-text requirements, commit and pull-request expectations,
-and an editorial checklist. Policy changes require the responsible chair as a
-reviewer. Dates require a provenance URL and timezone.
+It includes frontmatter examples, local validation commands, content-state
+rules, image attribution/alt-text requirements, commit and pull-request
+expectations, and an editorial checklist. Policy changes require the responsible
+chair as a reviewer. Dates require a provenance URL and timezone.
 
 ### `AGENTS.md`
 
-Gives coding agents a concise map of architecture, authoritative sources, commands,
-and invariants. In particular:
+Gives coding agents a concise map of architecture, authoritative sources,
+commands, and invariants. In particular:
 
 - Markdown content is authoritative; never hardcode conference facts in UI;
 - never duplicate deadlines or program records;
@@ -671,10 +672,10 @@ materially different rules.
 ### License
 
 Project code and original template content use GNU GPL version 3 or later, with
-the full license text in `LICENSE` and SPDX identifiers where appropriate. Fonts,
-photographs, logos, paper templates, and third-party documents retain their own
-licenses and must have attribution/license records. GPL coverage must not be
-misrepresented as ownership of third-party conference assets.
+the full license text in `LICENSE` and SPDX identifiers where appropriate.
+Fonts, photographs, logos, paper templates, and third-party documents retain
+their own licenses and must have attribution/license records. GPL coverage must
+not be misrepresented as ownership of third-party conference assets.
 
 ## 17. Accessibility, privacy, and performance
 
@@ -684,7 +685,8 @@ misrepresented as ownership of third-party conference assets.
 - At 200% zoom and 320 CSS pixels, content does not require horizontal scrolling
   except a program grid that also provides a linear alternative.
 - No cookie banner: the starter has no analytics, trackers, or third-party font
-  requests. If analytics are added later, they require a separate privacy review.
+  requests. If analytics are added later, they require a separate privacy
+  review.
 - External embeds are opt-in click-through links by default.
 - Static HTML contains the complete essential information.
 - Set explicit image dimensions, prefer AVIF/WebP with fallbacks, and maintain a
@@ -746,13 +748,13 @@ These do not block building the reusable template:
 
 ## 21. Builder boundaries
 
-The implementation should prefer focused Astro components and small pure helpers.
-Content schemas are public contributor interfaces and deserve tests. Visualizations
-must query collections and must not create a second data model. Deployment code
-must remain provider-light: GitHub Pages is the default, but the static artifact
-must be portable.
+The implementation should prefer focused Astro components and small pure
+helpers. Content schemas are public contributor interfaces and deserve tests.
+Visualizations must query collections and must not create a second data model.
+Deployment code must remain provider-light: GitHub Pages is the default, but the
+static artifact must be portable.
 
-Where this design leaves copy or yearly facts open, use clearly labelled template
-content rather than inventing official conference policy. Where it leaves a minor
-implementation detail open, prefer the smallest dependency and the clearest HTML
-output.
+Where this design leaves copy or yearly facts open, use clearly labelled
+template content rather than inventing official conference policy. Where it
+leaves a minor implementation detail open, prefer the smallest dependency and
+the clearest HTML output.

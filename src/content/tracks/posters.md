@@ -23,4 +23,3 @@ benefits from direct discussion or hands-on demonstration.
 
 EuroVis 2027 listed this participation route but had not yet published detailed
 requirements on its track page. Treat this entry as a format reference only.
-

@@ -1,10 +1,15 @@
 # Archive Map Frame-Fill Implementation Plan
 
-> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
+> **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:executing-plans
+> to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for
+> tracking.
 
-**Goal:** Remove the inner desktop gutter so the map SVG fills its compact archive frame.
+**Goal:** Remove the inner desktop gutter so the map SVG fills its compact
+archive frame.
 
-**Architecture:** Keep the 68rem figure cap as the sole desktop size constraint and make the child SVG width 100%. Add a browser assertion comparing the rendered stage and SVG widths.
+**Architecture:** Keep the 68rem figure cap as the sole desktop size constraint
+and make the child SVG width 100%. Add a browser assertion comparing the
+rendered stage and SVG widths.
 
 **Tech Stack:** Astro, CSS, Playwright
 
@@ -12,7 +17,8 @@
 
 ## Global Constraints
 
-- Preserve the map projection, geometry, markers, tooltips, and mobile city index.
+- Preserve the map projection, geometry, markers, tooltips, and mobile city
+  index.
 - Preserve the overall 68rem figure cap.
 - Add no JavaScript or runtime dependency.
 
@@ -38,7 +44,9 @@
 - Consumes: `.archive-map`, `.map-stage`, and `.map-plot` rendered geometry.
 - Produces: equal rendered widths for the map stage and SVG on desktop.
 
-- [x] Add a browser assertion that `.map-stage` and `.map-plot` have equal desktop widths.
+- [x] Add a browser assertion that `.map-stage` and `.map-plot` have equal
+      desktop widths.
 - [x] Verify the existing 62rem child cap reproduces the width mismatch.
 - [x] Change the SVG to `width:100%` while retaining the 68rem figure cap.
-- [x] Run checks, builds, link validation, ZIP validation, and visual inspection.
+- [x] Run checks, builds, link validation, ZIP validation, and visual
+      inspection.

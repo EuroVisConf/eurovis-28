@@ -39,16 +39,16 @@ with `npm run package:template`.
 
 ## Content map
 
-| Content | Location | Owns |
-| --- | --- | --- |
-| Tracks | `src/content/tracks/` | scope, format, review model |
-| Calls | `src/content/calls/` | call text and all deadlines |
-| Guidelines | `src/content/guidelines/` | author/reviewer policy |
-| News | `src/content/news/` | dated announcements |
-| Partners | `src/content/partners/` | supporter tier, link, logo, publication state |
-| Program | `src/content/program/` | sessions and contributions |
-| Workshops/events | `src/content/events/` | event status and details |
-| General pages | `src/content/pages/` | venue, registration, conduct |
+| Content          | Location                  | Owns                                          |
+| ---------------- | ------------------------- | --------------------------------------------- |
+| Tracks           | `src/content/tracks/`     | scope, format, review model                   |
+| Calls            | `src/content/calls/`      | call text and all deadlines                   |
+| Guidelines       | `src/content/guidelines/` | author/reviewer policy                        |
+| News             | `src/content/news/`       | dated announcements                           |
+| Partners         | `src/content/partners/`   | supporter tier, link, logo, publication state |
+| Program          | `src/content/program/`    | sessions and contributions                    |
+| Workshops/events | `src/content/events/`     | event status and details                      |
+| General pages    | `src/content/pages/`      | venue, registration, conduct                  |
 
 Browser-served assets live under `public/assets/`: use `images/` for credited
 editorial images, `documents/` for public PDFs, and `downloads/` for generated
@@ -58,13 +58,13 @@ The tiny footer plot mark (or typing `chicken` outside an editable control)
 reveals an optional keyboard-and-touch runner. It is a nonessential easter egg:
 conference information and navigation never depend on it.
 
-Previous editions live in `src/data/archive.ts`; after each conference,
-add the completed year with a durable site link and approximate city-centre
-coordinates. Partner marks belong in `public/assets/images/partners/` and
-render only when their Markdown record is explicitly `published`.
+Previous editions live in `src/data/archive.ts`; after each conference, add the
+completed year with a durable site link and approximate city-centre coordinates.
+Partner marks belong in `public/assets/images/partners/` and render only when
+their Markdown record is explicitly `published`.
 
-Deadlines exist only in call frontmatter. The call page, deadline list, home-page
-status, and timeline all query that same record.
+Deadlines exist only in call frontmatter. The call page, deadline list,
+home-page status, and timeline all query that same record.
 
 See [CONTRIBUTING.md](CONTRIBUTING.md) for editorial examples,
 [AGENTS.md](AGENTS.md) for coding-agent rules, and
@@ -75,4 +75,3 @@ See [CONTRIBUTING.md](CONTRIBUTING.md) for editorial examples,
 The software is GPL-3.0-or-later. Conference logos, photographs, fonts, paper
 templates, and other third-party assets keep their own terms; record them in
 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-

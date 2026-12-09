@@ -1,7 +1,76 @@
 ---
-import { getCollection } from 'astro:content'; import SectionIndex from '../../components/content/SectionIndex.astro'; import { conference } from '../../data/conference'; import { visibleEntries } from '../../lib/queries'; import { contactView } from '../../lib/contact';
-const people=visibleEntries(await getCollection('people')); const contact=contactView(conference.contact); const items=[{title:'News',href:'/news/',description:'Confirmed conference updates.'},{title:'Venue',href:'/venue/',description:'EuroVis 2028 in Paris.'},{title:'Previous editions',href:'/about/archive/',description:'Explore 38 editions across Europe.'},{title:'Code of conduct',href:'/code-of-conduct/',description:'How we care for the community.'},{title:'Contact',href:'#contact',description:'Find the right organizing team.'}];
+import { getCollection } from 'astro:content';
+import SectionIndex from '../../components/content/SectionIndex.astro';
+import { conference } from '../../data/conference';
+import { visibleEntries } from '../../lib/queries';
+import { contactView } from '../../lib/contact';
+const people = visibleEntries(await getCollection('people'));
+const contact = contactView(conference.contact);
+const items = [
+  {
+    title: 'News',
+    href: '/news/',
+    description: 'Confirmed conference updates.',
+  },
+  { title: 'Venue', href: '/venue/', description: 'EuroVis 2028 in Paris.' },
+  {
+    title: 'Previous editions',
+    href: '/about/archive/',
+    description: 'Explore 38 editions across Europe.',
+  },
+  {
+    title: 'Code of conduct',
+    href: '/code-of-conduct/',
+    description: 'How we care for the community.',
+  },
+  {
+    title: 'Contact',
+    href: '#contact',
+    description: 'Find the right organizing team.',
+  },
+];
 ---
-<SectionIndex kicker="The conference" title="About EuroVis" summary="An annual meeting for visualization research, practice, and the community that connects them." {items}><section id="organizers"><h2>Organizers</h2>{people.map(person=><article><strong>{person.data.name}</strong><span>{person.data.role}</span><small>{person.data.affiliation}</small></article>)}</section><section id="contact"><h2>Contact</h2>{contact.kind === 'mail' ? <p>Email the organizing team at <a href={`mailto:${contact.address}`}>{contact.address}</a>.</p> : <p>{contact.label}</p>}</section></SectionIndex>
-<style>section{max-width:48rem;margin-block:3rem}article{display:grid;padding:1rem 0;border-top:1px solid var(--color-line)}article span,article small{color:var(--color-muted)}</style>
 
+<SectionIndex
+  kicker="The conference"
+  title="About EuroVis"
+  summary="An annual meeting for visualization research, practice, and the community that connects them."
+  {items}
+>
+  <section id="organizers">
+    <h2>Organizers</h2>
+    {people.map((person) => (
+      <article>
+        <strong>{person.data.name}</strong>
+        <span>{person.data.role}</span>
+        <small>{person.data.affiliation}</small>
+      </article>
+    ))}
+  </section>
+  <section id="contact">
+    <h2>Contact</h2>
+    {contact.kind === 'mail' ? (
+      <p>
+        Email the organizing team at{' '}
+        <a href={`mailto:${contact.address}`}>{contact.address}</a>.
+      </p>
+    ) : (
+      <p>{contact.label}</p>
+    )}
+  </section>
+</SectionIndex>
+<style>
+  section {
+    max-width: 48rem;
+    margin-block: 3rem;
+  }
+  article {
+    display: grid;
+    padding: 1rem 0;
+    border-top: 1px solid var(--color-line);
+  }
+  article span,
+  article small {
+    color: var(--color-muted);
+  }
+</style>

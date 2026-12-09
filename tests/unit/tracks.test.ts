@@ -14,11 +14,15 @@ const expectedTrackIds = [
 ];
 
 async function frontmatter(directory: string) {
-  const files = (await readdir(resolve(directory))).filter((file) => file.endsWith('.md')).sort();
-  return Promise.all(files.map(async (file) => {
-    const source = await readFile(resolve(directory, file), 'utf8');
-    return { id: basename(file, '.md'), data: parse(source.split('---')[1]) };
-  }));
+  const files = (await readdir(resolve(directory)))
+    .filter((file) => file.endsWith('.md'))
+    .sort();
+  return Promise.all(
+    files.map(async (file) => {
+      const source = await readFile(resolve(directory, file), 'utf8');
+      return { id: basename(file, '.md'), data: parse(source.split('---')[1]) };
+    }),
+  );
 }
 
 describe('track reference content', () => {
@@ -26,7 +30,9 @@ describe('track reference content', () => {
     const tracks = await frontmatter('src/content/tracks');
     const calls = await frontmatter('src/content/calls');
     expect(tracks.map(({ id }) => id)).toEqual(expectedTrackIds);
-    expect(calls.map(({ data }) => data.track).sort()).toEqual(expectedTrackIds);
+    expect(calls.map(({ data }) => data.track).sort()).toEqual(
+      expectedTrackIds,
+    );
 
     const callById = new Map(calls.map((call) => [call.id, call]));
     for (const track of tracks) {

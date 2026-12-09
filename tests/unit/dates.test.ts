@@ -1,5 +1,9 @@
 import { describe, expect, it } from 'vitest';
-import { conferenceDateLabel, isAoE, sortMilestones } from '../../src/lib/dates';
+import {
+  conferenceDateLabel,
+  isAoE,
+  sortMilestones,
+} from '../../src/lib/dates';
 
 describe('conference dates', () => {
   it('recognizes Anywhere on Earth timestamps', () => {
@@ -16,8 +20,21 @@ describe('conference dates', () => {
   });
 
   it('formats announced conference dates and safely falls back for incomplete dates', () => {
-    expect(conferenceDateLabel({ startDate: '2028-05-31', endDate: '2028-06-04', dateFallback: 'Dates to be announced' })).toBe('31 May–4 June 2028');
-    expect(conferenceDateLabel({ dateFallback: 'Dates to be announced' })).toBe('Dates to be announced');
-    expect(conferenceDateLabel({ startDate: '2028-05-31', dateFallback: 'Dates to be announced' })).toBe('Dates to be announced');
+    expect(
+      conferenceDateLabel({
+        startDate: '2028-05-31',
+        endDate: '2028-06-04',
+        dateFallback: 'Dates to be announced',
+      }),
+    ).toBe('31 May–4 June 2028');
+    expect(conferenceDateLabel({ dateFallback: 'Dates to be announced' })).toBe(
+      'Dates to be announced',
+    );
+    expect(
+      conferenceDateLabel({
+        startDate: '2028-05-31',
+        dateFallback: 'Dates to be announced',
+      }),
+    ).toBe('Dates to be announced');
   });
 });

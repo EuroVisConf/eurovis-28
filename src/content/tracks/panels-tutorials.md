@@ -1,7 +1,9 @@
 ---
 title: Panels & Tutorials
 shortTitle: Panels & tutorials
-summary: Community-led discussions and teaching sessions for timely visualization topics.
+summary:
+  Community-led discussions and teaching sessions for timely visualization
+  topics.
 state: scheduled
 expected: EuroVis 2028 call to be announced
 nextAction:

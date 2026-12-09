@@ -3,85 +3,438 @@ import { conference } from '../../data/conference';
 ---
 
 <div class="runner" data-chicken-runner hidden aria-hidden="true">
-  <div class="runner-panel" data-panel role="dialog" aria-modal="true" aria-labelledby="runner-title" aria-describedby="runner-help" tabindex="-1">
+  <div
+    class="runner-panel"
+    data-panel
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="runner-title"
+    aria-describedby="runner-help"
+    tabindex="-1"
+  >
     <header class="runner-header">
       <div>
         <p class="runner-kicker">{conference.city} egg-spedition</p>
         <h2 id="runner-title">Chicken run</h2>
       </div>
-      <div class="runner-score" aria-label="Game score"><span>Eggs <b data-score>0</b></span><span>Best <b data-best>0</b></span></div>
-      <button class="runner-step" data-step type="button">Advance turn</button>
-      <button class="runner-close" type="button" aria-label="Close chicken run">×</button>
+      <div class="runner-score" aria-label="Game score">
+        <span>
+          Eggs <b data-score>0</b>
+        </span>
+        <span>
+          Best <b data-best>0</b>
+        </span>
+      </div>
+      <button class="runner-step" data-step type="button">
+        Advance turn
+      </button>
+      <button class="runner-close" type="button" aria-label="Close chicken run">
+        ×
+      </button>
     </header>
 
-    <div class="runner-world" data-world aria-label="Chicken runner game" tabindex="-1">
-      <svg class="paris-landmarks" viewBox="0 0 640 160" preserveAspectRatio="xMidYMax meet" aria-hidden="true" focusable="false">
-        <path class="paris-roofs" d="M0 143h48v-18h28v18h35v-29h31v29h55v-21h38v21h170v-25h42v25h38v-16h30v16h125v17H0z" />
-        <g class="eiffel" transform="translate(448 8)"><path d="M54 0 43 23l7 5-12 38h-8l-8 38H8v12h35v-12H30l8-38h32l8 38H65v12h35v-12H86l-8-38h-8L58 28l7-5zM43 58l11-31 11 31zm-8 46 8-30h22l8 30z" /></g>
-        <g class="arc" transform="translate(265 75)"><path d="M0 68h105v-9h-8V18h-7V8H15v10H8v41H0zm25-9V36c0-16 9-24 27-24s28 8 28 24v23H68V38c0-10-5-15-16-15s-15 5-15 15v21z" /><path d="M18 18h69M15 28h75" class="arc-lines" /></g>
+    <div
+      class="runner-world"
+      data-world
+      aria-label="Chicken runner game"
+      tabindex="-1"
+    >
+      <svg
+        class="paris-landmarks"
+        viewBox="0 0 640 160"
+        preserveAspectRatio="xMidYMax meet"
+        aria-hidden="true"
+        focusable="false"
+      >
+        <path
+          class="paris-roofs"
+          d="M0 143h48v-18h28v18h35v-29h31v29h55v-21h38v21h170v-25h42v25h38v-16h30v16h125v17H0z"
+        />
+        <g class="eiffel" transform="translate(448 8)">
+          <path d="M54 0 43 23l7 5-12 38h-8l-8 38H8v12h35v-12H30l8-38h32l8 38H65v12h35v-12H86l-8-38h-8L58 28l7-5zM43 58l11-31 11 31zm-8 46 8-30h22l8 30z" />
+        </g>
+        <g class="arc" transform="translate(265 75)">
+          <path d="M0 68h105v-9h-8V18h-7V8H15v10H8v41H0zm25-9V36c0-16 9-24 27-24s28 8 28 24v23H68V38c0-10-5-15-16-15s-15 5-15 15v21z" />
+          <path d="M18 18h69M15 28h75" class="arc-lines" />
+        </g>
       </svg>
       <div class="runner-ground" aria-hidden="true"></div>
-      <div class="runner-chicken" data-player role="img" aria-label="A tiny running chicken">
-        <div class="chicken-gait"><span class="chicken-comb"></span><span class="chicken-eye"></span><span class="chicken-beak"></span><span class="chicken-wing"></span><span class="chicken-leg leg-a"></span><span class="chicken-leg leg-b"></span></div>
+      <div
+        class="runner-chicken"
+        data-player
+        role="img"
+        aria-label="A tiny running chicken"
+      >
+        <div class="chicken-gait">
+          <span class="chicken-comb"></span>
+          <span class="chicken-eye"></span>
+          <span class="chicken-beak"></span>
+          <span class="chicken-wing"></span>
+          <span class="chicken-leg leg-a"></span>
+          <span class="chicken-leg leg-b"></span>
+        </div>
       </div>
       <div data-entities></div>
       <div class="runner-curtain" data-curtain>
-        <p class="runner-status" data-status>Ready for a very serious research expedition?</p>
-        <button class="runner-action" data-action type="button">Start game</button>
+        <p class="runner-status" data-status>
+          Ready for a very serious research expedition?
+        </p>
+        <button class="runner-action" data-action type="button">
+          Start game
+        </button>
       </div>
     </div>
-    <p id="runner-help" class="runner-help"><kbd>Space</kbd> / <kbd>↑</kbd> / tap to jump and collect eggs. Avoid the paper stacks. In reduced-motion turn mode, <kbd>→</kbd> advances without jumping. <span data-live class="sr-only" aria-live="polite"></span></p>
+    <p id="runner-help" class="runner-help">
+      <kbd>Space</kbd> / <kbd>↑</kbd> / tap to jump and collect eggs. Avoid the
+      paper stacks. In reduced-motion turn mode, <kbd>→</kbd> advances without
+      jumping. <span data-live class="sr-only" aria-live="polite"></span>
+    </p>
   </div>
 </div>
 
 <style>
-  .runner { position: fixed; z-index: 80; inset: 0; display: grid; align-items: end; padding: 1rem; background: rgb(18 63 102 / 28%); }
-  .runner[hidden] { display: none; }
-  .runner-panel { width: min(52rem, 100%); margin-inline: auto; border: 2px solid var(--color-ink); background: #fffef4; box-shadow: 8px 8px 0 rgb(18 63 102 / 20%); }
-  .runner-header { min-height: 4.25rem; display: grid; grid-template-columns: 1fr auto auto auto; align-items: center; gap: 1rem; padding: .65rem .8rem; border-bottom: 1px solid var(--color-line); }
-  .runner-kicker { margin: 0; color: var(--color-signal); font-size: .68rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
-  .runner h2 { margin: 0; font-family: var(--font-display); font-size: 1.25rem; line-height: 1.1; }
-  .runner-score { display: flex; gap: 1rem; font-size: .76rem; font-variant-numeric: tabular-nums; text-transform: uppercase; }
-  .runner-score b { color: var(--color-brand); font-size: 1.05rem; }
-  .runner-close, .runner-action { min-width: 44px; min-height: 44px; border: 1px solid var(--color-ink); background: white; color: var(--color-ink); cursor: pointer; }
-  .runner-step { display: none; min-height: 44px; border: 1px solid var(--color-ink); background: white; color: var(--color-ink); cursor: pointer; }
-  .runner-close { font-size: 1.35rem; }
-  .runner-world { position: relative; height: clamp(11rem, 30vw, 15rem); overflow: hidden; cursor: pointer; touch-action: manipulation; background: linear-gradient(#e8f2f5 0 72%, #fffef4 72%); }
-  .runner-ground { position: absolute; right: 0; bottom: 2rem; left: 0; border-top: 3px solid var(--color-ink); }
-  .paris-landmarks { position: absolute; z-index: 0; right: 0; bottom: 2.2rem; left: 0; width: 100%; height: calc(100% - 2.2rem); color: var(--color-brand); opacity: .13; pointer-events: none; }
-  .paris-landmarks path { fill: currentColor; }
-  .paris-landmarks .arc-lines { fill: none; stroke: #fff; stroke-width: 3; }
-  .runner-chicken { position: absolute; z-index: 2; bottom: 2.2rem; left: 10%; width: 2.7rem; height: 2.8rem; transform: translateY(calc(var(--player-y, 0) * -1px)); }
-  .chicken-gait { position: absolute; inset: 0; box-sizing: border-box; border: 3px solid var(--color-ink); border-radius: 55% 55% 45% 45%; background: white; animation: none; }
-  .chicken-comb { position: absolute; top: -.65rem; left: .75rem; width: 1rem; height: .7rem; background: #d13232; clip-path: polygon(0 100%,15% 10%,50% 55%,78% 0,100% 100%); }
-  .chicken-eye { position: absolute; top: .5rem; right: .35rem; width: .28rem; height: .28rem; border-radius: 50%; background: var(--color-ink); }
-  .chicken-beak { position: absolute; top: .8rem; right: -.65rem; width: .7rem; height: .55rem; background: var(--color-signal); clip-path: polygon(0 0,100% 50%,0 100%); }
-  .chicken-wing { position: absolute; top: 1rem; left: .25rem; width: 1.25rem; height: .9rem; border: 2px solid var(--color-brand); border-radius: 50%; transform: rotate(-12deg); transform-origin: 80% 50%; }
-  .chicken-leg { position: absolute; bottom: -.68rem; width: 2px; height: .72rem; background: var(--color-ink); transform-origin: 50% 0; }
-  .leg-a { left: .82rem; } .leg-b { right: .72rem; }
-  [data-mode="running"] .chicken-gait { animation: chicken-gait .28s steps(2, end) infinite; }
-  [data-mode="running"] .chicken-wing { animation: chicken-wing .28s steps(2, end) infinite; }
-  [data-mode="running"] .leg-a { animation: chicken-leg-a .28s steps(2, end) infinite; }
-  [data-mode="running"] .leg-b { animation: chicken-leg-b .28s steps(2, end) infinite; }
-  :global(.runner-entity) { position: absolute; z-index: 1; bottom: 2.2rem; left: calc(var(--entity-x) / 640 * 100%); width: calc(var(--entity-width) / 640 * 100%); min-width: 10px; height: calc(var(--entity-height) * 1px); transform: translateY(calc(var(--entity-y) * -1px)); }
-  :global(.runner-entity[data-kind="egg"]) { min-width: 15px; max-width: 22px; border: 2px solid var(--color-signal); border-radius: 50% 50% 45% 45%; background: #fff8d6; }
-  :global(.runner-entity[data-kind="obstacle"]) { min-width: 16px; border: 2px solid var(--color-brand); background: repeating-linear-gradient(0deg,#fff 0 5px,var(--color-line) 5px 7px); box-shadow: 4px 0 0 var(--color-signal); }
-  .runner-curtain { position: absolute; z-index: 4; inset: 0; display: grid; place-content: center; justify-items: center; gap: .75rem; padding: 1rem; text-align: center; background: rgb(255 254 244 / 82%); }
-  .runner-curtain[hidden] { display: none; }
-  .runner-status { margin: 0; font-family: var(--font-display); font-size: clamp(1rem, 3vw, 1.4rem); font-weight: 650; }
-  .runner-action { padding-inline: 1.2rem; background: var(--color-brand); color: white; font-weight: 750; }
-  .runner-help { margin: 0; padding: .55rem .8rem; color: var(--color-muted); font-size: .72rem; }
-  kbd { padding: .05rem .3rem; border: 1px solid var(--color-line); border-bottom-width: 2px; background: white; font-family: inherit; }
-  @keyframes chicken-gait { 0%,100% { translate: 0 0; } 50% { translate: 0 -2px; } }
-  @keyframes chicken-wing { 0%,100% { transform: rotate(-18deg); } 50% { transform: rotate(2deg); } }
-  @keyframes chicken-leg-a { 0%,100% { transform: rotate(24deg); } 50% { transform: rotate(-24deg); } }
-  @keyframes chicken-leg-b { 0%,100% { transform: rotate(-24deg); } 50% { transform: rotate(24deg); } }
-  @media (max-width: 480px) { .runner { padding: .35rem; } .runner-header { grid-template-columns: 1fr auto; gap: .5rem; } .runner-score { grid-row: 2; grid-column: 1 / -1; } .runner-step { grid-row: 3; grid-column: 1 / -1; } .runner-close { grid-row: 1; grid-column: 2; } .runner-help { font-size: .67rem; } }
-  @media (prefers-reduced-motion: reduce) { .runner-chicken, :global(.runner-entity) { transition: none; } .chicken-gait,.chicken-wing,.chicken-leg { animation: none !important; } .runner-step { display: inline-block; } }
+  .runner {
+    position: fixed;
+    z-index: 80;
+    inset: 0;
+    display: grid;
+    align-items: end;
+    padding: 1rem;
+    background: rgb(18 63 102 / 28%);
+  }
+  .runner[hidden] {
+    display: none;
+  }
+  .runner-panel {
+    width: min(52rem, 100%);
+    margin-inline: auto;
+    border: 2px solid var(--color-ink);
+    background: #fffef4;
+    box-shadow: 8px 8px 0 rgb(18 63 102 / 20%);
+  }
+  .runner-header {
+    min-height: 4.25rem;
+    display: grid;
+    grid-template-columns: 1fr auto auto auto;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.65rem 0.8rem;
+    border-bottom: 1px solid var(--color-line);
+  }
+  .runner-kicker {
+    margin: 0;
+    color: var(--color-signal);
+    font-size: 0.68rem;
+    font-weight: 800;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+  .runner h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    line-height: 1.1;
+  }
+  .runner-score {
+    display: flex;
+    gap: 1rem;
+    font-size: 0.76rem;
+    font-variant-numeric: tabular-nums;
+    text-transform: uppercase;
+  }
+  .runner-score b {
+    color: var(--color-brand);
+    font-size: 1.05rem;
+  }
+  .runner-close,
+  .runner-action {
+    min-width: 44px;
+    min-height: 44px;
+    border: 1px solid var(--color-ink);
+    background: white;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .runner-step {
+    display: none;
+    min-height: 44px;
+    border: 1px solid var(--color-ink);
+    background: white;
+    color: var(--color-ink);
+    cursor: pointer;
+  }
+  .runner-close {
+    font-size: 1.35rem;
+  }
+  .runner-world {
+    position: relative;
+    height: clamp(11rem, 30vw, 15rem);
+    overflow: hidden;
+    cursor: pointer;
+    touch-action: manipulation;
+    background: linear-gradient(#e8f2f5 0 72%, #fffef4 72%);
+  }
+  .runner-ground {
+    position: absolute;
+    right: 0;
+    bottom: 2rem;
+    left: 0;
+    border-top: 3px solid var(--color-ink);
+  }
+  .paris-landmarks {
+    position: absolute;
+    z-index: 0;
+    right: 0;
+    bottom: 2.2rem;
+    left: 0;
+    width: 100%;
+    height: calc(100% - 2.2rem);
+    color: var(--color-brand);
+    opacity: 0.13;
+    pointer-events: none;
+  }
+  .paris-landmarks path {
+    fill: currentColor;
+  }
+  .paris-landmarks .arc-lines {
+    fill: none;
+    stroke: #fff;
+    stroke-width: 3;
+  }
+  .runner-chicken {
+    position: absolute;
+    z-index: 2;
+    bottom: 2.2rem;
+    left: 10%;
+    width: 2.7rem;
+    height: 2.8rem;
+    transform: translateY(calc(var(--player-y, 0) * -1px));
+  }
+  .chicken-gait {
+    position: absolute;
+    inset: 0;
+    box-sizing: border-box;
+    border: 3px solid var(--color-ink);
+    border-radius: 55% 55% 45% 45%;
+    background: white;
+    animation: none;
+  }
+  .chicken-comb {
+    position: absolute;
+    top: -0.65rem;
+    left: 0.75rem;
+    width: 1rem;
+    height: 0.7rem;
+    background: #d13232;
+    clip-path: polygon(0 100%, 15% 10%, 50% 55%, 78% 0, 100% 100%);
+  }
+  .chicken-eye {
+    position: absolute;
+    top: 0.5rem;
+    right: 0.35rem;
+    width: 0.28rem;
+    height: 0.28rem;
+    border-radius: 50%;
+    background: var(--color-ink);
+  }
+  .chicken-beak {
+    position: absolute;
+    top: 0.8rem;
+    right: -0.65rem;
+    width: 0.7rem;
+    height: 0.55rem;
+    background: var(--color-signal);
+    clip-path: polygon(0 0, 100% 50%, 0 100%);
+  }
+  .chicken-wing {
+    position: absolute;
+    top: 1rem;
+    left: 0.25rem;
+    width: 1.25rem;
+    height: 0.9rem;
+    border: 2px solid var(--color-brand);
+    border-radius: 50%;
+    transform: rotate(-12deg);
+    transform-origin: 80% 50%;
+  }
+  .chicken-leg {
+    position: absolute;
+    bottom: -0.68rem;
+    width: 2px;
+    height: 0.72rem;
+    background: var(--color-ink);
+    transform-origin: 50% 0;
+  }
+  .leg-a {
+    left: 0.82rem;
+  }
+  .leg-b {
+    right: 0.72rem;
+  }
+  [data-mode='running'] .chicken-gait {
+    animation: chicken-gait 0.28s steps(2, end) infinite;
+  }
+  [data-mode='running'] .chicken-wing {
+    animation: chicken-wing 0.28s steps(2, end) infinite;
+  }
+  [data-mode='running'] .leg-a {
+    animation: chicken-leg-a 0.28s steps(2, end) infinite;
+  }
+  [data-mode='running'] .leg-b {
+    animation: chicken-leg-b 0.28s steps(2, end) infinite;
+  }
+  :global(.runner-entity) {
+    position: absolute;
+    z-index: 1;
+    bottom: 2.2rem;
+    left: calc(var(--entity-x) / 640 * 100%);
+    width: calc(var(--entity-width) / 640 * 100%);
+    min-width: 10px;
+    height: calc(var(--entity-height) * 1px);
+    transform: translateY(calc(var(--entity-y) * -1px));
+  }
+  :global(.runner-entity[data-kind='egg']) {
+    min-width: 15px;
+    max-width: 22px;
+    border: 2px solid var(--color-signal);
+    border-radius: 50% 50% 45% 45%;
+    background: #fff8d6;
+  }
+  :global(.runner-entity[data-kind='obstacle']) {
+    min-width: 16px;
+    border: 2px solid var(--color-brand);
+    background: repeating-linear-gradient(
+      0deg,
+      #fff 0 5px,
+      var(--color-line) 5px 7px
+    );
+    box-shadow: 4px 0 0 var(--color-signal);
+  }
+  .runner-curtain {
+    position: absolute;
+    z-index: 4;
+    inset: 0;
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 0.75rem;
+    padding: 1rem;
+    text-align: center;
+    background: rgb(255 254 244 / 82%);
+  }
+  .runner-curtain[hidden] {
+    display: none;
+  }
+  .runner-status {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1rem, 3vw, 1.4rem);
+    font-weight: 650;
+  }
+  .runner-action {
+    padding-inline: 1.2rem;
+    background: var(--color-brand);
+    color: white;
+    font-weight: 750;
+  }
+  .runner-help {
+    margin: 0;
+    padding: 0.55rem 0.8rem;
+    color: var(--color-muted);
+    font-size: 0.72rem;
+  }
+  kbd {
+    padding: 0.05rem 0.3rem;
+    border: 1px solid var(--color-line);
+    border-bottom-width: 2px;
+    background: white;
+    font-family: inherit;
+  }
+  @keyframes chicken-gait {
+    0%,
+    100% {
+      translate: 0 0;
+    }
+    50% {
+      translate: 0 -2px;
+    }
+  }
+  @keyframes chicken-wing {
+    0%,
+    100% {
+      transform: rotate(-18deg);
+    }
+    50% {
+      transform: rotate(2deg);
+    }
+  }
+  @keyframes chicken-leg-a {
+    0%,
+    100% {
+      transform: rotate(24deg);
+    }
+    50% {
+      transform: rotate(-24deg);
+    }
+  }
+  @keyframes chicken-leg-b {
+    0%,
+    100% {
+      transform: rotate(-24deg);
+    }
+    50% {
+      transform: rotate(24deg);
+    }
+  }
+  @media (max-width: 480px) {
+    .runner {
+      padding: 0.35rem;
+    }
+    .runner-header {
+      grid-template-columns: 1fr auto;
+      gap: 0.5rem;
+    }
+    .runner-score {
+      grid-row: 2;
+      grid-column: 1 / -1;
+    }
+    .runner-step {
+      grid-row: 3;
+      grid-column: 1 / -1;
+    }
+    .runner-close {
+      grid-row: 1;
+      grid-column: 2;
+    }
+    .runner-help {
+      font-size: 0.67rem;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .runner-chicken,
+    :global(.runner-entity) {
+      transition: none;
+    }
+    .chicken-gait,
+    .chicken-wing,
+    .chicken-leg {
+      animation: none !important;
+    }
+    .runner-step {
+      display: inline-block;
+    }
+  }
 </style>
 
 <script>
-  import { createGameState, jumpGame, restartGame, startGame, stepGame, pauseGame } from '../../lib/chicken-game';
+  import {
+    createGameState,
+    jumpGame,
+    restartGame,
+    startGame,
+    stepGame,
+    pauseGame,
+  } from '../../lib/chicken-game';
 
   const root = document.querySelector<HTMLElement>('[data-chicken-runner]');
   const trigger = document.querySelector<HTMLButtonElement>('.plot-mark');
@@ -97,82 +450,268 @@ import { conference } from '../../data/conference';
   const score = root?.querySelector<HTMLElement>('[data-score]');
   const best = root?.querySelector<HTMLElement>('[data-best]');
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const hasFrameApi = typeof window.requestAnimationFrame === 'function' && typeof window.cancelAnimationFrame === 'function';
-  const requestFrame = hasFrameApi ? window.requestAnimationFrame.bind(window) : ((callback: FrameRequestCallback) => window.setTimeout(() => callback(performance.now()), 16));
-  const cancelFrame = hasFrameApi ? window.cancelAnimationFrame.bind(window) : window.clearTimeout.bind(window);
+  const hasFrameApi =
+    typeof window.requestAnimationFrame === 'function' &&
+    typeof window.cancelAnimationFrame === 'function';
+  const requestFrame = hasFrameApi
+    ? window.requestAnimationFrame.bind(window)
+    : (callback: FrameRequestCallback) =>
+        window.setTimeout(() => callback(performance.now()), 16);
+  const cancelFrame = hasFrameApi
+    ? window.cancelAnimationFrame.bind(window)
+    : window.clearTimeout.bind(window);
   let state = createGameState(readBest());
   let frame = 0;
   let previous = 0;
   let typed = '';
   let returnFocus: HTMLElement | null = null;
 
-  function readBest() { try { return Number(localStorage.getItem('eurovis-chicken-best')) || 0; } catch { return 0; } }
-  function saveBest() { try { localStorage.setItem('eurovis-chicken-best', String(state.bestScore)); } catch { /* Storage is optional. */ } }
+  function readBest() {
+    try {
+      return Number(localStorage.getItem('eurovis-chicken-best')) || 0;
+    } catch {
+      return 0;
+    }
+  }
+  function saveBest() {
+    try {
+      localStorage.setItem('eurovis-chicken-best', String(state.bestScore));
+    } catch {
+      /* Storage is optional. */
+    }
+  }
   function render() {
-    if (!player || !entities || !score || !best || !curtain || !status || !action || !stepButton) return;
+    if (
+      !player ||
+      !entities ||
+      !score ||
+      !best ||
+      !curtain ||
+      !status ||
+      !action ||
+      !stepButton
+    )
+      return;
     if (root) root.dataset.mode = state.mode;
     player.style.setProperty('--player-y', String(state.player.y));
-    score.textContent = String(state.score); best.textContent = String(state.bestScore);
-    entities.replaceChildren(...state.entities.map((item) => {
-      const element = document.createElement('i'); element.className = 'runner-entity'; element.dataset.kind = item.kind;
-      element.setAttribute('role', 'img'); element.setAttribute('aria-label', item.kind === 'egg' ? 'Collectible egg' : 'Paper-stack obstacle');
-      element.style.setProperty('--entity-x', String(item.x)); element.style.setProperty('--entity-y', String(item.y));
-      element.style.setProperty('--entity-width', String(item.width)); element.style.setProperty('--entity-height', String(item.height)); return element;
-    }));
+    score.textContent = String(state.score);
+    best.textContent = String(state.bestScore);
+    entities.replaceChildren(
+      ...state.entities.map((item) => {
+        const element = document.createElement('i');
+        element.className = 'runner-entity';
+        element.dataset.kind = item.kind;
+        element.setAttribute('role', 'img');
+        element.setAttribute(
+          'aria-label',
+          item.kind === 'egg' ? 'Collectible egg' : 'Paper-stack obstacle',
+        );
+        element.style.setProperty('--entity-x', String(item.x));
+        element.style.setProperty('--entity-y', String(item.y));
+        element.style.setProperty('--entity-width', String(item.width));
+        element.style.setProperty('--entity-height', String(item.height));
+        return element;
+      }),
+    );
     curtain.hidden = state.mode === 'running' || state.mode === 'paused';
     stepButton.disabled = state.mode !== 'running';
-    if (state.mode === 'ready') { status.textContent = 'Ready for a very serious research expedition?'; action.textContent = 'Start game'; }
-    if (state.mode === 'game-over') { status.textContent = `Paper stack! You collected ${state.score} egg${state.score === 1 ? '' : 's'}.`; action.textContent = 'Run again'; saveBest(); }
+    if (state.mode === 'ready') {
+      status.textContent = 'Ready for a very serious research expedition?';
+      action.textContent = 'Start game';
+    }
+    if (state.mode === 'game-over') {
+      status.textContent = `Paper stack! You collected ${state.score} egg${state.score === 1 ? '' : 's'}.`;
+      action.textContent = 'Run again';
+      saveBest();
+    }
   }
   function tick(now: number) {
     if (state.mode !== 'running' || reducedMotion.matches) return;
     const oldScore = state.score;
-    state = stepGame(state, previous ? now - previous : 16); previous = now; render();
-    if (state.score > oldScore) announce(`Egg collected. Score ${state.score}.`);
-    if (state.mode === 'running') frame = requestFrame(tick); else { announce(`Game over. ${state.score} eggs collected.`); action?.focus(); }
+    state = stepGame(state, previous ? now - previous : 16);
+    previous = now;
+    render();
+    if (state.score > oldScore)
+      announce(`Egg collected. Score ${state.score}.`);
+    if (state.mode === 'running') frame = requestFrame(tick);
+    else {
+      announce(`Game over. ${state.score} eggs collected.`);
+      action?.focus();
+    }
   }
   function begin() {
     if (state.mode === 'game-over') state = restartGame(state);
-    state = startGame(state); previous = 0; render(); world?.focus();
-    announce(reducedMotion.matches ? 'Turn mode started. Each jump advances the run.' : 'Game started.');
-    if (reducedMotion.matches) stepReduced(); else { cancelFrame(frame); frame = requestFrame(tick); }
+    state = startGame(state);
+    previous = 0;
+    render();
+    world?.focus();
+    announce(
+      reducedMotion.matches
+        ? 'Turn mode started. Each jump advances the run.'
+        : 'Game started.',
+    );
+    if (reducedMotion.matches) stepReduced();
+    else {
+      cancelFrame(frame);
+      frame = requestFrame(tick);
+    }
   }
   function stepReduced() {
     const oldScore = state.score;
-    for (let i = 0; i < 12 && state.mode === 'running'; i++) state = stepGame(state, 16);
+    for (let i = 0; i < 12 && state.mode === 'running'; i++)
+      state = stepGame(state, 16);
     render();
-    if (state.score > oldScore) announce(`Egg collected. Score ${state.score}.`);
-    if (state.mode === 'game-over') { announce(`Game over. ${state.score} eggs collected.`); action?.focus(); }
+    if (state.score > oldScore)
+      announce(`Egg collected. Score ${state.score}.`);
+    if (state.mode === 'game-over') {
+      announce(`Game over. ${state.score} eggs collected.`);
+      action?.focus();
+    }
   }
   function activateJump() {
-    if (state.mode === 'ready' || state.mode === 'game-over') { begin(); return; }
+    if (state.mode === 'ready' || state.mode === 'game-over') {
+      begin();
+      return;
+    }
     if (state.mode !== 'running') return;
-    state = jumpGame(state); if (reducedMotion.matches) stepReduced(); render();
+    state = jumpGame(state);
+    if (reducedMotion.matches) stepReduced();
+    render();
   }
-  function announce(message: string) { if (live) live.textContent = message; }
+  function announce(message: string) {
+    if (live) live.textContent = message;
+  }
   function open() {
-    if (!root || !action || !root.hidden) return; returnFocus = document.activeElement instanceof HTMLElement ? document.activeElement : null;
-    typed = ''; state = createGameState(readBest()); render(); root.hidden = false; root.setAttribute('aria-hidden', 'false'); action.focus(); announce('Chicken run ready.');
+    if (!root || !action || !root.hidden) return;
+    returnFocus =
+      document.activeElement instanceof HTMLElement
+        ? document.activeElement
+        : null;
+    typed = '';
+    state = createGameState(readBest());
+    render();
+    root.hidden = false;
+    root.setAttribute('aria-hidden', 'false');
+    action.focus();
+    announce('Chicken run ready.');
   }
-  function close() { if (!root) return; cancelFrame(frame); state = pauseGame(state); render(); root.hidden = true; root.setAttribute('aria-hidden', 'true'); returnFocus?.focus(); }
-  function isEditable(target: EventTarget | null) { return target instanceof HTMLElement && (target.matches('input, textarea, select, summary') || target.isContentEditable || Boolean(target.closest('a, button, summary, [contenteditable]'))); }
+  function close() {
+    if (!root) return;
+    cancelFrame(frame);
+    state = pauseGame(state);
+    render();
+    root.hidden = true;
+    root.setAttribute('aria-hidden', 'true');
+    returnFocus?.focus();
+  }
+  function isEditable(target: EventTarget | null) {
+    return (
+      target instanceof HTMLElement &&
+      (target.matches('input, textarea, select, summary') ||
+        target.isContentEditable ||
+        Boolean(target.closest('a, button, summary, [contenteditable]')))
+    );
+  }
 
-  trigger?.addEventListener('click', open); closeButton?.addEventListener('click', close); action?.addEventListener('click', begin); action?.addEventListener('keydown', (event) => { if (event.key === 'ArrowUp') { event.preventDefault(); begin(); } }); stepButton?.addEventListener('click', stepReduced); world?.addEventListener('click', (event) => { if (!(event.target instanceof Element && event.target.closest('button'))) activateJump(); });
+  trigger?.addEventListener('click', open);
+  closeButton?.addEventListener('click', close);
+  action?.addEventListener('click', begin);
+  action?.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowUp') {
+      event.preventDefault();
+      begin();
+    }
+  });
+  stepButton?.addEventListener('click', stepReduced);
+  world?.addEventListener('click', (event) => {
+    if (!(event.target instanceof Element && event.target.closest('button')))
+      activateJump();
+  });
   document.addEventListener('keydown', (event) => {
-    if (event.key === 'Escape' && root && !root.hidden) { event.preventDefault(); close(); return; }
-    if (event.key === 'Tab' && root && !root.hidden && action && closeButton && world && stepButton) {
-      const controls = curtain?.hidden ? (reducedMotion.matches ? [world, stepButton, closeButton] : [world, closeButton]) : [action, closeButton];
-      const current = controls.indexOf(document.activeElement as HTMLButtonElement);
-      const next = event.shiftKey ? (current <= 0 ? controls.length - 1 : current - 1) : (current < 0 || current === controls.length - 1 ? 0 : current + 1);
-      event.preventDefault(); controls[next].focus();
+    if (event.key === 'Escape' && root && !root.hidden) {
+      event.preventDefault();
+      close();
+      return;
+    }
+    if (
+      event.key === 'Tab' &&
+      root &&
+      !root.hidden &&
+      action &&
+      closeButton &&
+      world &&
+      stepButton
+    ) {
+      const controls = curtain?.hidden
+        ? reducedMotion.matches
+          ? [world, stepButton, closeButton]
+          : [world, closeButton]
+        : [action, closeButton];
+      const current = controls.indexOf(
+        document.activeElement as HTMLButtonElement,
+      );
+      const next = event.shiftKey
+        ? current <= 0
+          ? controls.length - 1
+          : current - 1
+        : current < 0 || current === controls.length - 1
+          ? 0
+          : current + 1;
+      event.preventDefault();
+      controls[next].focus();
       return;
     }
     if (isEditable(event.target)) return;
-    if (root && !root.hidden && reducedMotion.matches && event.key === 'ArrowRight' && state.mode === 'running') { event.preventDefault(); stepReduced(); return; }
-    if (root && !root.hidden && (event.code === 'Space' || event.key === 'ArrowUp')) { event.preventDefault(); activateJump(); return; }
-    if (root?.hidden && event.key.length === 1) { typed = `${typed}${event.key.toLowerCase()}`.slice(-7); if (typed === 'chicken') open(); }
+    if (
+      root &&
+      !root.hidden &&
+      reducedMotion.matches &&
+      event.key === 'ArrowRight' &&
+      state.mode === 'running'
+    ) {
+      event.preventDefault();
+      stepReduced();
+      return;
+    }
+    if (
+      root &&
+      !root.hidden &&
+      (event.code === 'Space' || event.key === 'ArrowUp')
+    ) {
+      event.preventDefault();
+      activateJump();
+      return;
+    }
+    if (root?.hidden && event.key.length === 1) {
+      typed = `${typed}${event.key.toLowerCase()}`.slice(-7);
+      if (typed === 'chicken') open();
+    }
   });
-  document.addEventListener('visibilitychange', () => { if (document.hidden) { state = pauseGame(state); cancelFrame(frame); render(); announce('Game paused.'); } else if (root && !root.hidden && state.mode === 'paused') { state = startGame(state); previous = 0; render(); announce('Game resumed.'); if (!reducedMotion.matches) frame = requestFrame(tick); } });
-  reducedMotion.addEventListener('change', () => { if (state.mode !== 'running') return; cancelFrame(frame); previous = 0; render(); if (reducedMotion.matches) announce('Turn mode enabled. Use Advance turn to wait.'); else { announce('Continuous play enabled.'); frame = requestFrame(tick); } });
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      state = pauseGame(state);
+      cancelFrame(frame);
+      render();
+      announce('Game paused.');
+    } else if (root && !root.hidden && state.mode === 'paused') {
+      state = startGame(state);
+      previous = 0;
+      render();
+      announce('Game resumed.');
+      if (!reducedMotion.matches) frame = requestFrame(tick);
+    }
+  });
+  reducedMotion.addEventListener('change', () => {
+    if (state.mode !== 'running') return;
+    cancelFrame(frame);
+    previous = 0;
+    render();
+    if (reducedMotion.matches)
+      announce('Turn mode enabled. Use Advance turn to wait.');
+    else {
+      announce('Continuous play enabled.');
+      frame = requestFrame(tick);
+    }
+  });
   render();
 </script>

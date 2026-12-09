@@ -1,5 +1,10 @@
 import { describe, expect, it } from 'vitest';
-import { isMeaningfulText, isValidAoEDeadline, isValidEditionYear, isValidReferenceYear } from '../../src/lib/content-validation';
+import {
+  isMeaningfulText,
+  isValidAoEDeadline,
+  isValidEditionYear,
+  isValidReferenceYear,
+} from '../../src/lib/content-validation';
 
 describe('content validation rules', () => {
   it('accepts only exact 23:59 Anywhere on Earth deadline timestamps', () => {

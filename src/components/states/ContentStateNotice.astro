@@ -2,16 +2,30 @@
 import { pathFor } from '../../lib/paths';
 const { state, expected, summary, nextAction } = Astro.props;
 ---
+
 {state !== 'published' && (
-  <aside class:list={['state-notice', state]} aria-label={`${state} content status`}>
-    <strong>{state === 'draft' ? 'Draft preview' : `Expected ${expected}`}</strong>
+  <aside
+    class:list={['state-notice', state]}
+    aria-label={`${state} content status`}
+  >
+    <strong>
+      {state === 'draft' ? 'Draft preview' : `Expected ${expected}`}
+    </strong>
     <p>{summary}</p>
     {nextAction && <a href={pathFor(nextAction.href)}>{nextAction.label}</a>}
   </aside>
 )}
 <style>
-  .state-notice { margin-block: 1.5rem; padding: .9rem 1rem; border-left: .3rem solid var(--color-signal); background: var(--color-surface-muted); }
-  .state-notice p { margin: .25rem 0; }
-  .draft { border-color: var(--color-brand); }
+  .state-notice {
+    margin-block: 1.5rem;
+    padding: 0.9rem 1rem;
+    border-left: 0.3rem solid var(--color-signal);
+    background: var(--color-surface-muted);
+  }
+  .state-notice p {
+    margin: 0.25rem 0;
+  }
+  .draft {
+    border-color: var(--color-brand);
+  }
 </style>
-

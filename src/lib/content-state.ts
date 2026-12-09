@@ -12,7 +12,8 @@ export function isProductionVisible(state: ContentState): boolean {
 
 export function assertScheduledMetadata(content: StatefulContent): void {
   if (content.state !== 'scheduled') return;
-  if (!content.expected) throw new Error('Scheduled content needs an expected publication period.');
-  if (!content.nextAction) throw new Error('Scheduled content needs a next action.');
+  if (!content.expected)
+    throw new Error('Scheduled content needs an expected publication period.');
+  if (!content.nextAction)
+    throw new Error('Scheduled content needs a next action.');
 }
-

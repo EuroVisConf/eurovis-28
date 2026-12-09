@@ -6,14 +6,17 @@ export function normalizeBase(base = '/'): string {
   return `/${clean.replace(/^\/+|\/+$/g, '')}/`;
 }
 
-export function pathFor(path: string, base = import.meta.env.BASE_URL ?? '/'): string {
+export function pathFor(
+  path: string,
+  base = import.meta.env.BASE_URL ?? '/',
+): string {
   if (PASSTHROUGH.test(path)) return path;
   const normalized = normalizeBase(base);
   const cleanPath = path.replace(/^\/+/, '');
   if (!cleanPath) return normalized;
-  if (normalized !== '/' && `/${cleanPath}`.startsWith(normalized)) return `/${cleanPath}`;
+  if (normalized !== '/' && `/${cleanPath}`.startsWith(normalized))
+    return `/${cleanPath}`;
   return `${normalized}${cleanPath}`.replace(/\/{2,}/g, '/');
 }
 
 export const assetPath = pathFor;
-

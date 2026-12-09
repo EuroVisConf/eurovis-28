@@ -8,8 +8,14 @@ export interface ThemeConfig {
   logo: LogoConfig;
 }
 
-export interface LogoConfig { src?: string; alt: string; placeholder: boolean }
-export type LogoView = { kind: 'image'; src: string; alt: string } | { kind: 'placeholder'; label: string };
+export interface LogoConfig {
+  src?: string;
+  alt: string;
+  placeholder: boolean;
+}
+export type LogoView =
+  | { kind: 'image'; src: string; alt: string }
+  | { kind: 'placeholder'; label: string };
 
 export const theme: ThemeConfig = {
   brand: '#123F66',
@@ -37,4 +43,3 @@ export function themeCss(value = theme): string {
     `--color-paper:${value.paper}`,
   ].join(';');
 }
-

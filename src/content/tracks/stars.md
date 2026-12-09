@@ -1,7 +1,8 @@
 ---
 title: State-of-the-Art Reports
 shortTitle: STARs
-summary: In-depth surveys that organize and assess a visualization research area.
+summary:
+  In-depth surveys that organize and assess a visualization research area.
 state: scheduled
 expected: EuroVis 2028 call to be announced
 nextAction:
@@ -23,4 +24,3 @@ community a durable map of the literature.
 
 The format information is inherited from EuroVis 2027 for early planning and
 must be checked again when the EuroVis 2028 call is published.
-

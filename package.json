@@ -33,7 +33,7 @@
     "@types/node": "latest",
     "eslint": "latest",
     "eslint-plugin-astro": "latest",
-    "markdownlint-cli2": "latest",
+    "markdownlint-cli2": "^0.16.0",
     "prettier": "latest",
     "prettier-plugin-astro": "latest",
     "typescript": "5.8.3",
@@ -42,4 +42,3 @@
     "yaml": "2.9.1"
   }
 }
-

@@ -2,7 +2,7 @@ name: Check external links
 
 on:
   schedule:
-    - cron: "17 5 * * 1"
+    - cron: '17 5 * * 1'
   workflow_dispatch:
 
 permissions:
@@ -21,4 +21,3 @@ jobs:
       - run: npm ci
       - run: npm run build
       - run: node scripts/check-external-links.mjs dist
-

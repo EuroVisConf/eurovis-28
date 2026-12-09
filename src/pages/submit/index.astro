@@ -1,6 +1,32 @@
 ---
 import SectionIndex from '../../components/content/SectionIndex.astro';
-const items=[{title:'Calls & tracks',href:'/calls/',description:'Compare formats and find the right home for your work.'},{title:'Important dates',href:'/submit/important-dates/',description:'See every milestone on one shared timeline.'},{title:'Author guidelines',href:'/guidelines/authors/',description:'Prepare accessible and review-ready material.'},{title:'Submission system',href:'https://new.precisionconference.com/',description:'Open PCS when your contribution is ready.'}];
+const items = [
+  {
+    title: 'Calls & tracks',
+    href: '/calls/',
+    description: 'Compare formats and find the right home for your work.',
+  },
+  {
+    title: 'Important dates',
+    href: '/submit/important-dates/',
+    description: 'See every milestone on one shared timeline.',
+  },
+  {
+    title: 'Author guidelines',
+    href: '/guidelines/authors/',
+    description: 'Prepare accessible and review-ready material.',
+  },
+  {
+    title: 'Submission system',
+    href: 'https://new.precisionconference.com/',
+    description: 'Open PCS when your contribution is ready.',
+  },
+];
 ---
-<SectionIndex kicker="Share your work" title="Submit" summary="Choose a contribution route, understand the rules, and keep every deadline in view." {items} />
 
+<SectionIndex
+  kicker="Share your work"
+  title="Submit"
+  summary="Choose a contribution route, understand the rules, and keep every deadline in view."
+  {items}
+/>

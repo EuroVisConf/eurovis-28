@@ -6,5 +6,5 @@ state: draft
 order: 10
 ---
 
-This record demonstrates the people collection and must be replaced before launch.
-
+This record demonstrates the people collection and must be replaced before
+launch.

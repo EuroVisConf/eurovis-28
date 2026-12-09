@@ -1,5 +1,6 @@
 name: Website bug
-description: Report a navigation, display, accessibility, or interaction problem.
+description:
+  Report a navigation, display, accessibility, or interaction problem.
 body:
   - type: input
     id: url
@@ -15,4 +16,3 @@ body:
     id: environment
     attributes:
       label: Browser, device, and assistive technology
-

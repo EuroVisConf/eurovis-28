@@ -38,9 +38,9 @@ privacy, fees, and submission dates require review by their named owner. Update
 
 ## Interface and infrastructure changes
 
-Preserve the static HTML fallback, keyboard access, 320px layout, reduced motion,
-and deployment under both `/repository/` and `/`. Visualizations must expose the
-same exact facts as nearby text or tables.
+Preserve the static HTML fallback, keyboard access, 320px layout, reduced
+motion, and deployment under both `/repository/` and `/`. Visualizations must
+expose the same exact facts as nearby text or tables.
 
 Before opening a pull request:
 
@@ -52,5 +52,5 @@ npm run test:unit
 npm run build
 ```
 
-Describe the routes tested and include narrow/wide screenshots for visual changes.
-
+Describe the routes tested and include narrow/wide screenshots for visual
+changes.

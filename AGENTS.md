@@ -1,8 +1,8 @@
 # Instructions for coding agents
 
-Read `design.md` and the active implementation plan before changing architecture.
-This is a yearly conference template: optimize for safe volunteer maintenance and
-clear public information, not clever abstractions.
+Read `design.md` and the active implementation plan before changing
+architecture. This is a yearly conference template: optimize for safe volunteer
+maintenance and clear public information, not clever abstractions.
 
 ## Authoritative sources
 
@@ -35,12 +35,11 @@ clear public information, not clever abstractions.
 
 ## Working loop
 
-Write a failing behavior test, run it, implement the smallest change, then run the
-scoped test and the full relevant suite. Before completion run `npm run check`,
-`npm run test:unit`, and `npm run build`. For interface changes, inspect 320px and
-wide rendering, keyboard navigation, JavaScript-disabled content, and reduced
-motion.
+Write a failing behavior test, run it, implement the smallest change, then run
+the scoped test and the full relevant suite. Before completion run
+`npm run check`, `npm run test:unit`, and `npm run build`. For interface
+changes, inspect 320px and wide rendering, keyboard navigation,
+JavaScript-disabled content, and reduced motion.
 
-Do not push, deploy, alter DNS, or publish a custom domain without the exact target
-and user authorization.
-
+Do not push, deploy, alter DNS, or publish a custom domain without the exact
+target and user authorization.

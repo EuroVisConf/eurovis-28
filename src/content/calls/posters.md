@@ -13,4 +13,3 @@ deadlines: []
 
 This call is intentionally marked as upcoming. Confirmed EuroVis 2028 dates will
 appear here when the track chairs publish them.
-

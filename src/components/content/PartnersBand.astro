@@ -2,23 +2,148 @@
 import { assetPath } from '../../lib/paths';
 import { partnerBandView, type PartnerRecord } from '../../lib/partners';
 
-interface Props { partners: PartnerRecord[] }
+interface Props {
+  partners: PartnerRecord[];
+}
 const { partners } = Astro.props;
 const view = partnerBandView(partners);
-const tierLabel = (tier: PartnerRecord['tier']) => tier === 'partner' ? 'Partners' : `${tier[0].toUpperCase()}${tier.slice(1)} sponsors`;
-const groups = view.kind === 'published' ? Object.entries(Object.groupBy(view.partners, ({ tier }) => tier)) : [];
+const tierLabel = (tier: PartnerRecord['tier']) =>
+  tier === 'partner'
+    ? 'Partners'
+    : `${tier[0].toUpperCase()}${tier.slice(1)} sponsors`;
+const groups =
+  view.kind === 'published'
+    ? Object.entries(Object.groupBy(view.partners, ({ tier }) => tier))
+    : [];
 ---
 
 <section class="partners shell" aria-labelledby="partners-heading">
-  <div class="partners-heading"><h2 id="partners-heading">Partners &amp; sponsors</h2><p>Organizations supporting the EuroVis community.</p></div>
-  {view.kind === 'pending'
-    ? <div class="partners-pending"><strong>Partners will be announced.</strong><span>Confirmed supporters and partnership information will appear here.</span></div>
-    : <div class="partner-groups">{groups.map(([tier, entries]) => <section><h3>{tierLabel(tier as PartnerRecord['tier'])}</h3><div class="partner-list">{entries?.map((partner) => <a href={partner.website} class={`partner partner-${tier}`}>
-      {partner.logo ? <img src={assetPath(partner.logo)} alt={partner.logoAlt} width={partner.logoWidth} height={partner.logoHeight} loading="lazy" /> : <strong>{partner.name}</strong>}
-    </a>)}</div></section>)}</div>}
+  <div class="partners-heading">
+    <h2 id="partners-heading">Partners &amp; sponsors</h2>
+    <p>Organizations supporting the EuroVis community.</p>
+  </div>
+  {view.kind === 'pending' ? (
+    <div class="partners-pending">
+      <strong>Partners will be announced.</strong>
+      <span>
+        Confirmed supporters and partnership information will appear here.
+      </span>
+    </div>
+  ) : (
+    <div class="partner-groups">
+      {groups.map(([tier, entries]) => (
+        <section>
+          <h3>{tierLabel(tier as PartnerRecord['tier'])}</h3>
+          <div class="partner-list">
+            {entries?.map((partner) => (
+              <a href={partner.website} class={`partner partner-${tier}`}>
+                {partner.logo ? (
+                  <img
+                    src={assetPath(partner.logo)}
+                    alt={partner.logoAlt}
+                    width={partner.logoWidth}
+                    height={partner.logoHeight}
+                    loading="lazy"
+                  />
+                ) : (
+                  <strong>{partner.name}</strong>
+                )}
+              </a>
+            ))}
+          </div>
+        </section>
+      ))}
+    </div>
+  )}
 </section>
 
 <style>
-  .partners{margin-block:0 4rem;padding-top:2rem;border-top:3px solid var(--color-brand)}.partners-heading{display:flex;align-items:baseline;justify-content:space-between;gap:1rem}.partners-heading h2{margin:0;font-family:var(--font-display);font-size:clamp(1.8rem,3vw,2.5rem);font-weight:600}.partners-heading p{margin:0;color:var(--color-muted);font-size:.84rem}.partners-pending{display:grid;gap:.2rem;margin-top:1rem;padding:1.25rem;border:1px solid var(--color-line);border-left:.35rem solid var(--color-signal);background:var(--color-surface-muted)}.partners-pending span{color:var(--color-muted);font-size:.85rem}.partner-groups{display:grid;gap:1.5rem;margin-top:1.5rem}.partner-groups h3{margin:0 0 .6rem;color:var(--color-muted);font-size:.78rem}.partner-list{display:flex;flex-wrap:wrap;gap:1rem}.partner{display:grid;min-width:9rem;min-height:5rem;place-items:center;padding:1rem;border:1px solid var(--color-line);color:var(--color-ink);background:white;text-decoration:none}.partner-partner,.partner-platinum{min-width:13rem;min-height:6rem}.partner img{max-width:10rem;max-height:4rem;object-fit:contain}@media(max-width:560px){.partners-heading{align-items:start;flex-direction:column}.partner-list{display:grid;grid-template-columns:1fr 1fr}.partner{min-width:0}.partner-partner,.partner-platinum{grid-column:1/-1}}
+  .partners {
+    margin-block: 0 4rem;
+    padding-top: 2rem;
+    border-top: 3px solid var(--color-brand);
+  }
+  .partners-heading {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .partners-heading h2 {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.8rem, 3vw, 2.5rem);
+    font-weight: 600;
+  }
+  .partners-heading p {
+    margin: 0;
+    color: var(--color-muted);
+    font-size: 0.84rem;
+  }
+  .partners-pending {
+    display: grid;
+    gap: 0.2rem;
+    margin-top: 1rem;
+    padding: 1.25rem;
+    border: 1px solid var(--color-line);
+    border-left: 0.35rem solid var(--color-signal);
+    background: var(--color-surface-muted);
+  }
+  .partners-pending span {
+    color: var(--color-muted);
+    font-size: 0.85rem;
+  }
+  .partner-groups {
+    display: grid;
+    gap: 1.5rem;
+    margin-top: 1.5rem;
+  }
+  .partner-groups h3 {
+    margin: 0 0 0.6rem;
+    color: var(--color-muted);
+    font-size: 0.78rem;
+  }
+  .partner-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  .partner {
+    display: grid;
+    min-width: 9rem;
+    min-height: 5rem;
+    place-items: center;
+    padding: 1rem;
+    border: 1px solid var(--color-line);
+    color: var(--color-ink);
+    background: white;
+    text-decoration: none;
+  }
+  .partner-partner,
+  .partner-platinum {
+    min-width: 13rem;
+    min-height: 6rem;
+  }
+  .partner img {
+    max-width: 10rem;
+    max-height: 4rem;
+    object-fit: contain;
+  }
+  @media (max-width: 560px) {
+    .partners-heading {
+      align-items: start;
+      flex-direction: column;
+    }
+    .partner-list {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+    }
+    .partner {
+      min-width: 0;
+    }
+    .partner-partner,
+    .partner-platinum {
+      grid-column: 1/-1;
+    }
+  }
 </style>
-

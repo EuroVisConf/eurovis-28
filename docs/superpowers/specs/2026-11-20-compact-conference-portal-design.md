@@ -136,17 +136,17 @@ raster image, and works in single color.
 The masthead reserves a stable logo slot directly beside the conference-name
 text. `theme.logo` may point to a yearly SVG or be unset. When unset or marked
 as a placeholder, the slot renders a deliberate outlined placeholder labelled
-“Conference logo” rather than a broken image. The slot is square, does not
-cause layout shift when replaced, and becomes smaller—but remains beside the
-name—on narrow screens. The provisional asset is a minimal EuroVis mark; the
-adjacent live text still supplies “EuroVis 2028” and “Paris, France.”
+“Conference logo” rather than a broken image. The slot is square, does not cause
+layout shift when replaced, and becomes smaller—but remains beside the name—on
+narrow screens. The provisional asset is a minimal EuroVis mark; the adjacent
+live text still supplies “EuroVis 2028” and “Paris, France.”
 
 ## Navigation and homepage
 
-The sticky product-style header becomes a compact two-level conference
-masthead. The logo, year, location/date line, and audience navigation remain
-visible and keyboard operable. On narrow screens the same content becomes a
-single disclosure rather than a horizontally scrolling menu.
+The sticky product-style header becomes a compact two-level conference masthead.
+The logo, year, location/date line, and audience navigation remain visible and
+keyboard operable. On narrow screens the same content becomes a single
+disclosure rather than a horizontally scrolling menu.
 
 The homepage leads with facts rather than a sales proposition. Its first screen
 contains conference name, location, dates, concise welcome text, next deadline,
@@ -175,10 +175,9 @@ does not depend on a Git index. A deterministic Node packaging script creates
 the ZIP before every `npm run build`, including CI and deployment builds. The
 binary is generated at `public/assets/downloads/eurovis-template.zip` and is not
 committed. The script excludes `.git`, `.astro`, `.superpowers`, `node_modules`,
-`dist`, test artifacts, environment files, and
-`public/assets/downloads/*.zip`. The archive contains a top-level
-`eurovis-template/` directory and is validated for required files and forbidden
-paths before deployment.
+`dist`, test artifacts, environment files, and `public/assets/downloads/*.zip`.
+The archive contains a top-level `eurovis-template/` directory and is validated
+for required files and forbidden paths before deployment.
 
 The download is exposed as a quiet utility link labelled **Download website
 template (.zip)** in the homepage utility rail and footer. It uses the HTML

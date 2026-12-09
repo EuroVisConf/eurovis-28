@@ -8,7 +8,12 @@ describe('base-safe paths', () => {
   });
 
   it('does not alter external, email, telephone, or fragment links', () => {
-    for (const link of ['https://example.org', 'mailto:hi@example.org', 'tel:+431', '#content']) {
+    for (const link of [
+      'https://example.org',
+      'mailto:hi@example.org',
+      'tel:+431',
+      '#content',
+    ]) {
       expect(pathFor(link, '/web/')).toBe(link);
     }
   });
@@ -19,7 +24,8 @@ describe('base-safe paths', () => {
   });
 
   it('does not apply the deployment base twice to an already based path', () => {
-    expect(pathFor('/eurovis-test/calls/', '/eurovis-test/')).toBe('/eurovis-test/calls/');
+    expect(pathFor('/eurovis-test/calls/', '/eurovis-test/')).toBe(
+      '/eurovis-test/calls/',
+    );
   });
 });
-

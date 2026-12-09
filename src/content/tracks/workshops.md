@@ -1,7 +1,9 @@
 ---
 title: Workshops
 shortTitle: Workshops
-summary: Interactive, community-organized sessions around emerging visualization topics.
+summary:
+  Interactive, community-organized sessions around emerging visualization
+  topics.
 state: scheduled
 expected: EuroVis 2028 call to be announced
 nextAction:
