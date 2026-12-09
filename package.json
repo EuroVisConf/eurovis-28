@@ -29,7 +29,7 @@
   "devDependencies": {
     "@astrojs/check": "latest",
     "@axe-core/playwright": "latest",
-    "@playwright/test": "1.63.0",
+    "@playwright/test": "1.65.2",
     "@types/node": "latest",
     "eslint": "latest",
     "eslint-plugin-astro": "latest",
