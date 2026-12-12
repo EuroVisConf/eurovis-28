@@ -154,6 +154,8 @@
     "template-files.json",
     "tests/e2e/site.spec.ts",
     "tests/unit/contact.test.ts",
+    "tests/unit/conference.test.ts",
+    "tests/unit/standalone.test.ts",
     "tests/unit/brand-assets.test.ts",
     "tests/unit/palette-usage.test.ts",
     "tests/unit/archive.test.ts",
