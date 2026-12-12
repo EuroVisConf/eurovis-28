@@ -1,5 +1,7 @@
 # New conference year checklist
 
+Details for each step are in [the yearly update guide](yearly-update-guide.md).
+
 - Add the newly completed edition to `src/data/archive.ts` with link and
   coordinates.
 - Review every partner record; expire old marks and confirm logo rights.
