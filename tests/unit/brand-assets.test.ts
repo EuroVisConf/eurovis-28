@@ -1,6 +1,6 @@
 import { readFile } from 'node:fs/promises';
 import { describe, expect, it } from 'vitest';
-import { palette } from '../../src/data/theme';
+import { palette, theme } from '../../src/data/theme';
 
 describe('brand assets', () => {
   it('uses a simplified EuroVis Paris favicon in the palette', async () => {
@@ -31,5 +31,15 @@ describe('brand assets', () => {
         readFile(new URL(`../../public/brand/${name}`, import.meta.url)),
       ).resolves.toBeTruthy();
     }
+  });
+  it('ships the social card at its configured path and size', async () => {
+    const png = await readFile(
+      new URL(`../../public${theme.socialImage.src}`, import.meta.url),
+    );
+    expect(png.subarray(1, 4).toString()).toBe('PNG');
+    // IHDR: width and height are big-endian uint32 at bytes 16 and 20.
+    expect(png.readUInt32BE(16)).toBe(theme.socialImage.width);
+    expect(png.readUInt32BE(20)).toBe(theme.socialImage.height);
+    expect(png.length).toBeLessThan(5 * 1024 * 1024);
   });
 });

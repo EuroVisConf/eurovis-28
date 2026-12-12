@@ -33,6 +33,8 @@ export interface ThemeConfig {
   logo: LogoConfig;
   /** Wide logo shown as the home page heading (needs a light background). */
   heroLogo: { src: string; alt: string };
+  /** 1200×630 PNG shown when a page is shared (Open Graph, X, LinkedIn…). */
+  socialImage: { src: string; alt: string; width: number; height: number };
 }
 
 export interface LogoConfig {
@@ -54,6 +56,12 @@ export const theme: ThemeConfig = {
   heroLogo: {
     src: '/brand/eurovis28logo_extended.svg',
     alt: 'EuroVis 2028 Paris',
+  },
+  socialImage: {
+    src: '/brand/social-card.png',
+    alt: 'EuroVis 2028 Paris, 29 May–2 June 2028, Sorbonne Université',
+    width: 1200,
+    height: 630,
   },
 };
 

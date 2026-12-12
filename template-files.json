@@ -161,7 +161,11 @@
     "docs/design-2028.md",
     "docs/website-structure.md",
     "docs/ci-cd.md",
-    "docs/development.md"
+    "docs/development.md",
+    "src/lib/social.ts",
+    "tests/unit/social.test.ts",
+    "public/brand/social-card.svg",
+    "public/brand/social-card.png"
   ],
   "exclude": []
 }

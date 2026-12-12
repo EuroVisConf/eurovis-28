@@ -4,15 +4,39 @@ import SiteFooter from '../components/navigation/SiteFooter.astro';
 import { conference } from '../data/conference';
 import { theme, themeCss } from '../data/theme';
 import { assetPath, pathFor } from '../lib/paths';
+import { buildSocialMeta } from '../lib/social';
 import '../styles/global.css';
 
-const { title, description = conference.description } = Astro.props;
+interface Props {
+  title: string;
+  description?: string;
+  /** Marks the page as an article for link previews (news). */
+  article?: { publishedTime: Date };
+  /** schema.org data rendered as JSON-LD (the home page passes the Event). */
+  structuredData?: Record<string, unknown> | null;
+}
+const {
+  title,
+  description = conference.description,
+  article,
+  structuredData,
+} = Astro.props;
 const pageTitle =
   title === conference.name ? title : `${title} · ${conference.name}`;
-const canonical = new URL(
-  pathFor(Astro.url.pathname),
-  Astro.site ?? Astro.url.origin,
-);
+const site = Astro.site ?? Astro.url.origin;
+const canonical = new URL(pathFor(Astro.url.pathname), site);
+const socialMeta = buildSocialMeta({
+  title: pageTitle,
+  description,
+  url: canonical,
+  site,
+  base: import.meta.env.BASE_URL,
+  article,
+});
+// Escape "<" so content can never close the script element.
+const jsonLd = structuredData
+  ? JSON.stringify(structuredData).replace(/</g, '\\u003c')
+  : null;
 ---
 
 <!doctype html>
@@ -25,6 +49,14 @@ const canonical = new URL(
     <link rel="icon" href={assetPath('/favicon.svg')} />
     <link rel="canonical" href={canonical} />
     <title>{pageTitle}</title>
+    {socialMeta.map((tag) =>
+      tag.property ? (
+        <meta property={tag.property} content={tag.content} />
+      ) : (
+        <meta name={tag.name} content={tag.content} />
+      ),
+    )}
+    {jsonLd && <script type="application/ld+json" set:html={jsonLd} />}
   </head>
   <body>
     <a class="skip-link bg-primary-900 text-paper" href="#main">

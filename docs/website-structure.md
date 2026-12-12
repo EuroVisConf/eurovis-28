@@ -17,7 +17,7 @@ timeline zoom, the easter egg).
 │   └── pull_request_template.md
 ├── docs/                   this documentation
 ├── public/                 copied to the site unchanged
-│   ├── brand/              logos (compact mark, wide logo, white variants)
+│   ├── brand/              logos, social-card.svg/.png (link-preview image)
 │   ├── assets/
 │   │   ├── images/         photos and editorial graphics
 │   │   ├── documents/      public PDFs
@@ -44,13 +44,13 @@ timeline zoom, the easter egg).
 
 ## Configuration: `src/data/`
 
-| File                  | Owns                                                                                                                                |
-| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------- |
-| `conference.ts`       | Every yearly fact: name, year, dates, city, venue, contact, repository and issue links, socials, related links, LaTeX template path |
-| `theme.ts`            | The colour palette (role-tiered tokens) and the logo paths and alt text                                                             |
-| `navigation.ts`       | Header and mobile menu groups and links                                                                                             |
-| `archive.ts`          | Every past edition (year, city, coordinates, website) for the archive map and list                                                  |
-| `europe-coastline.ts` | Generated map outline (from Natural Earth; regenerate with `scripts/generate-europe-coastline.py`)                                  |
+| File                  | Owns                                                                                                                                                                          |
+| --------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `conference.ts`       | Every yearly fact: name, year, dates, city, venue, contact, repository and issue links, socials, related links, LaTeX template path, venue address and organizer (event data) |
+| `theme.ts`            | The colour palette (role-tiered tokens), logo paths and alt text, and the social share image                                                                                  |
+| `navigation.ts`       | Header and mobile menu groups and links                                                                                                                                       |
+| `archive.ts`          | Every past edition (year, city, coordinates, website) for the archive map and list                                                                                            |
+| `europe-coastline.ts` | Generated map outline (from Natural Earth; regenerate with `scripts/generate-europe-coastline.py`)                                                                            |
 
 Components never hardcode these facts; a unit test fails if the city or year
 appears in pages, components, layouts, lib or navigation.
@@ -112,8 +112,8 @@ Pure functions with unit tests: dates and AoE formatting (`dates.ts`), content
 states and queries (`content-state.ts`, `queries.ts`), home page status and next
 date per track (`home.ts`), timeline model and zoom maths
 (`visualizations/timeline.ts`, `visualizations/zoom.ts`), archive grouping,
-partners, the LaTeX template link (`author-template.ts`), paths, and the chicken
-game model.
+partners, the LaTeX template link (`author-template.ts`), link-preview tags and
+schema.org event data (`social.ts`), paths, and the chicken game model.
 
 ## Styles: `src/styles/`
 
