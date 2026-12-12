@@ -48,18 +48,18 @@ import { conference } from '../../data/conference';
       >
         <path
           class="paris-roofs"
-          d="M0 143h48v-18h28v18h35v-29h31v29h55v-21h38v21h170v-25h42v25h38v-16h30v16h125v17H0z"
+          d="M48 160v-18h28v18zM111 160v-29h31v29zM197 160v-21h38v21zM405 160v-25h42v25zM485 160v-16h30v16z"
         />
         <path
           class="sacre-coeur"
-          d="M118 143v-26h8v-10a24 24 0 0 1 48 0v10h8v26zm28-60h8v8h-8z"
+          d="M118 160v-26h8v-10a24 24 0 0 1 48 0v10h8v26zm28-60h8v8h-8z"
         />
         <path
           class="arc-de-triomphe"
           fill-rule="evenodd"
-          d="M262 143V90h-3v-9h82v9h-3v53h-18v-26a20 20 0 0 0-40 0v26z"
+          d="M262 160v-53h-3v-9h82v9h-3v53h-18v-26a20 20 0 0 0-40 0v26z"
         />
-        <g class="eiffel" transform="translate(400 -28) scale(3)">
+        <g class="eiffel" transform="translate(400 -11) scale(3)">
           <path d="M40 12 L41.6 22 C43 34 46 46 54 57 L47 57 C45.5 51 43.5 48 40 48 C36.5 48 34.5 51 33 57 L26 57 C34 46 37 34 38.4 22 Z M33 37 H47 V40.5 H33 Z M36 27 H44 V29.5 H36 Z" />
         </g>
       </svg>
@@ -182,7 +182,11 @@ import { conference } from '../../data/conference';
     overflow: hidden;
     cursor: pointer;
     touch-action: manipulation;
-    background: linear-gradient(var(--primary-50) 0 72%, var(--paper) 72%);
+    /* Sky down to the ground line (2rem from the bottom), paper below it. */
+    background: linear-gradient(
+      var(--primary-50) calc(100% - 2rem),
+      var(--paper) calc(100% - 2rem)
+    );
   }
   .runner-ground {
     position: absolute;
@@ -195,10 +199,10 @@ import { conference } from '../../data/conference';
     position: absolute;
     z-index: 0;
     right: 0;
-    bottom: 2.2rem;
+    bottom: calc(2rem + 3px);
     left: 0;
     width: 100%;
-    height: calc(100% - 2.2rem);
+    height: calc(100% - 2rem - 3px);
     color: var(--primary-700);
     opacity: 0.13;
     pointer-events: none;
