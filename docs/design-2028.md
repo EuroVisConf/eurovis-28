@@ -1,16 +1,25 @@
-# EuroVis Conference Website Template — Design
+# EuroVis 2028 website — design record
 
-**Status:** Proposed  
-**Date:** 2026-11-19  
+**Status:** Adopted for EuroVis 2028 (Paris)  
+**First written:** 2026-11-19, updated December 2026  
 **Audience:** yearly conference organizers, web chairs, track chairs, authors,
 reviewers, attendees, and repository contributors
 
-> **2028 visual direction:** The approved compact academic-editorial redesign,
-> Paris identity, optional date handling, logo placeholder contract, and public
-> template download are specified in
-> `docs/superpowers/specs/2026-11-20-compact-conference-portal-design.md`. That
-> specification supersedes the original large-hero visual treatment below while
-> preserving this document's content architecture and maintenance principles.
+This is the design record behind the EuroVis 2028 site: why it is built the way
+it is, which approaches were rejected, and the principles later editions should
+keep. For practical instructions see [the docs index](README.md).
+
+> **What the 2028 edition settled on.** A compact academic-editorial layout; the
+> wide EuroVis Paris logo as the home page heading on a light background; a
+> role-tiered palette (`primary` blues for structure, `accent` purples as the
+> everyday accent, `callout` sands reserved for the LaTeX template, reviewer
+> guidelines and deadlines) applied through utility classes; official tracks
+> separated from awards and nominations; inherited dates shown as labelled
+> planning references with no links back to earlier editions' sites; a zoomable
+> deadline timeline with Today and conference-start rules; and a daily rebuild
+> so date-dependent output stays current. Where the sections below describe an
+> earlier large-hero visual treatment, this summary and section 11 take
+> precedence; the content architecture and maintenance principles are unchanged.
 
 ## 1. Intent
 
@@ -280,7 +289,8 @@ runtime code.
 ├── LICENSE
 ├── README.md
 ├── astro.config.mjs
-├── design.md
+├── docs/
+│   └── design-2028.md
 ├── package.json
 ├── playwright.config.ts
 └── tsconfig.json
