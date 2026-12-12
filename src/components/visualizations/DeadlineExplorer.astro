@@ -153,11 +153,11 @@ const firstOfGroup = new Set(
         <>
           {firstOfGroup.has(lane.id) &&
             model.lanes.some((l) => l.category === 'award') && (
-              <p class="lane-group text-accent-700">
+              <p class="lane-group text-accent-700" data-group={lane.category}>
                 {groupTitles[lane.category]}
               </p>
             )}
-          <div class="lane" data-lane={lane.id}>
+          <div class="lane" data-lane={lane.id} data-category={lane.category}>
             <strong>{lane.title}</strong>
             <div class="plot">
               {model.marks
@@ -398,6 +398,12 @@ const firstOfGroup = new Set(
     color: var(--primary-500);
     font-size: 0.75rem;
   }
+  .lane[hidden],
+  .mark[hidden],
+  .exact-list li[hidden],
+  .lane-group[hidden] {
+    display: none;
+  }
   .lane {
     display: grid;
     grid-template-columns: 11rem 1fr;
@@ -623,13 +629,6 @@ const firstOfGroup = new Set(
       let status = 'all';
       const apply = () => {
         explorer
-          .querySelectorAll<HTMLElement>('[data-lane],[data-list]')
-          .forEach((item) => {
-            item.hidden =
-              track !== 'all' &&
-              (item.dataset.lane ?? item.dataset.list) !== track;
-          });
-        explorer
           .querySelectorAll<HTMLElement>(
             '[data-mark-status],[data-item-status]',
           )
@@ -637,6 +636,28 @@ const firstOfGroup = new Set(
             item.hidden =
               status !== 'all' &&
               (item.dataset.markStatus ?? item.dataset.itemStatus) !== status;
+          });
+        // A lane or list section shows only if it matches the track filter
+        // and still has at least one milestone after the status filter.
+        explorer
+          .querySelectorAll<HTMLElement>('[data-lane],[data-list]')
+          .forEach((item) => {
+            const id = item.dataset.lane ?? item.dataset.list;
+            const hasVisible = [
+              ...item.querySelectorAll<HTMLElement>(
+                '[data-mark-status],[data-item-status]',
+              ),
+            ].some((child) => !child.hidden);
+            item.hidden = (track !== 'all' && id !== track) || !hasVisible;
+          });
+        explorer
+          .querySelectorAll<HTMLElement>('[data-group]')
+          .forEach((heading) => {
+            heading.hidden = ![
+              ...explorer.querySelectorAll<HTMLElement>(
+                `[data-lane][data-category="${heading.dataset.group}"]`,
+              ),
+            ].some((lane) => !lane.hidden);
           });
         buttons.forEach((button) => {
           const active = button.dataset.filter === track;
