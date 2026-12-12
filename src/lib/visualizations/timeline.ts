@@ -11,7 +11,6 @@ export interface TimelineMark {
   kind: string;
   status: string;
   referenceYear?: number;
-  provenanceUrl: string;
   position: number;
   isPast: boolean;
 }
@@ -19,16 +18,38 @@ export interface TimelineTick {
   label: string;
   position: number;
 }
+export interface TimelineMonth {
+  label: string;
+  position: number;
+  /** Quarter start (Jan, Apr, Jul, Oct): shown at every zoom level. */
+  major: boolean;
+}
+export type TrackCategory = 'track' | 'award';
 export interface TimelineLane {
   id: string;
   title: string;
   nextAt: number;
+  category: TrackCategory;
+}
+/** A labelled vertical rule (today, conference start). */
+export interface TimelineRule {
+  label: string;
+  position: number;
 }
 export interface TimelineModel {
   domain: TimelineDomain;
   lanes: TimelineLane[];
   marks: TimelineMark[];
   ticks: TimelineTick[];
+  months: TimelineMonth[];
+  today: TimelineRule | null;
+  conference: TimelineRule | null;
+}
+export interface TimelineOptions {
+  /** Conference start (YYYY-MM-DD); the rule is omitted without it. */
+  conference?: { startDate?: string; label: string };
+  /** Track id → category; unknown tracks count as official tracks. */
+  categories?: Record<string, TrackCategory>;
 }
 
 interface CallInput {
@@ -43,7 +64,6 @@ interface CallInput {
       kind: string;
       status: string;
       referenceYear?: number;
-      provenanceUrl: string;
     }>;
   };
 }
@@ -59,17 +79,50 @@ export function positionFor(value: string, domain: TimelineDomain): number {
 export function buildTimeline(
   calls: CallInput[],
   now = new Date(),
+  options: TimelineOptions = {},
 ): TimelineModel {
   const values = calls.flatMap((call) =>
     call.data.deadlines.map((deadline) => new Date(deadline.at).valueOf()),
   );
   if (!values.length)
-    return { domain: { start: 0, end: 0 }, lanes: [], marks: [], ticks: [] };
+    return {
+      domain: { start: 0, end: 0 },
+      lanes: [],
+      marks: [],
+      ticks: [],
+      months: [],
+      today: null,
+      conference: null,
+    };
+  const conferenceStart = options.conference?.startDate
+    ? new Date(`${options.conference.startDate}T00:00:00Z`).valueOf()
+    : undefined;
+  const anchors = [
+    ...values,
+    now.valueOf(),
+    ...(conferenceStart === undefined ? [] : [conferenceStart]),
+  ];
   const month = 1000 * 60 * 60 * 24 * 30;
   const domain = {
-    start: Math.min(...values) - month * 0.6,
-    end: Math.max(...values) + month * 0.6,
+    start: Math.min(...anchors) - month * 0.6,
+    end: Math.max(...anchors) + month * 0.6,
   };
+  const today = {
+    label: 'Today',
+    position: positionFor(now.toISOString(), domain),
+  };
+  const conference =
+    conferenceStart === undefined || !options.conference
+      ? null
+      : {
+          label: options.conference.label,
+          position: positionFor(
+            new Date(conferenceStart).toISOString(),
+            domain,
+          ),
+        };
+  const categoryOf = (track: string): TrackCategory =>
+    options.categories?.[track] ?? 'track';
   const ticks = Array.from({ length: 4 }, (_, index) => {
     const value = domain.start + ((domain.end - domain.start) * index) / 3;
     return {
@@ -107,10 +160,46 @@ export function buildTimeline(
         nextAt: eligible.length
           ? Math.min(...eligible.map((item) => new Date(item.at).valueOf()))
           : Number.POSITIVE_INFINITY,
+        category: categoryOf(call.data.track),
       };
     })
-    .sort((a, b) => a.nextAt - b.nextAt);
-  return { domain, lanes, marks, ticks };
+    .sort(
+      (a, b) =>
+        Number(a.category === 'award') - Number(b.category === 'award') ||
+        a.nextAt - b.nextAt,
+    );
+  return {
+    domain,
+    lanes,
+    marks,
+    ticks,
+    months: monthTicks(domain),
+    today,
+    conference,
+  };
+}
+
+export function monthTicks(domain: TimelineDomain): TimelineMonth[] {
+  const months: TimelineMonth[] = [];
+  const cursor = new Date(domain.start);
+  cursor.setUTCDate(1);
+  cursor.setUTCHours(0, 0, 0, 0);
+  if (cursor.valueOf() < domain.start)
+    cursor.setUTCMonth(cursor.getUTCMonth() + 1);
+  while (cursor.valueOf() <= domain.end) {
+    const month = cursor.getUTCMonth();
+    months.push({
+      label: new Intl.DateTimeFormat('en-GB', {
+        month: 'short',
+        ...(month === 0 ? { year: 'numeric' } : {}),
+        timeZone: 'UTC',
+      }).format(cursor),
+      position: positionFor(cursor.toISOString(), domain),
+      major: month % 3 === 0,
+    });
+    cursor.setUTCMonth(month + 1);
+  }
+  return months;
 }
 
 export function filterTimeline(

@@ -6,7 +6,6 @@ interface Deadline {
   label: string;
   status: 'published' | 'reference';
   referenceYear?: number;
-  provenanceUrl: string;
 }
 const typedDeadlines = deadlines as Deadline[];
 ---
@@ -14,7 +13,12 @@ const typedDeadlines = deadlines as Deadline[];
 <ol class="deadline-list">
   {typedDeadlines.map((deadline) => (
     <li>
-      <time datetime={deadline.at}>{formatConferenceDate(deadline.at)}</time>
+      <time
+        class="date-chip bg-callout-400 text-primary-900"
+        datetime={deadline.at}
+      >
+        {formatConferenceDate(deadline.at)}
+      </time>
       <span>
         <strong>{deadline.label}</strong>
         <small>
@@ -24,7 +28,6 @@ const typedDeadlines = deadlines as Deadline[];
           · 23:59 AoE
         </small>
       </span>
-      <a href={deadline.provenanceUrl}>Source</a>
     </li>
   ))}
 </ol>
@@ -32,28 +35,24 @@ const typedDeadlines = deadlines as Deadline[];
   .deadline-list {
     padding: 0;
     list-style: none;
-    border-top: 1px solid var(--color-line);
+    border-top: 1px solid var(--primary-100);
   }
   li {
     display: grid;
-    grid-template-columns: 10rem 1fr auto;
+    grid-template-columns: 10rem 1fr;
     gap: 1rem;
     padding: 1rem 0;
-    border-bottom: 1px solid var(--color-line);
-  }
-  time {
-    color: var(--color-brand);
-    font-weight: 800;
+    border-bottom: 1px solid var(--primary-100);
   }
   span {
     display: grid;
   }
   small {
-    color: var(--color-muted);
+    color: var(--primary-500);
   }
   @media (max-width: 600px) {
     li {
-      grid-template-columns: 1fr auto;
+      grid-template-columns: 1fr;
     }
     time {
       grid-column: 1 / -1;

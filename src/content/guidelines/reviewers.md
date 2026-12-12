@@ -57,3 +57,17 @@ relevant.
 Engage with other reviewers respectfully and update your position when evidence
 warrants it. Escalate deadlocks, serious policy questions, or unsafe
 interactions to the chairs.
+
+## Volunteer to review
+
+EuroVis relies on volunteer reviewers from across the visualization community,
+including early-career researchers with relevant publications. To offer your
+help, contact the papers chairs (see Contact on the About page) and include:
+
+- your name, affiliation, and the email address of your PCS account;
+- three to five expertise keywords and the tracks you can review for;
+- any conflicts of interest the chairs should know about.
+
+The chairs invite reviewers as they build each track's committee; volunteering
+does not guarantee an assignment. A dedicated sign-up form will be linked here
+if the chairs open one.

@@ -48,14 +48,19 @@ import { conference } from '../../data/conference';
       >
         <path
           class="paris-roofs"
-          d="M0 143h48v-18h28v18h35v-29h31v29h55v-21h38v21h170v-25h42v25h38v-16h30v16h125v17H0z"
+          d="M48 160v-18h28v18zM111 160v-29h31v29zM197 160v-21h38v21zM405 160v-25h42v25zM485 160v-16h30v16z"
         />
-        <g class="eiffel" transform="translate(448 8)">
-          <path d="M54 0 43 23l7 5-12 38h-8l-8 38H8v12h35v-12H30l8-38h32l8 38H65v12h35v-12H86l-8-38h-8L58 28l7-5zM43 58l11-31 11 31zm-8 46 8-30h22l8 30z" />
-        </g>
-        <g class="arc" transform="translate(265 75)">
-          <path d="M0 68h105v-9h-8V18h-7V8H15v10H8v41H0zm25-9V36c0-16 9-24 27-24s28 8 28 24v23H68V38c0-10-5-15-16-15s-15 5-15 15v21z" />
-          <path d="M18 18h69M15 28h75" class="arc-lines" />
+        <path
+          class="sacre-coeur"
+          d="M118 160v-26h8v-10a24 24 0 0 1 48 0v10h8v26zm28-60h8v8h-8z"
+        />
+        <path
+          class="arc-de-triomphe"
+          fill-rule="evenodd"
+          d="M262 160v-53h-3v-9h82v9h-3v53h-18v-26a20 20 0 0 0-40 0v26z"
+        />
+        <g class="eiffel" transform="translate(400 -11) scale(3)">
+          <path d="M40 12 L41.6 22 C43 34 46 46 54 57 L47 57 C45.5 51 43.5 48 40 48 C36.5 48 34.5 51 33 57 L26 57 C34 46 37 34 38.4 22 Z M33 37 H47 V40.5 H33 Z M36 27 H44 V29.5 H36 Z" />
         </g>
       </svg>
       <div class="runner-ground" aria-hidden="true"></div>
@@ -86,8 +91,12 @@ import { conference } from '../../data/conference';
     </div>
     <p id="runner-help" class="runner-help">
       <kbd>Space</kbd> / <kbd>↑</kbd> / tap to jump and collect eggs. Avoid the
-      paper stacks. In reduced-motion turn mode, <kbd>→</kbd> advances without
-      jumping. <span data-live class="sr-only" aria-live="polite"></span>
+      paper stacks; press again in mid-air to double jump.{' '}
+      <span class="reduced-only">
+        Reduced motion is on, so the game moves in turns: <kbd>→</kbd> advances
+        without jumping.
+      </span>{' '}
+      <span data-live class="sr-only" aria-live="polite"></span>
     </p>
   </div>
 </div>
@@ -100,7 +109,7 @@ import { conference } from '../../data/conference';
     display: grid;
     align-items: end;
     padding: 1rem;
-    background: rgb(18 63 102 / 28%);
+    background: color-mix(in srgb, var(--primary-700) 28%, transparent);
   }
   .runner[hidden] {
     display: none;
@@ -108,9 +117,10 @@ import { conference } from '../../data/conference';
   .runner-panel {
     width: min(52rem, 100%);
     margin-inline: auto;
-    border: 2px solid var(--color-ink);
-    background: #fffef4;
-    box-shadow: 8px 8px 0 rgb(18 63 102 / 20%);
+    border: 2px solid var(--primary-900);
+    background: var(--paper);
+    box-shadow: 8px 8px 0
+      color-mix(in srgb, var(--primary-700) 20%, transparent);
   }
   .runner-header {
     min-height: 4.25rem;
@@ -119,11 +129,11 @@ import { conference } from '../../data/conference';
     align-items: center;
     gap: 1rem;
     padding: 0.65rem 0.8rem;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--primary-100);
   }
   .runner-kicker {
     margin: 0;
-    color: var(--color-signal);
+    color: var(--accent-700);
     font-size: 0.68rem;
     font-weight: 800;
     letter-spacing: 0.12em;
@@ -143,24 +153,24 @@ import { conference } from '../../data/conference';
     text-transform: uppercase;
   }
   .runner-score b {
-    color: var(--color-brand);
+    color: var(--primary-700);
     font-size: 1.05rem;
   }
   .runner-close,
   .runner-action {
     min-width: 44px;
     min-height: 44px;
-    border: 1px solid var(--color-ink);
-    background: white;
-    color: var(--color-ink);
+    border: 1px solid var(--primary-900);
+    background: var(--paper);
+    color: var(--primary-900);
     cursor: pointer;
   }
   .runner-step {
     display: none;
     min-height: 44px;
-    border: 1px solid var(--color-ink);
-    background: white;
-    color: var(--color-ink);
+    border: 1px solid var(--primary-900);
+    background: var(--paper);
+    color: var(--primary-900);
     cursor: pointer;
   }
   .runner-close {
@@ -172,34 +182,33 @@ import { conference } from '../../data/conference';
     overflow: hidden;
     cursor: pointer;
     touch-action: manipulation;
-    background: linear-gradient(#e8f2f5 0 72%, #fffef4 72%);
+    /* Sky down to the ground line (2rem from the bottom), paper below it. */
+    background: linear-gradient(
+      var(--primary-50) calc(100% - 2rem),
+      var(--paper) calc(100% - 2rem)
+    );
   }
   .runner-ground {
     position: absolute;
     right: 0;
     bottom: 2rem;
     left: 0;
-    border-top: 3px solid var(--color-ink);
+    border-top: 3px solid var(--primary-900);
   }
   .paris-landmarks {
     position: absolute;
     z-index: 0;
     right: 0;
-    bottom: 2.2rem;
+    bottom: calc(2rem + 3px);
     left: 0;
     width: 100%;
-    height: calc(100% - 2.2rem);
-    color: var(--color-brand);
+    height: calc(100% - 2rem - 3px);
+    color: var(--primary-700);
     opacity: 0.13;
     pointer-events: none;
   }
   .paris-landmarks path {
     fill: currentColor;
-  }
-  .paris-landmarks .arc-lines {
-    fill: none;
-    stroke: #fff;
-    stroke-width: 3;
   }
   .runner-chicken {
     position: absolute;
@@ -214,9 +223,9 @@ import { conference } from '../../data/conference';
     position: absolute;
     inset: 0;
     box-sizing: border-box;
-    border: 3px solid var(--color-ink);
+    border: 3px solid var(--primary-900);
     border-radius: 55% 55% 45% 45%;
-    background: white;
+    background: var(--paper);
     animation: none;
   }
   .chicken-comb {
@@ -225,7 +234,7 @@ import { conference } from '../../data/conference';
     left: 0.75rem;
     width: 1rem;
     height: 0.7rem;
-    background: #d13232;
+    background: #d13232; /* palette-exempt: illustration (chicken comb) */
     clip-path: polygon(0 100%, 15% 10%, 50% 55%, 78% 0, 100% 100%);
   }
   .chicken-eye {
@@ -235,7 +244,7 @@ import { conference } from '../../data/conference';
     width: 0.28rem;
     height: 0.28rem;
     border-radius: 50%;
-    background: var(--color-ink);
+    background: var(--primary-900);
   }
   .chicken-beak {
     position: absolute;
@@ -243,7 +252,7 @@ import { conference } from '../../data/conference';
     right: -0.65rem;
     width: 0.7rem;
     height: 0.55rem;
-    background: var(--color-signal);
+    background: var(--accent-700);
     clip-path: polygon(0 0, 100% 50%, 0 100%);
   }
   .chicken-wing {
@@ -252,7 +261,7 @@ import { conference } from '../../data/conference';
     left: 0.25rem;
     width: 1.25rem;
     height: 0.9rem;
-    border: 2px solid var(--color-brand);
+    border: 2px solid var(--primary-700);
     border-radius: 50%;
     transform: rotate(-12deg);
     transform-origin: 80% 50%;
@@ -262,7 +271,7 @@ import { conference } from '../../data/conference';
     bottom: -0.68rem;
     width: 2px;
     height: 0.72rem;
-    background: var(--color-ink);
+    background: var(--primary-900);
     transform-origin: 50% 0;
   }
   .leg-a {
@@ -296,19 +305,43 @@ import { conference } from '../../data/conference';
   :global(.runner-entity[data-kind='egg']) {
     min-width: 15px;
     max-width: 22px;
-    border: 2px solid var(--color-signal);
+    border: 2px solid var(--accent-700);
     border-radius: 50% 50% 45% 45%;
-    background: #fff8d6;
+    background: var(--callout-100);
   }
+  /* A stack of reviewed papers: offset sheets, page edges, an R2 stamp. */
   :global(.runner-entity[data-kind='obstacle']) {
-    min-width: 16px;
-    border: 2px solid var(--color-brand);
-    background: repeating-linear-gradient(
-      0deg,
-      #fff 0 5px,
-      var(--color-line) 5px 7px
-    );
-    box-shadow: 4px 0 0 var(--color-signal);
+    min-width: 18px;
+    border: 2px solid var(--primary-900);
+    border-radius: 1px;
+    background:
+      repeating-linear-gradient(
+        180deg,
+        transparent 0 4px,
+        var(--primary-100) 4px 5px
+      ),
+      var(--paper);
+    box-shadow:
+      -3px -3px 0 -1px var(--paper),
+      -3px -3px 0 1px var(--primary-900),
+      3px 2px 0 -1px var(--paper),
+      3px 2px 0 1px var(--primary-900);
+  }
+  :global(.runner-entity[data-kind='obstacle'])::after {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    padding: 0 2px;
+    border: 1.5px solid var(--accent-700);
+    color: var(--accent-700);
+    background: var(--paper);
+    font-family: var(--font-sans);
+    font-size: 9px;
+    font-style: normal;
+    font-weight: 900;
+    line-height: 1.1;
+    transform: translateX(-50%) rotate(-12deg);
+    content: 'R2';
   }
   .runner-curtain {
     position: absolute;
@@ -320,7 +353,7 @@ import { conference } from '../../data/conference';
     gap: 0.75rem;
     padding: 1rem;
     text-align: center;
-    background: rgb(255 254 244 / 82%);
+    background: color-mix(in srgb, var(--paper) 82%, transparent);
   }
   .runner-curtain[hidden] {
     display: none;
@@ -333,21 +366,21 @@ import { conference } from '../../data/conference';
   }
   .runner-action {
     padding-inline: 1.2rem;
-    background: var(--color-brand);
-    color: white;
+    background: var(--primary-700);
+    color: var(--paper);
     font-weight: 750;
   }
   .runner-help {
     margin: 0;
     padding: 0.55rem 0.8rem;
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.72rem;
   }
   kbd {
     padding: 0.05rem 0.3rem;
-    border: 1px solid var(--color-line);
+    border: 1px solid var(--primary-100);
     border-bottom-width: 2px;
-    background: white;
+    background: var(--paper);
     font-family: inherit;
   }
   @keyframes chicken-gait {
@@ -410,7 +443,13 @@ import { conference } from '../../data/conference';
       font-size: 0.67rem;
     }
   }
+  .reduced-only {
+    display: none;
+  }
   @media (prefers-reduced-motion: reduce) {
+    .reduced-only {
+      display: inline;
+    }
     .runner-chicken,
     :global(.runner-entity) {
       transition: none;
@@ -504,7 +543,9 @@ import { conference } from '../../data/conference';
         element.setAttribute('role', 'img');
         element.setAttribute(
           'aria-label',
-          item.kind === 'egg' ? 'Collectible egg' : 'Paper-stack obstacle',
+          item.kind === 'egg'
+            ? 'Collectible egg'
+            : 'Paper stack from Reviewer 2',
         );
         element.style.setProperty('--entity-x', String(item.x));
         element.style.setProperty('--entity-y', String(item.y));
@@ -679,6 +720,8 @@ import { conference } from '../../data/conference';
       (event.code === 'Space' || event.key === 'ArrowUp')
     ) {
       event.preventDefault();
+      // Held keys auto-repeat; only a fresh press jumps (double jump = press twice).
+      if (event.repeat) return;
       activateJump();
       return;
     }

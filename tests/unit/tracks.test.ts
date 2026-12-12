@@ -42,12 +42,34 @@ describe('track reference content', () => {
     }
   });
 
-  it('labels every inherited track with its year and official provenance', async () => {
+  it('labels every inherited track with its year without linking to the old site', async () => {
     const tracks = await frontmatter('src/content/tracks');
     for (const { data } of tracks) {
       expect(data.editionStatus).toBe('reference');
       expect(data.editionYear).toBe(2027);
-      expect(new URL(data.provenanceUrl).hostname).toBe('eurovis27.github.io');
+      expect(data).not.toHaveProperty('provenanceUrl');
+      expect(JSON.stringify(data)).not.toContain('eurovis27');
     }
+  });
+
+  it('keeps inherited deadlines labelled with their reference year but without source links', async () => {
+    const calls = await frontmatter('src/content/calls');
+    for (const { data } of calls) {
+      expect(JSON.stringify(data)).not.toContain('eurovis27');
+      for (const deadline of data.deadlines) {
+        expect(deadline).not.toHaveProperty('provenanceUrl');
+        if (deadline.status === 'reference')
+          expect(deadline.referenceYear).toBe(2027);
+      }
+    }
+  });
+  it('separates official tracks from awards and nominations', async () => {
+    const tracks = await frontmatter('src/content/tracks');
+    const awards = tracks
+      .filter(({ data }) => data.category === 'award')
+      .map(({ id }) => id);
+    expect(awards).toEqual(['dirk-bartz-prize']);
+    for (const { data } of tracks)
+      expect(['track', 'award', undefined]).toContain(data.category);
   });
 });

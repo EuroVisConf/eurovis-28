@@ -1,3 +1,5 @@
+import { conference } from './conference';
+
 export interface NavigationItem {
   label: string;
   href: string;
@@ -22,7 +24,7 @@ export const navigation: NavigationGroup[] = [
       {
         label: 'Venue & travel',
         href: '/venue/',
-        description: 'Getting to Paris',
+        description: `Getting to ${conference.city}`,
       },
       {
         label: 'Code of conduct',

@@ -1,62 +1,184 @@
 ---
+import { getCollection } from 'astro:content';
 import { buildTimeline } from '../../lib/visualizations/timeline';
-import { formatConferenceDate } from '../../lib/dates';
+import { conferenceDateLabel, formatConferenceDate } from '../../lib/dates';
+import { conference } from '../../data/conference';
 const { calls } = Astro.props;
-const model = buildTimeline(calls, new Date());
+const tracks = await getCollection('tracks');
+const model = buildTimeline(calls, new Date(), {
+  conference: {
+    startDate: conference.startDate,
+    label: `Conference · ${conferenceDateLabel(conference)}`,
+  },
+  categories: Object.fromEntries(
+    tracks.map((track) => [track.id, track.data.category]),
+  ),
+});
+const groupTitles = { track: 'Official tracks', award: 'Awards & nominations' };
+const firstOfGroup = new Set(
+  model.lanes
+    .filter((lane, index) => lane.category !== model.lanes[index - 1]?.category)
+    .map((lane) => lane.id),
+);
 ---
 
 <div class="deadline-explorer" data-deadline-explorer>
   <div class="filters" aria-label="Filter deadlines">
-    <button class="active" type="button" data-filter="all" aria-pressed="true">
+    <button
+      class="active bg-paper text-primary-700 border-primary-700"
+      type="button"
+      data-filter="all"
+      aria-pressed="true"
+    >
       All tracks
     </button>
     {model.lanes.map((lane) => (
-      <button type="button" data-filter={lane.id} aria-pressed="false">
+      <button
+        class="bg-paper text-primary-700 border-primary-700"
+        type="button"
+        data-filter={lane.id}
+        aria-pressed="false"
+      >
         {lane.title}
       </button>
     ))}
   </div>
   <div class="filters status-filters" aria-label="Filter by publication status">
-    <button class="active" type="button" data-status="all" aria-pressed="true">
+    <button
+      class="active bg-paper text-primary-700 border-primary-700"
+      type="button"
+      data-status="all"
+      aria-pressed="true"
+    >
       All statuses
     </button>
-    <button type="button" data-status="published" aria-pressed="false">
+    <button
+      class="bg-paper text-primary-700 border-primary-700"
+      type="button"
+      data-status="published"
+      aria-pressed="false"
+    >
       Published
     </button>
-    <button type="button" data-status="reference" aria-pressed="false">
+    <button
+      class="bg-paper text-primary-700 border-primary-700"
+      type="button"
+      data-status="reference"
+      aria-pressed="false"
+    >
       Planning references
     </button>
   </div>
   <p class="result-count" aria-live="polite">
     Showing {model.marks.length} milestones across {model.lanes.length} tracks
   </p>
-  <div class="timeline" aria-label="Deadline timeline">
-    <div class="timeline-axis" aria-hidden="true">
-      {model.ticks.map((tick) => (
-        <span>{tick.label}</span>
+  <ul class="legend" aria-label="Timeline legend">
+    <li>
+      <i class="key submission" aria-hidden="true"></i>Authors submit
+    </li>
+    <li>
+      <i class="key notification" aria-hidden="true"></i>Decisions come back
+    </li>
+    <li>
+      <i class="key today" aria-hidden="true"></i>Today
+    </li>
+    {model.conference && (
+      <li>
+        <i class="key conference" aria-hidden="true"></i>Conference starts
+      </li>
+    )}
+  </ul>
+  <div class="zoom-controls" data-zoom-controls hidden>
+    <button
+      class="bg-paper text-primary-700 border-primary-700"
+      type="button"
+      data-zoom="out"
+      aria-label="Zoom out"
+    >
+      −
+    </button>
+    <button
+      class="bg-paper text-primary-700 border-primary-700"
+      type="button"
+      data-zoom="in"
+      aria-label="Zoom in"
+    >
+      +
+    </button>
+    <button
+      class="bg-paper text-primary-700 border-primary-700"
+      type="button"
+      data-zoom="reset"
+    >
+      Reset zoom
+    </button>
+    <span class="zoom-hint">
+      Pinch or Ctrl/⌘ + scroll on the timeline to zoom; scroll sideways to pan.
+    </span>
+  </div>
+  <div
+    class="timeline bg-paper"
+    aria-label="Deadline timeline"
+    data-timeline-scroll
+  >
+    <div class="timeline-canvas" style="--zoom:1" data-timeline-canvas>
+      <div class="timeline-axis" aria-hidden="true">
+        {model.months.map((month) => (
+          <span
+            class:list={['month', { major: month.major }]}
+            style={`--at:${month.position}%`}
+          >
+            {month.label}
+          </span>
+        ))}
+      </div>
+      <div class="rules" aria-hidden="true">
+        {model.today && (
+          <div class="rule today" style={`--at:${model.today.position}%`}>
+            <span class="bg-primary-700 text-paper">{model.today.label}</span>
+          </div>
+        )}
+        {model.conference && (
+          <div
+            class="rule conference"
+            style={`--at:${model.conference.position}%`}
+          >
+            <span class="bg-accent-700 text-paper">
+              {model.conference.label}
+            </span>
+          </div>
+        )}
+      </div>
+      {model.lanes.map((lane) => (
+        <>
+          {firstOfGroup.has(lane.id) &&
+            model.lanes.some((l) => l.category === 'award') && (
+              <p class="lane-group text-accent-700" data-group={lane.category}>
+                {groupTitles[lane.category]}
+              </p>
+            )}
+          <div class="lane" data-lane={lane.id} data-category={lane.category}>
+            <strong>{lane.title}</strong>
+            <div class="plot">
+              {model.marks
+                .filter((mark) => mark.track === lane.id)
+                .map((mark) => (
+                  <a
+                    class:list={['mark', mark.kind, { past: mark.isPast }]}
+                    style={`--at:${mark.position}%`}
+                    data-track={mark.track}
+                    data-mark-status={mark.status}
+                    href={`#${mark.id}`}
+                    aria-label={`${mark.label}, ${formatConferenceDate(mark.at)}, ${mark.status}${mark.referenceYear ? ` from ${mark.referenceYear}` : ''}`}
+                  >
+                    <span class="bg-paper text-primary-900">{mark.label}</span>
+                  </a>
+                ))}
+            </div>
+          </div>
+        </>
       ))}
     </div>
-    {model.lanes.map((lane) => (
-      <div class="lane" data-lane={lane.id}>
-        <strong>{lane.title}</strong>
-        <div class="plot">
-          {model.marks
-            .filter((mark) => mark.track === lane.id)
-            .map((mark) => (
-              <a
-                class:list={['mark', mark.kind, { past: mark.isPast }]}
-                style={`--at:${mark.position}%`}
-                data-track={mark.track}
-                data-mark-status={mark.status}
-                href={`#${mark.id}`}
-                aria-label={`${mark.label}, ${formatConferenceDate(mark.at)}, ${mark.status}${mark.referenceYear ? ` from ${mark.referenceYear}` : ''}`}
-              >
-                <span>{mark.label}</span>
-              </a>
-            ))}
-        </div>
-      </div>
-    ))}
   </div>
   <div class="exact-list">
     <h2>Exact dates</h2>
@@ -68,7 +190,12 @@ const model = buildTimeline(calls, new Date());
             .filter((mark) => mark.track === lane.id)
             .map((mark) => (
               <li id={mark.id} data-item-status={mark.status}>
-                <time datetime={mark.at}>{formatConferenceDate(mark.at)}</time>
+                <time
+                  class="date-chip bg-callout-400 text-primary-900"
+                  datetime={mark.at}
+                >
+                  {formatConferenceDate(mark.at)}
+                </time>
                 <span>
                   <strong>{mark.label}</strong>
                   <small>
@@ -78,16 +205,19 @@ const model = buildTimeline(calls, new Date());
                     · {mark.kind.replace('-', ' ')} · 23:59 AoE
                   </small>
                 </span>
-                <a href={mark.provenanceUrl}>Source ↗</a>
               </li>
             ))}
         </ol>
       </section>
     ))}
   </div>
-  <div class="no-results" hidden>
+  <div class="no-results bg-primary-50" hidden>
     <strong>No milestones match this view.</strong>
-    <button type="button" data-reset>
+    <button
+      class="bg-paper text-primary-700 border-primary-700"
+      type="button"
+      data-reset
+    >
       Show all tracks
     </button>
   </div>
@@ -103,43 +233,190 @@ const model = buildTimeline(calls, new Date());
   .no-results button {
     min-height: 2.75rem;
     padding: 0.5rem 0.8rem;
-    border: 1px solid var(--color-brand);
-    color: var(--color-brand);
-    background: white;
+    border-width: 1px;
+    border-style: solid;
     cursor: pointer;
   }
   .filters button.active {
-    color: white;
-    background: var(--color-brand);
+    border-color: var(--accent-700);
+    color: var(--paper);
+    background: var(--accent-700);
   }
   .result-count {
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.85rem;
   }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    color: var(--primary-700);
+    font-size: 0.8rem;
+    list-style: none;
+  }
+  .legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .key {
+    display: inline-block;
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+  .key.submission {
+    border: 2px solid var(--callout-700);
+    border-radius: 50%;
+    background: var(--callout-400);
+  }
+  .key.notification {
+    width: 0.7rem;
+    height: 0.7rem;
+    margin-inline: 0.1rem;
+    background: var(--accent-700);
+    transform: rotate(45deg);
+  }
+  .key.today {
+    width: 0;
+    height: 1rem;
+    border-left: 2px dashed var(--primary-700);
+  }
+  .key.conference {
+    width: 0;
+    height: 1rem;
+    border-left: 3px solid var(--accent-700);
+  }
+  .zoom-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 0 0.6rem;
+  }
+  .zoom-controls[hidden] {
+    display: none;
+  }
+  .zoom-controls button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0.3rem 0.7rem;
+    border-width: 1px;
+    border-style: solid;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .zoom-hint {
+    margin-left: 0.4rem;
+    color: var(--primary-500);
+    font-size: 0.78rem;
+  }
   .timeline {
-    border: 1px solid var(--color-line);
-    background: white;
+    border: 1px solid var(--primary-100);
     box-shadow: var(--shadow);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .timeline-canvas {
+    position: relative;
+    width: calc(12rem + (100% - 13rem) * var(--zoom, 1) + 1rem);
+    min-width: 100%;
+  }
+  .timeline-axis .month {
+    position: absolute;
+    top: 0.65rem;
+    left: var(--at);
+    display: none;
+    white-space: nowrap;
+  }
+  .timeline-axis .month.major,
+  [data-detail='months'] .timeline-axis .month {
+    display: block;
+  }
+  .timeline-axis .month::before {
+    position: absolute;
+    top: 1.15rem;
+    left: 0;
+    height: 0.45rem;
+    border-left: 1px solid var(--primary-100);
+    content: '';
+  }
+  .rules {
+    position: absolute;
+    z-index: 1;
+    top: 2.4rem;
+    right: 1rem;
+    bottom: 0;
+    left: 12rem;
+    pointer-events: none;
+  }
+  .rule {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--at);
+  }
+  .rule.today {
+    border-left: 2px dashed var(--primary-700);
+  }
+  .rule.conference {
+    border-left: 3px solid var(--accent-700);
+  }
+  .rule span {
+    position: absolute;
+    top: 0.35rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .rule.today span {
+    left: 0;
+    transform: translateX(-50%);
+  }
+  .rule.conference span {
+    right: 0.35rem;
+  }
+  .lane-group {
+    position: sticky;
+    left: 0;
+    width: max-content;
+    margin: 0;
+    padding: 0.9rem 1rem 0;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
   .timeline-axis {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    padding: 0.65rem 1rem 0.65rem 12rem;
-    border-bottom: 1px solid var(--color-line);
-    color: var(--color-muted);
+    position: relative;
+    height: 2.4rem;
+    margin: 0 1rem 0 12rem;
+    border-bottom: 1px solid var(--primary-100);
+    color: var(--primary-500);
     font-size: 0.75rem;
+  }
+  .lane[hidden],
+  .mark[hidden],
+  .exact-list li[hidden],
+  .lane-group[hidden] {
+    display: none;
   }
   .lane {
     display: grid;
     grid-template-columns: 11rem 1fr;
-    min-height: 5.2rem;
-    border-bottom: 1px solid var(--color-line);
+    min-height: 4.2rem;
   }
   .lane > strong {
+    position: sticky;
+    z-index: 3;
+    left: 0;
     display: flex;
     align-items: center;
-    padding: 1rem;
-    border-right: 1px solid var(--color-line);
+    padding: 0.75rem 1rem;
+    background: var(--paper);
   }
   .plot {
     position: relative;
@@ -151,24 +428,36 @@ const model = buildTimeline(calls, new Date());
     right: 0;
     left: 0;
     height: 2px;
-    background: var(--color-line);
+    background: var(--primary-100);
     content: '';
   }
   .mark {
     position: absolute;
     top: 50%;
     left: var(--at);
-    width: 1.15rem;
-    height: 1.15rem;
-    border: 3px solid white;
+    z-index: 2;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2.5px solid var(--callout-700);
     border-radius: 50%;
-    background: var(--color-signal);
-    box-shadow: 0 0 0 1px var(--color-signal);
+    background: var(--callout-400);
+    box-shadow: 0 0 0 2px var(--paper);
     transform: translate(-50%, -50%);
   }
   .mark.notification {
-    background: var(--color-focus);
-    box-shadow: 0 0 0 1px var(--color-focus);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .mark.notification::after {
+    position: absolute;
+    inset: 0.15rem;
+    border: 2px solid var(--paper);
+    background: var(--accent-700);
+    box-shadow: 0 0 0 1.5px var(--accent-700);
+    transform: rotate(45deg);
+    content: '';
   }
   .mark.past {
     filter: grayscale(1);
@@ -181,8 +470,6 @@ const model = buildTimeline(calls, new Date());
     width: max-content;
     max-width: 8rem;
     padding: 0.25rem;
-    color: var(--color-ink);
-    background: white;
     font-size: 0.68rem;
     font-weight: 700;
     opacity: 0;
@@ -201,31 +488,41 @@ const model = buildTimeline(calls, new Date());
   .exact-list ol {
     padding: 0;
     list-style: none;
-    border-top: 1px solid var(--color-line);
+    border-top: 1px solid var(--primary-100);
   }
   .exact-list li {
     display: grid;
-    grid-template-columns: 10rem 1fr auto;
+    grid-template-columns: 10rem 1fr;
     gap: 1rem;
     padding: 0.8rem 0;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--primary-100);
   }
   .exact-list li span {
     display: grid;
   }
   .exact-list small {
-    color: var(--color-muted);
+    color: var(--primary-500);
   }
   .no-results {
     margin-top: 1rem;
     padding: 1rem;
-    background: #fff7e8;
   }
   .no-results strong {
     margin-right: 1rem;
   }
   @media (max-width: 720px) {
-    .timeline-axis {
+    .timeline-axis,
+    .rules,
+    .zoom-controls {
+      display: none;
+    }
+    .timeline-canvas {
+      width: auto;
+    }
+    .lane > strong {
+      position: static;
+    }
+    .mark.notification::after {
       display: none;
     }
     .timeline {
@@ -235,11 +532,11 @@ const model = buildTimeline(calls, new Date());
     .lane {
       display: block;
       margin-block: 1.5rem;
-      border: 1px solid var(--color-line);
+      border: 1px solid var(--primary-100);
     }
     .lane > strong {
       border: 0;
-      border-bottom: 1px solid var(--color-line);
+      border-bottom: 1px solid var(--primary-100);
     }
     .plot {
       display: grid;
@@ -276,11 +573,18 @@ const model = buildTimeline(calls, new Date());
       left: 0.1rem;
       width: 0.9rem;
       height: 0.9rem;
-      border: 3px solid white;
+      border: 2.5px solid var(--callout-700);
       border-radius: 50%;
-      background: var(--color-signal);
-      box-shadow: 0 0 0 1px var(--color-signal);
+      background: var(--callout-400);
+      box-shadow: 0 0 0 2px var(--paper);
       content: '';
+    }
+    .mark.notification::before {
+      border: 2px solid var(--paper);
+      border-radius: 0;
+      background: var(--accent-700);
+      box-shadow: 0 0 0 1.5px var(--accent-700);
+      transform: rotate(45deg) scale(0.85);
     }
     .mark span {
       position: static;
@@ -293,24 +597,25 @@ const model = buildTimeline(calls, new Date());
       transform: none;
     }
     .exact-list li {
-      grid-template-columns: 1fr auto;
+      grid-template-columns: 1fr;
     }
     .exact-list time {
       grid-column: 1/-1;
     }
   }
   .timeline {
-    border-top: 2px solid var(--color-brand);
+    border-top: 2px solid var(--primary-700);
     border-right: 0;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--primary-100);
     border-left: 0;
     box-shadow: none;
   }
   .no-results {
-    background: var(--color-surface-muted);
+    background: var(--primary-50);
   }
 </style>
 <script>
+  import { clampZoom, scrollForZoom } from '../../lib/visualizations/zoom';
   document
     .querySelectorAll<HTMLElement>('[data-deadline-explorer]')
     .forEach((explorer) => {
@@ -324,13 +629,6 @@ const model = buildTimeline(calls, new Date());
       let status = 'all';
       const apply = () => {
         explorer
-          .querySelectorAll<HTMLElement>('[data-lane],[data-list]')
-          .forEach((item) => {
-            item.hidden =
-              track !== 'all' &&
-              (item.dataset.lane ?? item.dataset.list) !== track;
-          });
-        explorer
           .querySelectorAll<HTMLElement>(
             '[data-mark-status],[data-item-status]',
           )
@@ -338,6 +636,28 @@ const model = buildTimeline(calls, new Date());
             item.hidden =
               status !== 'all' &&
               (item.dataset.markStatus ?? item.dataset.itemStatus) !== status;
+          });
+        // A lane or list section shows only if it matches the track filter
+        // and still has at least one milestone after the status filter.
+        explorer
+          .querySelectorAll<HTMLElement>('[data-lane],[data-list]')
+          .forEach((item) => {
+            const id = item.dataset.lane ?? item.dataset.list;
+            const hasVisible = [
+              ...item.querySelectorAll<HTMLElement>(
+                '[data-mark-status],[data-item-status]',
+              ),
+            ].some((child) => !child.hidden);
+            item.hidden = (track !== 'all' && id !== track) || !hasVisible;
+          });
+        explorer
+          .querySelectorAll<HTMLElement>('[data-group]')
+          .forEach((heading) => {
+            heading.hidden = ![
+              ...explorer.querySelectorAll<HTMLElement>(
+                `[data-lane][data-category="${heading.dataset.group}"]`,
+              ),
+            ].some((lane) => !lane.hidden);
           });
         buttons.forEach((button) => {
           const active = button.dataset.filter === track;
@@ -369,6 +689,66 @@ const model = buildTimeline(calls, new Date());
           apply();
         }),
       );
+      const scroller = explorer.querySelector<HTMLElement>(
+        '[data-timeline-scroll]',
+      );
+      const canvas = explorer.querySelector<HTMLElement>(
+        '[data-timeline-canvas]',
+      );
+      const controls = explorer.querySelector<HTMLElement>(
+        '[data-zoom-controls]',
+      );
+      if (scroller && canvas && controls) {
+        controls.hidden = false;
+        let zoom = 1;
+        const plotGeometry = () => {
+          const rem = parseFloat(
+            getComputedStyle(document.documentElement).fontSize,
+          );
+          // Canvas at 1× = viewport; plot = canvas minus 12rem label + 1rem pad.
+          return {
+            plotOffset: 12 * rem,
+            plotWidth: scroller.clientWidth - 13 * rem,
+          };
+        };
+        const setZoom = (next: number, pointerX: number) => {
+          const clamped = clampZoom(next);
+          if (clamped === zoom) return;
+          const left = scrollForZoom(
+            { zoom, scrollLeft: scroller.scrollLeft, ...plotGeometry() },
+            clamped,
+            pointerX,
+          );
+          zoom = clamped;
+          canvas.style.setProperty('--zoom', String(zoom));
+          canvas.dataset.detail = zoom >= 2.5 ? 'months' : 'quarters';
+          scroller.scrollLeft = left;
+        };
+        scroller.addEventListener(
+          'wheel',
+          (event) => {
+            // Plain wheel keeps scrolling the page; pinch arrives as ctrl+wheel.
+            if (!event.ctrlKey && !event.metaKey) return;
+            event.preventDefault();
+            const box = scroller.getBoundingClientRect();
+            setZoom(
+              zoom * Math.exp(-event.deltaY * 0.0025),
+              event.clientX - box.left,
+            );
+          },
+          { passive: false },
+        );
+        controls.addEventListener('click', (event) => {
+          const button = (event.target as Element).closest<HTMLButtonElement>(
+            '[data-zoom]',
+          );
+          if (!button) return;
+          const center = scroller.clientWidth / 2;
+          if (button.dataset.zoom === 'in') setZoom(zoom * 1.6, center);
+          if (button.dataset.zoom === 'out') setZoom(zoom / 1.6, center);
+          if (button.dataset.zoom === 'reset') setZoom(1, center);
+        });
+      }
       explorer.querySelector('[data-reset]')?.addEventListener('click', () => {
         track = 'all';
         status = 'all';

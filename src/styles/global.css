@@ -1,4 +1,5 @@
 @import './tokens.css';
+@import './utilities.css';
 
 *,
 *::before,
@@ -6,8 +7,8 @@
   box-sizing: border-box;
 }
 html {
-  color: var(--color-ink);
-  background: var(--color-paper);
+  color: var(--primary-900);
+  background: var(--paper);
   font-family: var(--font-sans);
   scroll-behavior: smooth;
 }
@@ -22,7 +23,7 @@ svg {
   max-width: 100%;
 }
 a {
-  color: var(--color-brand);
+  color: var(--primary-700);
   text-decoration-thickness: 0.08em;
   text-underline-offset: 0.2em;
 }
@@ -35,7 +36,7 @@ select {
   font: inherit;
 }
 :focus-visible {
-  outline: 3px solid var(--color-signal);
+  outline: 3px solid var(--accent-700);
   outline-offset: 3px;
 }
 .shell {
@@ -58,7 +59,7 @@ select {
 .prose h2 {
   margin-top: 2.1em;
   padding-top: 0.7em;
-  border-top: 1px solid var(--color-line);
+  border-top: 1px solid var(--primary-100);
 }
 .sr-only {
   position: absolute;
@@ -80,4 +81,17 @@ select {
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
   }
+}
+/* Dark surfaces: keep the focus ring visible (accent-700 is too dark here). */
+.bg-primary-900 :focus-visible,
+.bg-primary-700 :focus-visible {
+  outline-color: var(--accent-400);
+}
+/* Deadline date chip: pair with bg-callout-400 text-primary-900 (sand marks deadlines). */
+.date-chip {
+  justify-self: start;
+  align-self: start;
+  padding: 0.15rem 0.5rem;
+  font-weight: 800;
+  white-space: nowrap;
 }

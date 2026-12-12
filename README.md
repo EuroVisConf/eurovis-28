@@ -29,8 +29,12 @@ with `npm run package:template`.
 
 ## Start a new conference year
 
+Follow [the yearly update guide](docs/yearly-update-guide.md) for colours,
+logos, content, assets and styles. In short:
+
 1. Update `src/data/conference.ts`.
-2. Replace `public/brand/logo.svg` and adjust `src/data/theme.ts`.
+2. Replace the logos in `public/brand/` and `public/favicon.svg`, then update
+   the palette and `logo` in `src/data/theme.ts`.
 3. Review every file under `src/content/`; do not carry dates or policy forward
    without a named owner.
 4. Keep new content `draft` until internally reviewable, `scheduled` when the

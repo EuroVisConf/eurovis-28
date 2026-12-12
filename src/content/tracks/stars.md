@@ -6,8 +6,8 @@ summary:
 state: scheduled
 expected: EuroVis 2028 call to be announced
 nextAction:
-  label: Review the 2027 reference call
-  href: https://eurovis27.github.io/web/submissions/stars/
+  label: Review the call and planning dates
+  href: /calls/stars/
 call: stars
 contributionType: Survey and synthesis
 reviewModel: Two-round review
@@ -15,7 +15,6 @@ limit: Contact the STARs chairs
 accent: orange
 editionStatus: reference
 editionYear: 2027
-provenanceUrl: https://eurovis27.github.io/web/submissions/stars/
 order: 30
 ---
 

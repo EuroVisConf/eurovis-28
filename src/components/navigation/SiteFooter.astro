@@ -1,12 +1,15 @@
 ---
-import { conference } from '../../data/conference';
-import { pathFor } from '../../lib/paths';
+import { conference, socialLinks } from '../../data/conference';
+import { assetPath, pathFor } from '../../lib/paths';
 import { conferenceDateLabel } from '../../lib/dates';
 import ChickenRunner from '../easter-eggs/ChickenRunner.astro';
+import SocialIcon from '../content/SocialIcon.astro';
 const dateLabel = conferenceDateLabel(conference);
+const socials = socialLinks(conference);
+const related = conference.relatedLinks;
 ---
 
-<footer class="site-footer">
+<footer class="site-footer bg-primary-50 text-primary-900">
   <div class="shell footer-grid">
     <div>
       <strong>{conference.name}</strong>
@@ -18,11 +21,11 @@ const dateLabel = conferenceDateLabel(conference);
     </div>
     <section class="standards" aria-labelledby="standards-heading">
       <h2 id="standards-heading">Community standards</h2>
-      <a href={pathFor('/guidelines/reviewers/')}>
+      <a class="bg-paper" href={pathFor('/guidelines/reviewers/')}>
         <strong>Reviewer guidelines</strong>
         <span>How to write fair, useful reviews.</span>
       </a>
-      <a href={pathFor('/code-of-conduct/')}>
+      <a class="bg-paper" href={pathFor('/code-of-conduct/')}>
         <strong>Code of conduct</strong>
         <span>The behavior and reporting standard for everyone.</span>
       </a>
@@ -31,8 +34,41 @@ const dateLabel = conferenceDateLabel(conference);
       </p>
     </section>
     <div class="footer-end">
+      {socials.length > 0 && (
+        <ul class="socials" aria-label="Follow EuroVis">
+          {socials.map((link) => (
+            <li>
+              <a
+                class="text-primary-700"
+                href={link.url}
+                aria-label={link.label}
+                title={link.name}
+                rel="me noopener"
+              >
+                <SocialIcon network={link.network} />
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      {related.length > 0 && (
+        <ul class="related" aria-label="Eurographics">
+          {related.map((link) => (
+            <li>
+              <a href={link.url}>{link.label}</a>
+            </li>
+          ))}
+        </ul>
+      )}
+      <p>
+        <a href={conference.issueUrl}>Report a website issue</a>
+        <br />
+        <a href={assetPath('/assets/downloads/eurovis-template.zip')} download>
+          Download website source (.zip)
+        </a>
+      </p>
       <button
-        class="plot-mark"
+        class="plot-mark text-accent-700"
         type="button"
         aria-label="A curious plotted data point"
       >
@@ -52,9 +88,7 @@ const dateLabel = conferenceDateLabel(conference);
   .site-footer {
     margin-top: 4rem;
     padding-block: 2rem;
-    border-top: 1px solid var(--color-line);
-    color: var(--color-ink);
-    background: var(--color-surface-muted);
+    border-top: 1px solid var(--primary-100);
   }
   .footer-grid {
     display: grid;
@@ -63,11 +97,11 @@ const dateLabel = conferenceDateLabel(conference);
   }
   .site-footer p {
     margin: 0.35rem 0 0;
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.82rem;
   }
   .site-footer a {
-    color: var(--color-brand);
+    color: var(--primary-700);
   }
   .standards h2 {
     margin: 0 0 0.55rem;
@@ -78,12 +112,11 @@ const dateLabel = conferenceDateLabel(conference);
     display: grid;
     margin-top: 0.4rem;
     padding: 0.55rem 0.65rem;
-    border-left: 3px solid var(--color-signal);
-    background: white;
+    border-left: 3px solid var(--accent-700);
     text-decoration: none;
   }
   .standards > a span {
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.72rem;
   }
   .standards > p {
@@ -92,12 +125,40 @@ const dateLabel = conferenceDateLabel(conference);
   .footer-end {
     text-align: right;
   }
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
+    gap: 0.25rem;
+    margin: 0;
+    padding: 0;
+    font-size: 0.85rem;
+    font-weight: 700;
+    list-style: none;
+  }
+  .socials a {
+    display: inline-grid;
+    min-width: 44px;
+    min-height: 44px;
+    place-items: center;
+  }
+  .site-footer .socials a:hover {
+    color: var(--accent-700);
+  }
+  .related {
+    margin: 0.2rem 0 0.4rem;
+    padding: 0;
+    font-size: 0.8rem;
+    list-style: none;
+  }
+  .related li + li {
+    margin-top: 0.3rem;
+  }
   .plot-mark {
     min-width: 44px;
     min-height: 44px;
     padding: 0.25rem 0.5rem;
     border: 0;
-    color: var(--color-signal);
     background: transparent;
     cursor: help;
     font-size: 1.4rem;
@@ -108,6 +169,9 @@ const dateLabel = conferenceDateLabel(conference);
     }
     .footer-end {
       text-align: left;
+    }
+    .socials {
+      justify-content: flex-start;
     }
   }
 </style>

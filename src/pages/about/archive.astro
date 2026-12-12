@@ -5,6 +5,8 @@ import { conferenceEditions } from '../../data/archive';
 import { groupEditionHosts, groupEditionsByDecade } from '../../lib/archive';
 
 const decades = groupEditionsByDecade(conferenceEditions);
+const years = conferenceEditions.map((edition) => edition.year);
+const span = `${Math.min(...years)} to ${Math.max(...years)}`;
 const repeatYears = new Map(
   groupEditionHosts(conferenceEditions).flatMap((host) =>
     host.years.map(
@@ -16,7 +18,7 @@ const repeatYears = new Map(
 
 <BaseLayout
   title="Previous EuroVis editions"
-  description="A map and chronological archive of EuroVis, VisSym, and EG ViSC conferences from 1990 to 2027."
+  description={`A map and chronological archive of EuroVis, VisSym, and EG ViSC conferences from ${span}.`}
 >
   <div class="archive-page shell">
     <header class="archive-intro">
@@ -80,13 +82,6 @@ const repeatYears = new Map(
         </section>
       ))}
     </div>
-    <p class="source">
-      Archive provenance:{' '}
-      <a href="https://eurovis27.github.io/web/archive/">
-        EuroVis 2027 previous events
-      </a>
-      . Stuttgart 2027 is included for this 2028 template.
-    </p>
   </div>
 </BaseLayout>
 
@@ -100,7 +95,7 @@ const repeatYears = new Map(
   }
   .archive-intro > p:first-child {
     margin: 0;
-    color: var(--color-signal);
+    color: var(--accent-700);
     font-size: 0.75rem;
     font-weight: 800;
   }
@@ -113,7 +108,7 @@ const repeatYears = new Map(
   }
   .archive-intro p:last-child {
     max-width: 68ch;
-    color: var(--color-muted);
+    color: var(--primary-500);
   }
   .archive-list {
     margin-top: 3rem;
@@ -121,12 +116,12 @@ const repeatYears = new Map(
   .archive-list section {
     display: grid;
     grid-template-columns: 7rem minmax(0, 1fr);
-    border-top: 2px solid var(--color-brand);
+    border-top: 2px solid var(--primary-700);
   }
   .archive-list h2 {
     margin: 0;
     padding-top: 1rem;
-    color: var(--color-brand);
+    color: var(--primary-700);
     font-family: var(--font-display);
   }
   .edition-row {
@@ -135,15 +130,15 @@ const repeatYears = new Map(
     align-items: start;
     gap: 1rem;
     padding: 0.85rem 0;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--primary-100);
     scroll-margin-top: 2rem;
   }
   .edition-row:focus {
-    outline: 3px solid var(--color-signal);
+    outline: 3px solid var(--accent-700);
     outline-offset: 4px;
   }
   .edition-row time {
-    color: var(--color-brand);
+    color: var(--primary-700);
     font-weight: 800;
   }
   .edition-row > span {
@@ -151,16 +146,11 @@ const repeatYears = new Map(
   }
   .edition-row small,
   .edition-link {
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.78rem;
   }
   .edition-link {
     text-align: right;
-  }
-  .source {
-    margin: 2rem 0 0;
-    color: var(--color-muted);
-    font-size: 0.8rem;
   }
   @media (max-width: 600px) {
     .archive-list section {

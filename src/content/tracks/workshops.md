@@ -7,8 +7,8 @@ summary:
 state: scheduled
 expected: EuroVis 2028 call to be announced
 nextAction:
-  label: Review the 2027 reference call
-  href: https://eurovis27.github.io/web/submissions/workshops/
+  label: Review the call and planning dates
+  href: /calls/workshops/
 call: workshops
 contributionType: Workshop proposal
 reviewModel: Workshop-chair review
@@ -16,7 +16,6 @@ limit: Up to 4 pages including references
 accent: cyan
 editionStatus: reference
 editionYear: 2027
-provenanceUrl: https://eurovis27.github.io/web/submissions/workshops/
 order: 60
 ---
 

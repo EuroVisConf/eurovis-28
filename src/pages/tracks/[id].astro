@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import ContentLayout from '../../layouts/ContentLayout.astro';
 import { visibleEntries } from '../../lib/queries';
 import { pathFor } from '../../lib/paths';
+import { conference } from '../../data/conference';
 import EditionStatusPill from '../../components/content/EditionStatusPill.astro';
 export async function getStaticPaths() {
   return visibleEntries(await getCollection('tracks')).map((entry) => ({
@@ -22,11 +23,8 @@ const { Content } = await render(entry);
     />
     <p class="status-copy">
       {entry.data.editionStatus === 'reference'
-        ? `Planning context from EuroVis ${entry.data.editionYear}; verify against the current call before submitting.`
+        ? `Planning context from EuroVis ${entry.data.editionYear}; this page is updated when the ${conference.year} call is published.`
         : `Confirmed information for EuroVis ${entry.data.editionYear}.`}
-    </p>
-    <p>
-      <a href={entry.data.provenanceUrl}>View source ↗</a>
     </p>
     <h2>Format</h2>
     <dl>
@@ -44,11 +42,11 @@ const { Content } = await render(entry);
 <style>
   .status-copy {
     max-width: 28ch;
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.82rem;
   }
   dt {
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.78rem;
     font-weight: 800;
   }

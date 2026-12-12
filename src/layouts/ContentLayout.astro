@@ -11,7 +11,7 @@ const {
 ---
 
 <BaseLayout {title} description={summary}>
-  <header class="content-hero">
+  <header class="content-hero bg-accent-100 border-accent-400">
     <div class="shell">
       <p class="section-path">
         <slot name="path" />
@@ -33,12 +33,12 @@ const {
 <style>
   .content-hero {
     padding-block: clamp(2rem, 5vw, 3.6rem);
-    border-bottom: 1px solid var(--color-line);
-    background: var(--color-surface-muted);
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
   }
   .section-path {
     margin: 0;
-    color: var(--color-brand);
+    color: var(--primary-700);
     font-size: 0.78rem;
     font-weight: 700;
   }

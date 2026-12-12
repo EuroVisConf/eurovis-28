@@ -3,8 +3,10 @@ import { conference } from '../../data/conference';
 import { assetPath, pathFor } from '../../lib/paths';
 import { conferenceDateLabel, formatConferenceDate } from '../../lib/dates';
 import type { HomeStatus } from '../../lib/home';
+import { resolveAuthorTemplate } from '../../lib/author-template';
 
 const { status } = Astro.props as { status: HomeStatus };
+const authorTemplate = resolveAuthorTemplate(conference.authorTemplate);
 ---
 
 <aside class="utility-rail" aria-label="Conference essentials">
@@ -30,8 +32,12 @@ const { status } = Astro.props as { status: HomeStatus };
   <nav aria-label="Conference utility links">
     <a href={pathFor('/submit/important-dates/')}>Important dates</a>
     <a href={pathFor('/news/')}>Latest news</a>
-    <a href={assetPath('/assets/downloads/eurovis-template.zip')} download>
-      Download website template (.zip)
+    <a
+      class="template-link bg-callout-400 text-primary-900"
+      href={assetPath(authorTemplate.href)}
+      download={authorTemplate.available ? '' : undefined}
+    >
+      {authorTemplate.label}
     </a>
   </nav>
 </aside>
@@ -39,16 +45,18 @@ const { status } = Astro.props as { status: HomeStatus };
 <style>
   .utility-rail {
     display: grid;
-    border-top: 2px solid var(--color-brand);
+    align-content: start;
+    align-self: start;
+    border-top: 2px solid var(--primary-700);
   }
   .utility-rail > div {
     display: grid;
     gap: 0.15rem;
     padding: 0.8rem 0;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--primary-100);
   }
   span {
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.72rem;
     font-weight: 700;
   }
@@ -68,5 +76,9 @@ const { status } = Astro.props as { status: HomeStatus };
     padding: 0.35rem 0;
     font-size: 0.82rem;
     font-weight: 700;
+  }
+  nav a.template-link {
+    margin-top: 0.4rem;
+    padding: 0.5rem 0.65rem;
   }
 </style>

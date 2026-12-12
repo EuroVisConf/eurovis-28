@@ -6,8 +6,8 @@ summary:
 state: scheduled
 expected: Dates and requirements to be announced
 nextAction:
-  label: View the 2027 reference page
-  href: https://eurovis27.github.io/web/submissions/panels-tutorials/
+  label: Review the important dates overview
+  href: /submit/important-dates/
 track: panels-tutorials
 order: 50
 deadlines: []

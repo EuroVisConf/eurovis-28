@@ -10,6 +10,30 @@ const calls = visibleEntries(await getCollection('calls'));
 const tracks = visibleEntries(await getCollection('tracks'));
 const now = new Date();
 const callByTrack = new Map(calls.map((call) => [call.data.track, call]));
+const trackById = new Map(tracks.map((track) => [track.id, track]));
+const categories = [
+  {
+    id: 'track',
+    title: 'Official tracks',
+    description: 'Calls for papers and contributions.',
+  },
+  {
+    id: 'award',
+    title: 'Awards & nominations',
+    description: 'Prizes and awards with their own nomination process.',
+  },
+] as const;
+const groups = categories
+  .map((category) => ({
+    ...category,
+    tracks: tracks.filter((track) => track.data.category === category.id),
+    calls: calls.filter(
+      (call) =>
+        (trackById.get(call.data.track)?.data.category ?? 'track') ===
+        category.id,
+    ),
+  }))
+  .filter((group) => group.tracks.length || group.calls.length);
 const referenceYears = tracks
   .filter((track) => track.data.editionStatus === 'reference')
   .map((track) => track.data.editionYear);
@@ -38,7 +62,7 @@ const availability = (track: CollectionEntry<'tracks'>) => {
   title="Calls & tracks"
   description="Compare every way to participate in EuroVis."
 >
-  <header class="index-hero">
+  <header class="index-hero bg-accent-100 border-accent-400">
     <div class="shell">
       <p>Contribute</p>
       <h1>Calls and tracks</h1>
@@ -71,69 +95,79 @@ const availability = (track: CollectionEntry<'tracks'>) => {
             <th>Availability</th>
           </tr>
         </thead>
-        <tbody>
-          {tracks.map((track) => (
-            <tr>
-              <th>
-                <a href={pathFor(`/tracks/${track.id}/`)}>
-                  {track.data.shortTitle}
-                </a>
-                <EditionStatusPill
-                  status={track.data.editionStatus}
-                  year={track.data.editionYear}
-                />
+        {groups.map((group) => (
+          <tbody>
+            <tr class="group-row">
+              <th colspan="5" scope="colgroup">
+                {group.title}
               </th>
-              <td>{track.data.contributionType}</td>
-              <td>{track.data.limit ?? 'Not specified'}</td>
-              <td>{track.data.reviewModel}</td>
-              <td>{availability(track)}</td>
             </tr>
-          ))}
-        </tbody>
+            {group.tracks.map((track) => (
+              <tr>
+                <th>
+                  <a href={pathFor(`/tracks/${track.id}/`)}>
+                    {track.data.shortTitle}
+                  </a>
+                  <EditionStatusPill
+                    status={track.data.editionStatus}
+                    year={track.data.editionYear}
+                  />
+                </th>
+                <td>{track.data.contributionType}</td>
+                <td>{track.data.limit ?? 'Not specified'}</td>
+                <td>{track.data.reviewModel}</td>
+                <td>{availability(track)}</td>
+              </tr>
+            ))}
+          </tbody>
+        ))}
       </table>
     </div>
   </section>
-  <section class="shell calls">
-    <h2>Calls</h2>
-    <div class="call-list">
-      {calls.map((call) => {
-        const published = call.data.deadlines.filter(
-          (item) => item.status === 'published',
-        ).length;
-        const references = call.data.deadlines.filter(
-          (item) => item.status === 'reference',
-        ).length;
-        return (
-          <article>
-            <div>
-              <span>
-                {call.data.state === 'scheduled'
-                  ? 'In preparation'
-                  : 'Published call'}
-              </span>
-              <h3>
-                <a href={pathFor(`/calls/${call.id}/`)}>{call.data.title}</a>
-              </h3>
-              <p>{call.data.summary}</p>
-            </div>
-            <strong>
-              {published
-                ? `${published} confirmed milestone${published === 1 ? '' : 's'}`
-                : references
-                  ? `${references} planning reference${references === 1 ? '' : 's'}`
-                  : call.data.expected}
-            </strong>
-          </article>
-        );
-      })}
-    </div>
-  </section>
+  {groups.map((group) => (
+    <section class="shell calls" aria-labelledby={`calls-${group.id}`}>
+      <h2 id={`calls-${group.id}`}>{group.title}</h2>
+      <p class="group-note">{group.description}</p>
+      <div class="call-list">
+        {group.calls.map((call) => {
+          const published = call.data.deadlines.filter(
+            (item) => item.status === 'published',
+          ).length;
+          const references = call.data.deadlines.filter(
+            (item) => item.status === 'reference',
+          ).length;
+          return (
+            <article>
+              <div>
+                <span>
+                  {call.data.state === 'scheduled'
+                    ? 'In preparation'
+                    : 'Published call'}
+                </span>
+                <h3>
+                  <a href={pathFor(`/calls/${call.id}/`)}>{call.data.title}</a>
+                </h3>
+                <p>{call.data.summary}</p>
+              </div>
+              <strong>
+                {published
+                  ? `${published} confirmed milestone${published === 1 ? '' : 's'}`
+                  : references
+                    ? `${references} planning reference${references === 1 ? '' : 's'}`
+                    : call.data.expected}
+              </strong>
+            </article>
+          );
+        })}
+      </div>
+    </section>
+  ))}
 </BaseLayout>
 <style>
   .index-hero {
     padding-block: clamp(2rem, 5vw, 3.6rem);
-    border-bottom: 1px solid var(--color-line);
-    background: var(--color-surface-muted);
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
   }
   .index-hero > div {
     display: grid;
@@ -143,7 +177,7 @@ const availability = (track: CollectionEntry<'tracks'>) => {
   .index-hero p {
     grid-row: 1/4;
     margin: 0.2rem 0;
-    color: var(--color-brand);
+    color: var(--primary-700);
     font-size: 0.78rem;
     font-weight: 700;
   }
@@ -169,15 +203,27 @@ const availability = (track: CollectionEntry<'tracks'>) => {
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    color: var(--color-muted);
+    color: var(--primary-700);
     font-size: 0.72rem;
+  }
+  .group-row th {
+    padding-top: 1.2rem;
+    color: var(--accent-700);
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .group-note {
+    margin: 0 0 1rem;
+    color: var(--primary-500);
   }
   .comparison,
   .calls {
     padding-block: 2rem 3rem;
   }
   .comparison {
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--primary-100);
   }
   h2 {
     font-family: var(--font-display);
@@ -195,7 +241,7 @@ const availability = (track: CollectionEntry<'tracks'>) => {
   th,
   td {
     padding: 0.75rem;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--primary-100);
     font-size: 0.88rem;
   }
   tbody th {
@@ -206,21 +252,21 @@ const availability = (track: CollectionEntry<'tracks'>) => {
     margin-bottom: 0.35rem;
   }
   thead {
-    border-top: 2px solid var(--color-brand);
-    background: var(--color-surface-muted);
+    border-top: 2px solid var(--primary-700);
+    background: var(--primary-50);
   }
   .call-list {
-    border-top: 2px solid var(--color-brand);
+    border-top: 2px solid var(--primary-700);
   }
   article {
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 2rem;
     padding: 1rem 0;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--primary-100);
   }
   article span {
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.72rem;
     font-weight: 700;
   }

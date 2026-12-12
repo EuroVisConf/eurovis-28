@@ -58,7 +58,7 @@ const time = (value: string) =>
   }
   .day-tabs a {
     padding: 0.7rem;
-    border: 1px solid var(--color-brand);
+    border: 1px solid var(--primary-700);
     font-weight: 800;
   }
   section {
@@ -66,14 +66,14 @@ const time = (value: string) =>
     margin-block: 3rem;
   }
   .sessions {
-    border-top: 2px solid var(--color-ink);
+    border-top: 2px solid var(--primary-900);
   }
   article {
     display: grid;
     grid-template-columns: 10rem 1fr;
     gap: 1.5rem;
     padding: 1.2rem 0;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--primary-100);
   }
   .session-time {
     display: flex;
@@ -81,7 +81,7 @@ const time = (value: string) =>
     font-variant-numeric: tabular-nums;
   }
   .kind {
-    color: var(--color-brand);
+    color: var(--primary-700);
     font-size: 0.75rem;
     font-weight: 800;
   }
@@ -91,17 +91,17 @@ const time = (value: string) =>
   }
   p {
     margin: 0;
-    color: var(--color-muted);
+    color: var(--primary-500);
   }
   .contribution {
     display: grid;
     margin-top: 0.7rem;
     padding: 0.7rem;
-    border-left: 3px solid var(--color-focus);
-    background: var(--color-surface-muted);
+    border-left: 3px solid var(--accent-400);
+    background: var(--primary-50);
   }
   .contribution span {
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.9rem;
   }
   @media (max-width: 600px) {

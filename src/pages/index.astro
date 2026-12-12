@@ -4,11 +4,11 @@ import BaseLayout from '../layouts/BaseLayout.astro';
 import ConferenceUtilityRail from '../components/content/ConferenceUtilityRail.astro';
 import PartnersBand from '../components/content/PartnersBand.astro';
 import EditionStatusPill from '../components/content/EditionStatusPill.astro';
-import ParisVisualField from '../components/visualizations/ParisVisualField.astro';
 import { conference } from '../data/conference';
+import { theme } from '../data/theme';
 import { conferenceDateLabel, formatConferenceDate } from '../lib/dates';
-import { buildHomeMilestones, buildHomeStatus } from '../lib/home';
-import { pathFor } from '../lib/paths';
+import { buildHomeStatus, buildNextPerTrack } from '../lib/home';
+import { assetPath, pathFor } from '../lib/paths';
 import { visibleEntries } from '../lib/queries';
 
 const calls = visibleEntries(await getCollection('calls'));
@@ -21,13 +21,22 @@ const partners = (await getCollection('partners')).map((entry) => ({
 const news = visibleEntries(await getCollection('news')).sort(
   (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
 );
-const status = buildHomeStatus(calls);
-const milestones = buildHomeMilestones(calls);
-const callTitles = new Map(
-  calls.map((call) => [call.id, call.data.title.replace('Call for ', '')]),
-);
-const hasPublishedDates = milestones.some(
-  (item) => item.status === 'published',
+const callGroups = [
+  { id: 'track', title: 'Official tracks' },
+  { id: 'award', title: 'Awards & nominations' },
+]
+  .map((group) => ({
+    ...group,
+    calls: calls.filter(
+      (call) =>
+        (trackById.get(call.data.track)?.data.category ?? 'track') === group.id,
+    ),
+  }))
+  .filter((group) => group.calls.length);
+const status = buildHomeStatus(calls, new Date(), conference.year);
+const nextPerTrack = buildNextPerTrack(calls);
+const hasPublishedDates = calls.some((call) =>
+  call.data.deadlines.some((deadline) => deadline.status === 'published'),
 );
 const dateLabel = conferenceDateLabel(conference);
 ---
@@ -36,97 +45,56 @@ const dateLabel = conferenceDateLabel(conference);
   title={conference.name}
   description={`${conference.name} in ${conference.city}, ${conference.country}. ${dateLabel}.`}
 >
-  <header class="conference-intro">
+  <header class="conference-intro bg-paper border-accent-400">
     <div class="shell intro-grid">
+      <h1 class="intro-logo">
+        <img
+          src={assetPath(theme.heroLogo.src)}
+          alt={theme.heroLogo.alt}
+          width="864"
+          height="271"
+        />
+      </h1>
       <div class="intro-copy">
-        <p>{conference.description}</p>
-        <h1>{conference.name}</h1>
-        <p class="location">
-          {dateLabel}
-          <br />
-          {conference.city}, {conference.country}
+        <p class="eyebrow text-accent-700">{conference.description}</p>
+        <p class="when text-primary-900">
+          <strong>{dateLabel}</strong>
+          <span>{conference.venue}</span>
         </p>
-        <p class="welcome">
+        <p class="welcome text-primary-700">
           EuroVis brings together researchers, practitioners, and students
-          working across visualization and visual analytics. The 2028 conference
-          information will grow here as each responsible chair confirms it.
+          working across visualization and visual analytics.
         </p>
+        <ul class="intro-actions">
+          <li>
+            <a class="bg-accent-700 text-paper" href={pathFor('/calls/')}>
+              Calls &amp; tracks
+            </a>
+          </li>
+          <li>
+            <a
+              class="bg-callout-400 text-primary-900"
+              href={pathFor('/submit/important-dates/')}
+            >
+              Important dates
+            </a>
+          </li>
+          <li>
+            <a
+              class="bg-paper text-primary-700 border-accent-700"
+              href={pathFor('/venue/')}
+            >
+              Venue &amp; travel
+            </a>
+          </li>
+        </ul>
       </div>
-      <ParisVisualField />
     </div>
   </header>
 
   <div class="home-content shell">
     <ConferenceUtilityRail {status} />
     <div class="home-stream">
-      <section aria-labelledby="dates-heading">
-        <div class="section-heading">
-          <h2 id="dates-heading">Important dates</h2>
-          <a href={pathFor('/submit/important-dates/')}>
-            View the complete timeline
-          </a>
-        </div>
-        {milestones.length ? (
-          <>
-            <p class="context-note">
-              {hasPublishedDates
-                ? 'Confirmed EuroVis 2028 milestones appear first; historical dates remain labelled as planning references.'
-                : 'EuroVis 2028 dates are not announced. The dates below are retained as planning references.'}
-            </p>
-            <ol class="date-list">
-              {milestones.slice(0, 5).map((item) => (
-                <li>
-                  <time datetime={item.at}>
-                    {formatConferenceDate(item.at)}
-                  </time>
-                  <span>
-                    <strong>{item.label}</strong>
-                    <small>
-                      {callTitles.get(item.callId)} · {item.statusLabel}
-                    </small>
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </>
-        ) : (
-          <p class="context-note">Dates will appear here after confirmation.</p>
-        )}
-      </section>
-
-      <section aria-labelledby="participate-heading">
-        <div class="section-heading">
-          <h2 id="participate-heading">Contribute to EuroVis</h2>
-          <a href={pathFor('/calls/')}>Compare all tracks</a>
-        </div>
-        <div class="call-list">
-          {calls.map((call) => {
-            const track = trackById.get(call.data.track);
-            return (
-              <article>
-                <h3>
-                  <a href={pathFor(`/calls/${call.id}/`)}>
-                    {call.data.title.replace('Call for ', '')}
-                  </a>
-                </h3>
-                {track && (
-                  <EditionStatusPill
-                    status={track.data.editionStatus}
-                    year={track.data.editionYear}
-                  />
-                )}
-                <p>{call.data.summary}</p>
-                <small>
-                  {call.data.state === 'scheduled'
-                    ? call.data.expected
-                    : 'Published call'}
-                </small>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
       <section aria-labelledby="news-heading">
         <div class="section-heading">
           <h2 id="news-heading">Latest news</h2>
@@ -153,15 +121,93 @@ const dateLabel = conferenceDateLabel(conference);
         </div>
       </section>
 
+      <section aria-labelledby="participate-heading">
+        <div class="section-heading">
+          <h2 id="participate-heading">Contribute to EuroVis</h2>
+          <a href={pathFor('/calls/')}>Compare all tracks</a>
+        </div>
+        {callGroups.map((group) => (
+          <>
+            <h3 class="call-group text-accent-700">{group.title}</h3>
+            <div class="call-list">
+              {group.calls.map((call) => {
+                const track = trackById.get(call.data.track);
+                return (
+                  <article>
+                    <h4>
+                      <a href={pathFor(`/calls/${call.id}/`)}>
+                        {call.data.title.replace('Call for ', '')}
+                      </a>
+                    </h4>
+                    {track && (
+                      <EditionStatusPill
+                        status={track.data.editionStatus}
+                        year={track.data.editionYear}
+                      />
+                    )}
+                    <p>{call.data.summary}</p>
+                    <small>
+                      {call.data.state === 'scheduled'
+                        ? call.data.expected
+                        : 'Published call'}
+                    </small>
+                  </article>
+                );
+              })}
+            </div>
+          </>
+        ))}
+      </section>
+
+      <section aria-labelledby="dates-heading">
+        <div class="section-heading">
+          <h2 id="dates-heading">Important dates</h2>
+          <a href={pathFor('/submit/important-dates/')}>
+            View the complete timeline
+          </a>
+        </div>
+        <p class="context-note">
+          The next date we know for each track.{' '}
+          {hasPublishedDates
+            ? 'Planning references from earlier editions are labelled.'
+            : `${conference.name} dates are not announced yet; dates shown are planning references from earlier editions.`}
+        </p>
+        <ol class="date-list">
+          {nextPerTrack.map((item) => (
+            <li>
+              {item.deadline ? (
+                <time
+                  class="date-chip bg-callout-400 text-primary-900"
+                  datetime={item.deadline.at}
+                >
+                  {formatConferenceDate(item.deadline.at)}
+                </time>
+              ) : (
+                <span class="date-chip tba bg-primary-50 text-primary-700">
+                  To be announced
+                </span>
+              )}
+              <span>
+                <strong>
+                  <a href={pathFor(`/calls/${item.callId}/`)}>{item.title}</a>
+                  {item.deadline && ` · ${item.deadline.label}`}
+                </strong>
+                <small>{item.statusLabel}</small>
+              </span>
+            </li>
+          ))}
+        </ol>
+      </section>
+
       <section class="visit" aria-labelledby="visit-heading">
         <div>
-          <h2 id="visit-heading">Meet in Paris</h2>
+          <h2 id="visit-heading">Meet in {conference.city}</h2>
           <p>
-            Venue, access, travel, and registration information will be
-            published when arrangements are confirmed.
+            {conference.venue}. {conference.venueNote} Travel, access, and
+            registration details follow as they are confirmed.
           </p>
         </div>
-        <a href={pathFor('/venue/')}>Venue and travel status</a>
+        <a href={pathFor('/venue/')}>Venue and travel</a>
       </section>
     </div>
   </div>
@@ -170,41 +216,67 @@ const dateLabel = conferenceDateLabel(conference);
 
 <style>
   .conference-intro {
-    padding-block: clamp(2rem, 5vw, 4.5rem);
-    color: white;
-    background: var(--color-brand);
+    padding-block: clamp(2rem, 5vw, 4rem);
+    border-bottom-width: 0.35rem;
+    border-bottom-style: solid;
   }
   .intro-grid {
     display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(18rem, 0.95fr);
-    align-items: end;
-    gap: clamp(2rem, 6vw, 5rem);
+    grid-template-columns: minmax(0, 1.55fr) minmax(17rem, 1fr);
+    align-items: center;
+    gap: clamp(1.5rem, 5vw, 4rem);
   }
-  .intro-copy > p:first-child {
-    max-width: 36rem;
-    margin: 0 0 1rem;
-    color: #d7edf2;
+  .intro-logo {
+    margin: 0;
+  }
+  .intro-logo img {
+    width: 100%;
+    height: auto;
+  }
+  .eyebrow {
+    margin: 0 0 0.9rem;
     font-size: 0.82rem;
     font-weight: 700;
   }
-  .intro-copy h1 {
+  .when {
+    display: grid;
+    gap: 0.2rem;
     margin: 0;
-    font-family: var(--font-display);
-    font-size: clamp(2.8rem, 6vw, 5.2rem);
-    font-weight: 600;
-    letter-spacing: -0.035em;
-    line-height: 0.9;
   }
-  .location {
-    margin: 1.1rem 0;
-    color: #d7edf2;
-    font-weight: 700;
+  .when strong {
+    font-family: var(--font-display);
+    font-size: clamp(1.6rem, 3vw, 2.2rem);
+    font-weight: 600;
+    line-height: 1.1;
   }
   .welcome {
-    max-width: 58ch;
-    margin: 1.5rem 0 0;
-    font-size: 1rem;
-    line-height: 1.65;
+    max-width: 46ch;
+    margin: 1.1rem 0 0;
+    line-height: 1.6;
+  }
+  .intro-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    margin: 1.4rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+  .intro-actions a {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    padding: 0.55rem 0.95rem;
+    border: 2px solid transparent;
+    font-size: 0.88rem;
+    font-weight: 800;
+    text-decoration: none;
+  }
+  .intro-actions a.border-accent-700 {
+    border-color: var(--accent-700);
+  }
+  .intro-actions a:hover {
+    text-decoration: underline;
   }
   .home-content {
     display: grid;
@@ -225,7 +297,7 @@ const dateLabel = conferenceDateLabel(conference);
     justify-content: space-between;
     gap: 1rem;
     padding-bottom: 0.65rem;
-    border-bottom: 2px solid var(--color-brand);
+    border-bottom: 2px solid var(--primary-700);
   }
   .section-heading h2,
   .visit h2 {
@@ -240,7 +312,7 @@ const dateLabel = conferenceDateLabel(conference);
   }
   .context-note {
     max-width: 65ch;
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.9rem;
   }
   .date-list {
@@ -253,12 +325,10 @@ const dateLabel = conferenceDateLabel(conference);
     grid-template-columns: 10rem 1fr;
     gap: 1rem;
     padding: 0.75rem 0;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--primary-100);
   }
-  .date-list time {
-    color: var(--color-brand);
+  .date-list .date-chip {
     font-size: 0.84rem;
-    font-weight: 700;
   }
   .date-list span {
     display: grid;
@@ -266,8 +336,15 @@ const dateLabel = conferenceDateLabel(conference);
   .date-list small,
   .call-list small,
   .news-list time {
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.76rem;
+  }
+  .call-group {
+    margin: 1.4rem 0 0;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
   .call-list {
     display: grid;
@@ -275,15 +352,18 @@ const dateLabel = conferenceDateLabel(conference);
   }
   .call-list article {
     padding: 1rem 1.25rem 1rem 0;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--primary-100);
   }
   .call-list article:nth-child(odd) {
-    border-right: 1px solid var(--color-line);
+    border-right: 1px solid var(--primary-100);
+  }
+  .call-list article:nth-child(odd):last-child {
+    border-right: 0;
   }
   .call-list article:nth-child(even) {
     padding-left: 1.25rem;
   }
-  .call-list h3,
+  .call-list h4,
   .news-list h3 {
     margin: 0;
     font-size: 1rem;
@@ -291,7 +371,7 @@ const dateLabel = conferenceDateLabel(conference);
   .call-list p,
   .news-list p {
     margin: 0.35rem 0;
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.86rem;
   }
   .news-list article {
@@ -299,7 +379,7 @@ const dateLabel = conferenceDateLabel(conference);
     grid-template-columns: 9rem 1fr;
     gap: 1rem;
     padding: 0.85rem 0;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--primary-100);
   }
   .visit {
     display: flex;
@@ -307,8 +387,8 @@ const dateLabel = conferenceDateLabel(conference);
     justify-content: space-between;
     gap: 2rem;
     padding: 1.5rem;
-    border-left: 0.35rem solid var(--color-signal);
-    background: var(--color-surface-muted);
+    border-left: 0.35rem solid var(--accent-700);
+    background: var(--primary-50);
   }
   .visit p {
     max-width: 54ch;
@@ -329,9 +409,6 @@ const dateLabel = conferenceDateLabel(conference);
     .home-content {
       gap: 2.5rem;
       padding-block: 2.5rem;
-    }
-    .visual-field {
-      order: -1;
     }
     .call-list {
       grid-template-columns: 1fr;

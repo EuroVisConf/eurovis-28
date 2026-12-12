@@ -14,6 +14,8 @@ export interface GamePlayer {
   y: number;
   vy: number;
   grounded: boolean;
+  /** Jumps used since last touching the ground (double jump allows 2). */
+  jumps: number;
 }
 
 export interface GameState {
@@ -34,6 +36,8 @@ const WORLD_WIDTH = 640;
 const PLAYER_X = 64;
 const GRAVITY = 1100;
 const JUMP_VELOCITY = 430;
+const DOUBLE_JUMP_VELOCITY = 380;
+const MAX_JUMPS = 2;
 
 export function createGameState(bestScore = 0): GameState {
   return {
@@ -44,7 +48,7 @@ export function createGameState(bestScore = 0): GameState {
     elapsedMs: 0,
     spawnInMs: 900,
     nextId: 1,
-    player: { y: 0, vy: 0, grounded: true },
+    player: { y: 0, vy: 0, grounded: true, jumps: 0 },
     entities: [],
   };
 }
@@ -55,10 +59,18 @@ export function startGame(state: GameState): GameState {
 }
 
 export function jumpGame(state: GameState): GameState {
-  if (state.mode !== 'running' || !state.player.grounded) return state;
+  if (state.mode !== 'running') return state;
+  const { player } = state;
+  const used = player.grounded ? 0 : Math.max(1, player.jumps);
+  if (used >= MAX_JUMPS) return state;
   return {
     ...state,
-    player: { y: state.player.y, vy: JUMP_VELOCITY, grounded: false },
+    player: {
+      y: player.y,
+      vy: used === 0 ? JUMP_VELOCITY : DOUBLE_JUMP_VELOCITY,
+      grounded: false,
+      jumps: used + 1,
+    },
   };
 }
 
@@ -123,12 +135,14 @@ function advance(
   let vy = state.player.vy - GRAVITY * seconds;
   let y = state.player.y + vy * seconds;
   let grounded = false;
+  let jumps = state.player.jumps;
   if (y <= 0) {
     y = 0;
     vy = 0;
     grounded = true;
+    jumps = 0;
   }
-  const player = { y, vy, grounded };
+  const player = { y, vy, grounded, jumps };
   let next: GameState = {
     ...state,
     elapsedMs,

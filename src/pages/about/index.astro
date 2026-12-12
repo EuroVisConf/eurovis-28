@@ -1,18 +1,24 @@
 ---
 import { getCollection } from 'astro:content';
 import SectionIndex from '../../components/content/SectionIndex.astro';
-import { conference } from '../../data/conference';
+import SocialIcon from '../../components/content/SocialIcon.astro';
+import { conference, socialLinks } from '../../data/conference';
 import { visibleEntries } from '../../lib/queries';
 import { contactView } from '../../lib/contact';
 const people = visibleEntries(await getCollection('people'));
 const contact = contactView(conference.contact);
+const socials = socialLinks(conference);
 const items = [
   {
     title: 'News',
     href: '/news/',
     description: 'Confirmed conference updates.',
   },
-  { title: 'Venue', href: '/venue/', description: 'EuroVis 2028 in Paris.' },
+  {
+    title: 'Venue',
+    href: '/venue/',
+    description: `${conference.name} in ${conference.city}.`,
+  },
   {
     title: 'Previous editions',
     href: '/about/archive/',
@@ -57,6 +63,38 @@ const items = [
     ) : (
       <p>{contact.label}</p>
     )}
+    {socials.length > 0 && (
+      <>
+        <h3>Follow EuroVis</h3>
+        <ul class="socials">
+          {socials.map((link) => (
+            <li>
+              <a
+                class="social"
+                href={link.url}
+                aria-label={link.label}
+                rel="me noopener"
+              >
+                <SocialIcon network={link.network} />
+                {link.name}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+    <h3>Eurographics</h3>
+    <ul class="socials">
+      {conference.relatedLinks.map((link) => (
+        <li>
+          <a href={link.url}>{link.label}</a>
+        </li>
+      ))}
+    </ul>
+    <p>
+      Found a problem with this website?{' '}
+      <a href={conference.issueUrl}>Report a website issue</a>.
+    </p>
   </section>
 </SectionIndex>
 <style>
@@ -67,10 +105,24 @@ const items = [
   article {
     display: grid;
     padding: 1rem 0;
-    border-top: 1px solid var(--color-line);
+    border-top: 1px solid var(--primary-100);
   }
   article span,
   article small {
-    color: var(--color-muted);
+    color: var(--primary-500);
+  }
+  .social {
+    display: inline-flex;
+    min-height: 44px;
+    align-items: center;
+    gap: 0.45rem;
+  }
+  .socials {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem 1.25rem;
+    padding: 0;
+    font-weight: 700;
+    list-style: none;
   }
 </style>

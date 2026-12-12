@@ -44,7 +44,6 @@ const deadline = z
       ),
     kind: z.enum(['submission', 'notification', 'revision', 'camera-ready']),
     status: z.enum(['published', 'reference']),
-    provenanceUrl: z.string().url(),
     referenceYear: z
       .number()
       .refine(
@@ -91,9 +90,10 @@ const trackFields = z
     reviewModel: z.string(),
     limit: z.string().optional(),
     accent: z.string(),
+    /** `track` = official call for papers; `award` = awards & nominations. */
+    category: z.enum(['track', 'award']).default('track'),
     editionStatus: z.enum(['current', 'reference']),
     editionYear: z.number().int(),
-    provenanceUrl: z.string().url(),
   })
   .superRefine((value, context) => {
     if (

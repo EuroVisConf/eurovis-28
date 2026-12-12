@@ -14,7 +14,6 @@ limit: To be announced
 accent: violet
 editionStatus: reference
 editionYear: 2027
-provenanceUrl: https://eurovis27.github.io/web/submissions/posters-demos/
 order: 40
 ---
 
