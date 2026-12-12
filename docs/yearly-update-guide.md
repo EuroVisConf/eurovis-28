@@ -217,6 +217,14 @@ See [deployment.md](deployment.md). The site works at the domain root and under
 a repository subpath (`BASE_PATH=/repo-name/`); test the subpath build before
 any DNS change.
 
+The site is static, so anything that depends on today's date (the next deadline,
+the next date per track, the timeline's Today line and past marks) is computed
+when it is built. `.github/workflows/deploy.yml` therefore rebuilds and deploys
+every day at 12:15 UTC, just after deadlines close (23:59 AoE is 11:59 UTC).
+GitHub pauses scheduled workflows after 60 days without repository activity; if
+the site looks stale, check the Actions tab and re-enable the workflow, or run
+it by hand with "Run workflow".
+
 ## 9. Before you publish
 
 Run the same checks as CI:
