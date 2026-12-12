@@ -16,9 +16,9 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: 24
-      # Switch this to `npm ci` as soon as a network-enabled maintainer can
-      # generate and commit package-lock.json (see docs/deployment.md).
-      - run: npm install
+          cache: npm
+      # Install exactly what package-lock.json pins.
+      - run: npm ci
       - run: npm run format:check
       - run: npm run lint
       - run: npm run check

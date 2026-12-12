@@ -39,7 +39,8 @@ logos, content, assets and styles. In short:
    without a named owner.
 4. Keep new content `draft` until internally reviewable, `scheduled` when the
    public needs a useful placeholder, and `published` only when authoritative.
-5. Follow [the new-year checklist](docs/new-year-checklist.md).
+5. Tick off the checklist at the end of the guide. All documentation is indexed
+   in [docs/README.md](docs/README.md).
 
 ## Content map
 

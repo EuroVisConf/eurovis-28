@@ -6,5 +6,5 @@ export default {
     // Content pages and records take their title from frontmatter.
     MD041: false,
   },
-  globs: ['**/*.md', '!node_modules', '!dist', '!.superpowers'],
+  globs: ['**/*.md', '!node_modules', '!dist'],
 };

@@ -7,8 +7,7 @@ should not need to edit Astro components; if you find yourself doing so for a
 yearly fact (city, year, venue, colours), it belongs in configuration instead,
 and a test will tell you so.
 
-Use [the new-year checklist](new-year-checklist.md) as the short to-do list and
-this guide for the details.
+Work through the sections below, then tick off the checklist at the end.
 
 ## 0. Set up
 
@@ -84,8 +83,8 @@ values in `theme.ts`; no markup changes.
 - Text on any callout background stays `primary-900` or `primary-700`.
 - The focus ring is `accent-700`; on dark bands it switches to `accent-400`.
   Make sure both stay visible.
-- `design.md` (section "Palette and color utilities") lists the 2028 ratios;
-  update it with yours.
+- [design-2028.md](design-2028.md) (section "Palette and color utilities") lists
+  the 2028 ratios; update it with yours.
 
 ### Using colours in pages and components
 
@@ -275,3 +274,51 @@ configuration:
 
 Finally, look at the site at 320 px wide and on a wide screen, use it with the
 keyboard only, with JavaScript disabled, and with "reduce motion" turned on.
+
+## 10. Checklist
+
+Setup and identity
+
+- [ ] Create the new repository (or branch) from this template; run
+      `npm install` and `npm run dev`.
+- [ ] Update every field in `src/data/conference.ts`; leave `startDate` and
+      `endDate` unset until confirmed.
+- [ ] Replace the placeholder `contact` address and the example organizer in
+      `src/content/people/`.
+- [ ] Add the edition that just finished to `src/data/archive.ts`.
+
+Brand
+
+- [ ] Map the designer's palette onto the tokens in `src/data/theme.ts` and
+      check every contrast pair.
+- [ ] Replace the logos in `public/brand/`, set `logo` and `heroLogo` (with
+      exact alt text) in `theme.ts`, and redraw `public/favicon.svg`.
+- [ ] Update `template-files.json` for added or removed brand files.
+- [ ] Redraw or remove the city skyline in the chicken-run easter egg.
+- [ ] Update `public/brand/social-card.svg`, re-render the PNG and update
+      `socialImage.alt`.
+
+Content
+
+- [ ] Reset owners and `lastReviewed` on every retained guideline and policy.
+- [ ] Create tracks and calls as `draft` or `scheduled`; set each track's
+      `category`, `editionStatus` and `editionYear`.
+- [ ] Add only deadlines confirmed by the responsible chair; keep inherited ones
+      as `status: reference` with their real `referenceYear`.
+- [ ] Update the venue page (address, OpenStreetMap and Google Maps links, venue
+      website) and registration.
+- [ ] Review partners: expire old logos, confirm rights, record them in
+      `THIRD_PARTY_NOTICES.md`.
+- [ ] Put the LaTeX author template at the `authorTemplate` path.
+
+Release
+
+- [ ] Update the tests that pin yearly values (section 9).
+- [ ] Run all checks, including `npm run test:e2e`, at the root and under a
+      repository subpath.
+- [ ] Check 320 px and wide layouts, keyboard-only use, JavaScript disabled and
+      reduced motion, including the full-screen mobile menu.
+- [ ] Set `SITE_URL` and `BASE_PATH`; test the subpath deployment before any DNS
+      change, then configure the custom domain and enforce HTTPS.
+- [ ] Confirm the daily deploy runs (Actions tab) once the site is live.
+- [ ] After the conference, archive the site while keeping its public routes.

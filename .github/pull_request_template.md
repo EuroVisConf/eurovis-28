@@ -1,10 +1,11 @@
 ## What changes for visitors?
 
-## Authoritative source / responsible owner
+## Responsible owner
 
 ## Verification
 
-- [ ] Dates include timezone and provenance
+- [ ] Dates live in `src/content/calls/*.md` at 23:59 AoE; inherited dates are
+      `status: reference` with their `referenceYear`
 - [ ] Policy changes were reviewed by their owner
 - [ ] Narrow and wide layouts were checked
 - [ ] Keyboard and no-JavaScript behavior were checked where relevant

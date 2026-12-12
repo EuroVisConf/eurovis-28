@@ -19,7 +19,6 @@ function excluded(path, patterns) {
 const forbiddenSegments = new Set([
   '.git',
   '.astro',
-  '.superpowers',
   'node_modules',
   'dist',
   'playwright-report',
