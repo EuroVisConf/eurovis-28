@@ -1,17 +1,19 @@
 :root {
-  --color-brand: #123f66;
-  --color-focus: #58b8c7;
-  --color-signal: #e56b2f;
-  --color-ink: #202a32;
-  --color-muted: #536675;
-  --color-surface-muted: #eef3f5;
-  --color-paper: #fff;
-  --color-line: #c8d3d8;
+  /* Palette values come from src/data/theme.ts (inline on <html>).
+     Legacy aliases below are removed once components use utilities. */
+  --color-brand: var(--primary-700);
+  --color-focus: var(--accent-400);
+  --color-signal: var(--accent-700);
+  --color-ink: var(--primary-900);
+  --color-muted: var(--primary-500);
+  --color-surface-muted: var(--primary-50);
+  --color-paper: var(--paper);
+  --color-line: var(--primary-100);
   --font-sans: 'Avenir Next', Avenir, 'Segoe UI', sans-serif;
   --font-display:
     'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;
   --measure: 74ch;
   --page: 78rem;
   --radius-sm: 0.25rem;
-  --shadow: 0 0.3rem 1rem rgb(18 63 102 / 8%);
+  --shadow: 0 0.3rem 1rem color-mix(in srgb, var(--primary-700) 8%, transparent);
 }

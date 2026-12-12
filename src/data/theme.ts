@@ -1,10 +1,35 @@
+/**
+ * EuroVis 2028 palette, tiered by role (not hue) so a yearly rebrand only
+ * changes values here. Designer names: primary = blues, accent = purples,
+ * callout = sands. `primary-50` is derived (35% primary-100 on white) for
+ * subtle panels. Every color on the site must come from these tokens via the
+ * utility classes in `src/styles/utilities.css` or `var(--<token>)`.
+ *
+ * - primary: structure (text, headings, bands, links, lines)
+ * - accent: the default accent (active nav, hover, focus, pills, markers)
+ * - callout: only template download, reviewer guidelines and deadlines
+ */
+export const palette = {
+  'primary-900': '#111b20',
+  'primary-700': '#223540',
+  'primary-500': '#436b80',
+  'primary-300': '#7fafca',
+  'primary-100': '#b1cfdf',
+  'primary-50': '#e4eef4',
+  'accent-700': '#806e89',
+  'accent-400': '#b396be',
+  'accent-100': '#d8d0dd',
+  'callout-700': '#77674b',
+  'callout-400': '#e8cb91',
+  'callout-100': '#eae4d7',
+  paper: '#ffffff',
+} as const;
+
+export type PaletteToken = keyof typeof palette;
+export const paletteTokens = Object.keys(palette) as PaletteToken[];
+
 export interface ThemeConfig {
-  brand: string;
-  focus: string;
-  signal: string;
-  ink: string;
-  muted: string;
-  paper: string;
+  palette: Record<PaletteToken, string>;
   logo: LogoConfig;
 }
 
@@ -18,12 +43,7 @@ export type LogoView =
   | { kind: 'placeholder'; label: string };
 
 export const theme: ThemeConfig = {
-  brand: '#123F66',
-  focus: '#58B8C7',
-  signal: '#E56B2F',
-  ink: '#202A32',
-  muted: '#EEF3F5',
-  paper: '#FFFFFF',
+  palette,
   logo: { src: '/brand/logo.svg', alt: 'EuroVis', placeholder: false },
 };
 
@@ -34,12 +54,7 @@ export function resolveLogoView(logo?: LogoConfig): LogoView {
 }
 
 export function themeCss(value = theme): string {
-  return [
-    `--color-brand:${value.brand}`,
-    `--color-focus:${value.focus}`,
-    `--color-signal:${value.signal}`,
-    `--color-ink:${value.ink}`,
-    `--color-surface-muted:${value.muted}`,
-    `--color-paper:${value.paper}`,
-  ].join(';');
+  return (Object.entries(value.palette) as [PaletteToken, string][])
+    .map(([token, hex]) => `--${token}:${hex}`)
+    .join(';');
 }
