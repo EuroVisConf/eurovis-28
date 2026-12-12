@@ -12,7 +12,7 @@ Steps, in order (any failure stops the run):
 
 | Step                                          | What it catches                                                |
 | --------------------------------------------- | -------------------------------------------------------------- |
-| `npm install`                                 | Dependency resolution                                          |
+| `npm ci`                                      | Installs exactly the versions in `package-lock.json`           |
 | `npm run format:check`                        | Files not formatted with Prettier (fix with `npm run format`)  |
 | `npm run lint`                                | ESLint and Markdown lint                                       |
 | `npm run check`                               | Astro and TypeScript errors, content schema errors             |

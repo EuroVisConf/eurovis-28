@@ -6,7 +6,5 @@ dist/
 !.env.example
 playwright-report/
 test-results/
-.superpowers/
 public/assets/downloads/eurovis-template.zip
-.superpowers/
 .DS_Store

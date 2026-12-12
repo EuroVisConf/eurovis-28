@@ -5,9 +5,9 @@ one-time setup of GitHub Pages and a custom domain.
 
 ## Dependency lockfile
 
-`package-lock.json` is committed. The link-check workflow already installs with
-`npm ci`; the validate workflow still uses `npm install`. Switching it to
-`npm ci` makes CI reproducible byte-for-byte.
+`package-lock.json` is committed and every workflow installs with `npm ci`, so
+CI uses exactly the pinned versions. When you add or upgrade a dependency, run
+`npm install` locally and commit the updated lockfile.
 
 ## GitHub Pages at the repository URL
 
