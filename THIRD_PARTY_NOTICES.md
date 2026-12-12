@@ -11,4 +11,4 @@ ownership of those assets.
 
 The archive map coastline is generated from Natural Earth 1:50m admin-0
 countries with lakes, with country boundaries dissolved before rendering.
-Natural Earth data is public domain/CC0: https://www.naturalearthdata.com/
+Natural Earth data is public domain/CC0: <https://www.naturalearthdata.com/>

@@ -11,11 +11,7 @@ const authorTemplate = resolveAuthorTemplate(conference.authorTemplate);
 
 <header class="site-header bg-paper">
   <div class="masthead shell">
-    <a
-      class="conference-identity"
-      href={pathFor('/')}
-      aria-label={`${conference.name} home`}
-    >
+    <a class="conference-identity" href={pathFor('/')}>
       <span
         class:list={['logo-slot', { placeholder: logo.kind === 'placeholder' }]}
       >
@@ -276,12 +272,13 @@ const authorTemplate = resolveAuthorTemplate(conference.authorTemplate);
     .mobile-nav > summary {
       position: relative;
       z-index: 92;
-      display: flex;
+      /* Keep the default summary display: changing it (flex/grid) drops the
+         native disclosure button role in Chromium. */
       min-width: 44px;
       min-height: 44px;
-      align-items: center;
-      justify-content: center;
-      padding-inline: 0.75rem;
+      padding: 0 0.75rem;
+      line-height: 40px;
+      text-align: center;
       border: 2px solid var(--primary-900);
       box-shadow: 3px 3px 0 var(--primary-900);
       font-size: 0.84rem;
@@ -414,7 +411,7 @@ const authorTemplate = resolveAuthorTemplate(conference.authorTemplate);
       height: 1rem;
     }
     .mobile-nav > summary {
-      padding: 0.55rem 0.45rem;
+      padding: 0 0.45rem;
       box-shadow: 2px 2px 0 var(--primary-900);
       font-size: 0.78rem;
     }

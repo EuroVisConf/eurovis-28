@@ -6,8 +6,12 @@ test('primary journeys work on desktop and mobile', async ({ page }) => {
   await expect(
     page.getByRole('heading', { level: 1, name: 'EuroVis 2028' }),
   ).toBeVisible();
-  await expect(page.getByText('Paris, France').first()).toBeVisible();
-  await expect(page.getByText('Dates to be announced').first()).toBeVisible();
+  await expect(page.getByText('29 May–2 June 2028').first()).toBeVisible();
+  await expect(
+    page
+      .getByText('International Conference Center of Sorbonne Université')
+      .first(),
+  ).toBeVisible();
 
   if (await page.getByText('Menu', { exact: true }).isVisible()) {
     await page.getByText('Menu', { exact: true }).click();
@@ -18,7 +22,7 @@ test('primary journeys work on desktop and mobile', async ({ page }) => {
   } else {
     await page
       .getByRole('navigation', { name: 'Primary navigation' })
-      .getByText('Submit', { exact: true })
+      .locator('summary', { hasText: /^Submit$/ })
       .click();
     await page
       .getByRole('navigation', { name: 'Primary navigation' })
@@ -112,21 +116,23 @@ test('the mobile menu becomes a full-screen focus-contained sheet', async ({
 }) => {
   await page.setViewportSize({ width: 320, height: 800 });
   await page.goto('./');
-  const menu = page.getByRole('button', { name: 'Menu' });
+  // Recent Chromium exposes <summary> as part of a "group", not a button,
+  // so target the disclosure toggle directly.
+  const menu = page.locator('.mobile-nav > summary');
   await menu.click();
-  await expect(page.getByRole('button', { name: 'Close menu' })).toBeVisible();
+  await expect(menu.getByText('Close menu')).toBeVisible();
   const navigation = page.getByRole('navigation', {
     name: 'Mobile navigation',
   });
   const box = await navigation.boundingBox();
   expect(box).toMatchObject({ x: 0, y: 0, width: 320, height: 800 });
   await expect(page.locator('.template-download')).toBeVisible();
-  await page.getByRole('button', { name: 'Close menu' }).focus();
+  await menu.focus();
   await page.keyboard.type('chicken');
   await expect(page.getByRole('dialog', { name: 'Chicken run' })).toBeHidden();
   await page.keyboard.press('Escape');
   await expect(navigation).toBeHidden();
-  await expect(page.getByRole('button', { name: 'Menu' })).toBeFocused();
+  await expect(menu).toBeFocused();
   expect(
     await page.evaluate(
       () =>
@@ -215,11 +221,17 @@ test('track comparison exposes complete reference context', async ({
   page,
 }) => {
   await page.goto('./calls/');
-  await expect(page.locator('.comparison tbody tr')).toHaveCount(7);
+  await expect(
+    page.locator('.comparison tbody tr:not(.group-row)'),
+  ).toHaveCount(7);
+  await expect(page.locator('.comparison .group-row')).toHaveText([
+    'Official tracks',
+    'Awards & nominations',
+  ]);
   await expect(page.locator('.status-key .edition-pill')).toHaveCount(2);
   await expect(page.locator('.comparison tbody .edition-pill')).toHaveCount(7);
   await expect(
-    page.getByRole('link', { name: 'Panels & tutorials' }),
+    page.getByRole('link', { name: 'Panels & tutorials', exact: true }),
   ).toBeVisible();
   await expect(
     page.getByRole('link', { name: 'Workshops' }).first(),
@@ -227,7 +239,7 @@ test('track comparison exposes complete reference context', async ({
   await expect(
     page.getByRole('link', { name: 'Dirk Bartz Prize' }).first(),
   ).toBeVisible();
-  await page.getByRole('link', { name: 'Panels & tutorials' }).click();
+  await page.getByRole('link', { name: 'Call for Panels & Tutorials' }).click();
   await expect(
     page.getByText('Previous-edition planning context; not a current call.'),
   ).toBeVisible();
@@ -331,7 +343,9 @@ test('the running chicken uses a Parisian gait without disturbing reduced motion
 test('essential conference information works without JavaScript', async ({
   browser,
 }) => {
-  const baseURL = process.env.PLAYWRIGHT_BASE_URL || 'http://127.0.0.1:4321/';
+  const baseURL =
+    process.env.PLAYWRIGHT_BASE_URL ||
+    `http://127.0.0.1:${process.env.PLAYWRIGHT_PORT || '4329'}/`;
   const context = await browser.newContext({
     javaScriptEnabled: false,
     baseURL,
@@ -341,11 +355,9 @@ test('essential conference information works without JavaScript', async ({
   await expect(
     page.getByRole('heading', { level: 1, name: 'EuroVis 2028' }),
   ).toBeVisible();
-  await expect(page.getByText('Dates to be announced').first()).toBeVisible();
+  await expect(page.getByText('29 May–2 June 2028').first()).toBeVisible();
   await expect(
-    page
-      .getByRole('link', { name: 'Download website template (.zip)' })
-      .first(),
+    page.getByRole('link', { name: 'Download website source (.zip)' }),
   ).toBeVisible();
   await page.setViewportSize({ width: 320, height: 800 });
   await page.getByText('Menu', { exact: true }).click();

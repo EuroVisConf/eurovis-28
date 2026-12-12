@@ -38,7 +38,7 @@ jobs:
       - run: npx playwright install --with-deps chromium
       - run: npm run test:e2e
         env:
-          PLAYWRIGHT_BASE_URL: http://127.0.0.1:4321/eurovis-test/
+          PLAYWRIGHT_BASE_URL: http://127.0.0.1:4329/eurovis-test/
           BASE_PATH: /eurovis-test/
       - uses: actions/upload-artifact@v7
         if: failure()
