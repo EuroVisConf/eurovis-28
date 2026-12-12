@@ -91,8 +91,11 @@ import { conference } from '../../data/conference';
     </div>
     <p id="runner-help" class="runner-help">
       <kbd>Space</kbd> / <kbd>↑</kbd> / tap to jump and collect eggs. Avoid the
-      paper stacks; press again in mid-air to double jump. In reduced-motion
-      turn mode, <kbd>→</kbd> advances without jumping.{' '}
+      paper stacks; press again in mid-air to double jump.{' '}
+      <span class="reduced-only">
+        Reduced motion is on, so the game moves in turns: <kbd>→</kbd> advances
+        without jumping.
+      </span>{' '}
       <span data-live class="sr-only" aria-live="polite"></span>
     </p>
   </div>
@@ -436,7 +439,13 @@ import { conference } from '../../data/conference';
       font-size: 0.67rem;
     }
   }
+  .reduced-only {
+    display: none;
+  }
   @media (prefers-reduced-motion: reduce) {
+    .reduced-only {
+      display: inline;
+    }
     .runner-chicken,
     :global(.runner-entity) {
       transition: none;
