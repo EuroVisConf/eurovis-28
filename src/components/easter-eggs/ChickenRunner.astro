@@ -50,12 +50,17 @@ import { conference } from '../../data/conference';
           class="paris-roofs"
           d="M0 143h48v-18h28v18h35v-29h31v29h55v-21h38v21h170v-25h42v25h38v-16h30v16h125v17H0z"
         />
-        <g class="eiffel" transform="translate(448 8)">
-          <path d="M54 0 43 23l7 5-12 38h-8l-8 38H8v12h35v-12H30l8-38h32l8 38H65v12h35v-12H86l-8-38h-8L58 28l7-5zM43 58l11-31 11 31zm-8 46 8-30h22l8 30z" />
-        </g>
-        <g class="arc" transform="translate(265 75)">
-          <path d="M0 68h105v-9h-8V18h-7V8H15v10H8v41H0zm25-9V36c0-16 9-24 27-24s28 8 28 24v23H68V38c0-10-5-15-16-15s-15 5-15 15v21z" />
-          <path d="M18 18h69M15 28h75" class="arc-lines" />
+        <path
+          class="sacre-coeur"
+          d="M118 143v-26h8v-10a24 24 0 0 1 48 0v10h8v26zm28-60h8v8h-8z"
+        />
+        <path
+          class="arc-de-triomphe"
+          fill-rule="evenodd"
+          d="M262 143V90h-3v-9h82v9h-3v53h-18v-26a20 20 0 0 0-40 0v26z"
+        />
+        <g class="eiffel" transform="translate(400 -28) scale(3)">
+          <path d="M40 12 L41.6 22 C43 34 46 46 54 57 L47 57 C45.5 51 43.5 48 40 48 C36.5 48 34.5 51 33 57 L26 57 C34 46 37 34 38.4 22 Z M33 37 H47 V40.5 H33 Z M36 27 H44 V29.5 H36 Z" />
         </g>
       </svg>
       <div class="runner-ground" aria-hidden="true"></div>
@@ -86,8 +91,9 @@ import { conference } from '../../data/conference';
     </div>
     <p id="runner-help" class="runner-help">
       <kbd>Space</kbd> / <kbd>↑</kbd> / tap to jump and collect eggs. Avoid the
-      paper stacks. In reduced-motion turn mode, <kbd>→</kbd> advances without
-      jumping. <span data-live class="sr-only" aria-live="polite"></span>
+      paper stacks; press again in mid-air to double jump. In reduced-motion
+      turn mode, <kbd>→</kbd> advances without jumping.{' '}
+      <span data-live class="sr-only" aria-live="polite"></span>
     </p>
   </div>
 </div>
@@ -197,11 +203,6 @@ import { conference } from '../../data/conference';
   .paris-landmarks path {
     fill: currentColor;
   }
-  .paris-landmarks .arc-lines {
-    fill: none;
-    stroke: var(--paper);
-    stroke-width: 3;
-  }
   .runner-chicken {
     position: absolute;
     z-index: 2;
@@ -301,15 +302,39 @@ import { conference } from '../../data/conference';
     border-radius: 50% 50% 45% 45%;
     background: var(--callout-100);
   }
+  /* A stack of reviewed papers: offset sheets, page edges, an R2 stamp. */
   :global(.runner-entity[data-kind='obstacle']) {
-    min-width: 16px;
-    border: 2px solid var(--primary-700);
-    background: repeating-linear-gradient(
-      0deg,
-      var(--paper) 0 5px,
-      var(--primary-100) 5px 7px
-    );
-    box-shadow: 4px 0 0 var(--accent-700);
+    min-width: 18px;
+    border: 2px solid var(--primary-900);
+    border-radius: 1px;
+    background:
+      repeating-linear-gradient(
+        180deg,
+        transparent 0 4px,
+        var(--primary-100) 4px 5px
+      ),
+      var(--paper);
+    box-shadow:
+      -3px -3px 0 -1px var(--paper),
+      -3px -3px 0 1px var(--primary-900),
+      3px 2px 0 -1px var(--paper),
+      3px 2px 0 1px var(--primary-900);
+  }
+  :global(.runner-entity[data-kind='obstacle'])::after {
+    position: absolute;
+    top: 30%;
+    left: 50%;
+    padding: 0 2px;
+    border: 1.5px solid var(--accent-700);
+    color: var(--accent-700);
+    background: var(--paper);
+    font-family: var(--font-sans);
+    font-size: 9px;
+    font-style: normal;
+    font-weight: 900;
+    line-height: 1.1;
+    transform: translateX(-50%) rotate(-12deg);
+    content: 'R2';
   }
   .runner-curtain {
     position: absolute;
@@ -505,7 +530,9 @@ import { conference } from '../../data/conference';
         element.setAttribute('role', 'img');
         element.setAttribute(
           'aria-label',
-          item.kind === 'egg' ? 'Collectible egg' : 'Paper-stack obstacle',
+          item.kind === 'egg'
+            ? 'Collectible egg'
+            : 'Paper stack from Reviewer 2',
         );
         element.style.setProperty('--entity-x', String(item.x));
         element.style.setProperty('--entity-y', String(item.y));
@@ -680,6 +707,8 @@ import { conference } from '../../data/conference';
       (event.code === 'Space' || event.key === 'ArrowUp')
     ) {
       event.preventDefault();
+      // Held keys auto-repeat; only a fresh press jumps (double jump = press twice).
+      if (event.repeat) return;
       activateJump();
       return;
     }

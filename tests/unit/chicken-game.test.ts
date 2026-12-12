@@ -21,14 +21,33 @@ describe('chicken runner model', () => {
       score: 0,
       bestScore: 4,
       speed: 180,
-      player: { y: 0, vy: 0, grounded: true },
+      player: { y: 0, vy: 0, grounded: true, jumps: 0 },
     });
     const airborne = jumpGame(startGame(ready));
     expect(airborne).toMatchObject({
       mode: 'running',
-      player: { grounded: false },
+      player: { grounded: false, jumps: 1 },
     });
-    expect(jumpGame(airborne)).toEqual(airborne);
+  });
+
+  it('allows one extra jump in mid-air, then no more until landing', () => {
+    // stepGame caps a frame at 100ms, so advance in frames.
+    const advanceMs = (state: GameState, ms: number) => {
+      let next = state;
+      for (let t = 0; t < ms; t += 100) next = stepGame(next, 100, () => 1);
+      return next;
+    };
+    const first = jumpGame(running());
+    const falling = advanceMs(first, 500);
+    expect(falling.player.vy).toBeLessThan(0);
+    const second = jumpGame(falling);
+    expect(second.player).toMatchObject({ jumps: 2, grounded: false });
+    expect(second.player.vy).toBeGreaterThan(0);
+    expect(jumpGame(second)).toEqual(second);
+    const landed = advanceMs(second, 1_500);
+    expect(landed.mode).toBe('running');
+    expect(landed.player).toMatchObject({ grounded: true, jumps: 0 });
+    expect(jumpGame(landed).player.jumps).toBe(1);
   });
 
   it('bounds large deltas and still detects an obstacle crossed during a frame', () => {
