@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-labelledby="t">
+  <title id="t">EuroVis 2028 Paris, 29 May–2 June 2028, Sorbonne Université</title>
+  <!-- Source of social-card.png. Regenerate after editing:
+       rsvg-convert -w 1200 -h 630 public/brand/social-card.svg -o public/brand/social-card.png -->
+  <rect width="1200" height="630" fill="#ffffff"/>
+  <rect y="0" width="1200" height="10" fill="#806e89"/>
+  <image x="64" y="58" width="860" height="270" xlink:href="eurovis28logo_extended.svg" href="eurovis28logo_extended.svg"/>
+  <rect x="0" y="456" width="1200" height="174" fill="#d8d0dd"/>
+  <rect x="0" y="452" width="1200" height="4" fill="#b396be"/>
+  <text x="72" y="408" font-family="Noto Serif, DejaVu Serif, serif" font-size="60" font-weight="700" fill="#111b20">29 May – 2 June 2028</text>
+  <rect x="890" y="356" width="246" height="62" rx="4" fill="#806e89"/>
+  <text x="1013" y="398" text-anchor="middle" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="28" font-weight="700" fill="#ffffff">Paris, France</text>
+  <text x="72" y="526" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="32" font-weight="700" fill="#223540">International Conference Center of Sorbonne Université</text>
+  <text x="72" y="576" font-family="Noto Sans, DejaVu Sans, sans-serif" font-size="27" fill="#223540">The Eurographics Conference on Visualization</text>
+</svg>

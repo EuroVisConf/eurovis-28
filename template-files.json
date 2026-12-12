@@ -181,7 +181,11 @@
     "tests/unit/timeline-zoom.test.ts",
     "tests/unit/year-migration.test.ts",
     "tsconfig.json",
-    "vitest.config.ts"
+    "vitest.config.ts",
+    "src/lib/social.ts",
+    "tests/unit/social.test.ts",
+    "public/brand/social-card.svg",
+    "public/brand/social-card.png"
   ],
   "exclude": []
 }

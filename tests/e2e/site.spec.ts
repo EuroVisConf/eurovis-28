@@ -368,3 +368,34 @@ test('essential conference information works without JavaScript', async ({
   ).toBeVisible();
   await context.close();
 });
+
+test('pages carry link-preview metadata and the home page event data', async ({
+  page,
+  request,
+}) => {
+  await page.goto('./');
+  const content = (selector: string) =>
+    page.locator(selector).getAttribute('content');
+  expect(await content('meta[property="og:type"]')).toBe('website');
+  expect(await content('meta[property="og:title"]')).toBe('EuroVis 2028');
+  expect(await content('meta[name="twitter:card"]')).toBe(
+    'summary_large_image',
+  );
+  const image = await content('meta[property="og:image"]');
+  expect(image).toMatch(/^https?:\/\/.+\/brand\/social-card\.png$/);
+  const imagePath = new URL(image!).pathname;
+  expect((await request.get(new URL(imagePath, page.url()).href)).ok()).toBe(
+    true,
+  );
+  const event = JSON.parse(
+    (await page.locator('script[type="application/ld+json"]').textContent()) ??
+      '{}',
+  );
+  expect(event).toMatchObject({ '@type': 'Event', startDate: '2028-05-29' });
+
+  await page.goto('./news/welcome/');
+  expect(await content('meta[property="og:type"]')).toBe('article');
+  expect(await content('meta[property="og:url"]')).toMatch(
+    /\/news\/welcome\/$/,
+  );
+});

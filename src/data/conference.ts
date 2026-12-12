@@ -10,6 +10,16 @@ export interface ConferenceConfig {
   venue: string;
   /** One sentence about the venue's setting, shown on the home page. */
   venueNote: string;
+  /** Postal address of the venue, used in search-engine event data. */
+  venueAddress: {
+    streetAddress: string;
+    postalCode: string;
+    addressLocality: string;
+    /** ISO 3166-1 alpha-2 country code, e.g. FR. */
+    addressCountry: string;
+  };
+  /** Organization hosting the series (search-engine event data). */
+  organizer: { name: string; url: string };
   timezone: string;
   description: string;
   contact: string;
@@ -70,6 +80,16 @@ export const conference: ConferenceConfig = {
     'International Conference Center of Sorbonne Université (CICSU), Paris',
   venueNote:
     'On the Pierre et Marie Curie campus in the heart of the Latin Quarter.',
+  venueAddress: {
+    streetAddress: '4 place Jussieu',
+    postalCode: '75005',
+    addressLocality: 'Paris',
+    addressCountry: 'FR',
+  },
+  organizer: {
+    name: 'Eurographics Association',
+    url: 'https://www.eurographics.org',
+  },
   timezone: 'Europe/Paris',
   description: 'The Eurographics Conference on Visualization',
   contact: 'conference@example.org',

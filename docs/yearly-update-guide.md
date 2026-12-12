@@ -28,21 +28,22 @@ This file is the single source of yearly facts. Components read from it, so the
 header, footer, home page, venue teaser, timeline and page titles update
 together.
 
-| Field                                     | What it is                                                   | Example (2028)                                                               |
-| ----------------------------------------- | ------------------------------------------------------------ | ---------------------------------------------------------------------------- |
-| `name`, `shortName`, `year`               | Edition name and year                                        | `EuroVis 2028`, `EuroVis`, `2028`                                            |
-| `startDate`, `endDate`                    | `YYYY-MM-DD`; leave unset until confirmed                    | `2028-05-29`, `2028-06-02`                                                   |
-| `dateFallback`                            | Shown while dates are unset                                  | `Dates to be announced`                                                      |
-| `city`, `country`, `timezone`             | Host location                                                | `Paris`, `France`, `Europe/Paris`                                            |
-| `venue`                                   | Venue name as shown in the footer and hero                   | `International Conference Center of Sorbonne Université (CICSU), Paris`      |
-| `venueNote`                               | One sentence about the setting (home "Meet in …" block)      | `On the Pierre et Marie Curie campus in the heart of the Latin Quarter.`     |
-| `description`                             | Strapline above the dates                                    | `The Eurographics Conference on Visualization`                               |
-| `contact`                                 | Organizing-team email (replace the placeholder!)             | `conference@example.org`                                                     |
-| `repositoryUrl`, `issueUrl`               | Repository and its new-issue form ("Report a website issue") | `https://github.com/EuroVisConf/eurovis-28`, `…/issues/new`                  |
-| `socials`                                 | LinkedIn, Bluesky, GitHub URLs; empty string hides one       | `bluesky: 'https://bsky.app/profile/eurovisconf.bsky.social'`                |
-| `relatedLinks`                            | Footer/About links (Eurographics, Digital Library)           | `{ label: 'Eurographics Association', url: 'https://www.eurographics.org' }` |
-| `authorTemplate`                          | Path of the LaTeX author template zip under `public/`        | `/assets/downloads/eurovis28-latex-template.zip`                             |
-| `registrationExpected`, `programExpected` | Wording while those pages are pending                        | `to be announced`                                                            |
+| Field                                     | What it is                                                                                    | Example (2028)                                                               |
+| ----------------------------------------- | --------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------- |
+| `name`, `shortName`, `year`               | Edition name and year                                                                         | `EuroVis 2028`, `EuroVis`, `2028`                                            |
+| `startDate`, `endDate`                    | `YYYY-MM-DD`; leave unset until confirmed                                                     | `2028-05-29`, `2028-06-02`                                                   |
+| `dateFallback`                            | Shown while dates are unset                                                                   | `Dates to be announced`                                                      |
+| `city`, `country`, `timezone`             | Host location                                                                                 | `Paris`, `France`, `Europe/Paris`                                            |
+| `venue`                                   | Venue name as shown in the footer and hero                                                    | `International Conference Center of Sorbonne Université (CICSU), Paris`      |
+| `venueNote`                               | One sentence about the setting (home "Meet in …" block)                                       | `On the Pierre et Marie Curie campus in the heart of the Latin Quarter.`     |
+| `venueAddress`, `organizer`               | Venue postal address (ISO country code) and organizing body, used in search-engine event data | `4 place Jussieu`, `75005`, `Paris`, `FR`; Eurographics Association          |
+| `description`                             | Strapline above the dates                                                                     | `The Eurographics Conference on Visualization`                               |
+| `contact`                                 | Organizing-team email (replace the placeholder!)                                              | `conference@example.org`                                                     |
+| `repositoryUrl`, `issueUrl`               | Repository and its new-issue form ("Report a website issue")                                  | `https://github.com/EuroVisConf/eurovis-28`, `…/issues/new`                  |
+| `socials`                                 | LinkedIn, Bluesky, GitHub URLs; empty string hides one                                        | `bluesky: 'https://bsky.app/profile/eurovisconf.bsky.social'`                |
+| `relatedLinks`                            | Footer/About links (Eurographics, Digital Library)                                            | `{ label: 'Eurographics Association', url: 'https://www.eurographics.org' }` |
+| `authorTemplate`                          | Path of the LaTeX author template zip under `public/`                                         | `/assets/downloads/eurovis28-latex-template.zip`                             |
+| `registrationExpected`, `programExpected` | Wording while those pages are pending                                                         | `to be announced`                                                            |
 
 The navigation labels in `src/data/navigation.ts` already use `conference.city`
 ("Getting to …"); edit that file only to add, rename or reorder menu entries.
@@ -125,6 +126,27 @@ Steps:
    downloadable website template ships the new files.
 5. If no logo exists yet, set `logo.placeholder: true`; the header shows a
    labelled placeholder instead.
+
+### Social sharing card
+
+When a page is shared on LinkedIn, Bluesky, X, Mastodon, Slack or in a
+messenger, the preview shows `public/brand/social-card.png` (1200 × 630) with
+the page title and description. Every page carries Open Graph and Twitter/X card
+tags, news articles are marked as articles, and the home page includes
+schema.org `Event` data (dates, venue, address) once both dates are set.
+
+1. Edit `public/brand/social-card.svg` (logo, dates, city, venue; palette
+   colours only, sand reserved for the usual callouts).
+2. Render it:
+
+   ```sh
+   rsvg-convert -w 1200 -h 630 public/brand/social-card.svg -o public/brand/social-card.png
+   ```
+
+3. Update `socialImage.alt` in `src/data/theme.ts` to say what the card says.
+4. After deploying, paste a page URL into a preview checker (for example
+   LinkedIn's Post Inspector) to see the card; platforms cache previews, so
+   re-scrape there after changing the image.
 
 ## 4. Content: `src/content/`
 

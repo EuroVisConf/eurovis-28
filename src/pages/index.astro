@@ -9,6 +9,7 @@ import { theme } from '../data/theme';
 import { conferenceDateLabel, formatConferenceDate } from '../lib/dates';
 import { buildHomeStatus, buildNextPerTrack } from '../lib/home';
 import { assetPath, pathFor } from '../lib/paths';
+import { buildEventJsonLd } from '../lib/social';
 import { visibleEntries } from '../lib/queries';
 
 const calls = visibleEntries(await getCollection('calls'));
@@ -39,11 +40,16 @@ const hasPublishedDates = calls.some((call) =>
   call.data.deadlines.some((deadline) => deadline.status === 'published'),
 );
 const dateLabel = conferenceDateLabel(conference);
+const eventData = buildEventJsonLd(
+  conference,
+  new URL(pathFor('/'), Astro.site ?? Astro.url.origin).href,
+);
 ---
 
 <BaseLayout
   title={conference.name}
   description={`${conference.name} in ${conference.city}, ${conference.country}. ${dateLabel}.`}
+  structuredData={eventData}
 >
   <header class="conference-intro bg-paper border-accent-400">
     <div class="shell intro-grid">

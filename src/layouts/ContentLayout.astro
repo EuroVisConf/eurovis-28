@@ -7,10 +7,11 @@ const {
   state = 'published',
   expected,
   nextAction,
+  article,
 } = Astro.props;
 ---
 
-<BaseLayout {title} description={summary}>
+<BaseLayout {title} description={summary} {article}>
   <header class="content-hero bg-accent-100 border-accent-400">
     <div class="shell">
       <p class="section-path">
