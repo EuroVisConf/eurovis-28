@@ -53,16 +53,16 @@ describe('theme tokens', () => {
     for (const token of used) expect(paletteTokens).toContain(token);
   });
 
-  it('uses the EuroVis wordmark and resolves absent annual marks to a deliberate placeholder', () => {
+  it('uses the EuroVis 2028 Paris mark and resolves absent annual marks to a deliberate placeholder', () => {
     expect(theme.logo).toEqual({
-      src: '/brand/logo.svg',
-      alt: 'EuroVis',
+      src: '/brand/eurovis28logo_mini.svg',
+      alt: 'EuroVis 2028 Paris',
       placeholder: false,
     });
     expect(resolveLogoView(theme.logo)).toEqual({
       kind: 'image',
-      src: '/brand/logo.svg',
-      alt: 'EuroVis',
+      src: '/brand/eurovis28logo_mini.svg',
+      alt: 'EuroVis 2028 Paris',
     });
     expect(resolveLogoView({ alt: 'EuroVis', placeholder: true })).toEqual({
       kind: 'placeholder',

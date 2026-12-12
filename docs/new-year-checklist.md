@@ -10,7 +10,7 @@
 - Change year, city, country, provisional venue, timezone, contacts, and URLs.
 - Leave `startDate` and `endDate` unset until confirmed; the configured fallback
   must explain that dates are not announced.
-- Replace `public/brand/logo.svg` or enable the deliberate placeholder state in
+- Replace the logos in `public/brand/` (and `public/favicon.svg`) or enable the deliberate placeholder state in
   `src/data/theme.ts`; keep year and city out of the image.
 - Adapt the visual field to the host identity without adding factual labels or
   decorative landmark clichés.

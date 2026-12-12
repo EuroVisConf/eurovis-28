@@ -44,7 +44,11 @@ export type LogoView =
 
 export const theme: ThemeConfig = {
   palette,
-  logo: { src: '/brand/logo.svg', alt: 'EuroVis', placeholder: false },
+  logo: {
+    src: '/brand/eurovis28logo_mini.svg',
+    alt: 'EuroVis 2028 Paris',
+    placeholder: false,
+  },
 };
 
 export function resolveLogoView(logo?: LogoConfig): LogoView {
