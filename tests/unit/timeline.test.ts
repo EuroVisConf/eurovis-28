@@ -65,6 +65,7 @@ describe('deadline timeline', () => {
       lanes: [],
       marks: [],
       ticks: [],
+      months: [],
       today: null,
       conference: null,
     });
@@ -103,5 +104,24 @@ describe('deadline timeline', () => {
       ['later', 'track'],
       ['earlier', 'award'],
     ]);
+  });
+});
+
+describe('timeline month ticks', () => {
+  it('places a tick at every month start, marking quarter starts as major', () => {
+    const model = buildTimeline(calls, new Date('2026-11-19T00:00:00Z'));
+    const labels = model.months.map((month) => month.label);
+    expect(labels).toContain('Jan 2027');
+    expect(labels).toContain('Dec');
+    const jan = model.months.find((month) => month.label === 'Jan 2027')!;
+    expect(jan.major).toBe(true);
+    expect(model.months.find((month) => month.label === 'Dec')!.major).toBe(
+      false,
+    );
+    expect(
+      model.months.every((m) => m.position >= 0 && m.position <= 100),
+    ).toBe(true);
+    const positions = model.months.map((m) => m.position);
+    expect([...positions].sort((a, b) => a - b)).toEqual(positions);
   });
 });

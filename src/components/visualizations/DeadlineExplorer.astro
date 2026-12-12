@@ -88,56 +88,97 @@ const firstOfGroup = new Set(
       </li>
     )}
   </ul>
-  <div class="timeline bg-paper" aria-label="Deadline timeline">
-    <div class="timeline-axis" aria-hidden="true">
-      {model.ticks.map((tick) => (
-        <span>{tick.label}</span>
+  <div class="zoom-controls" data-zoom-controls hidden>
+    <button
+      class="bg-paper text-primary-700 border-primary-700"
+      type="button"
+      data-zoom="out"
+      aria-label="Zoom out"
+    >
+      −
+    </button>
+    <button
+      class="bg-paper text-primary-700 border-primary-700"
+      type="button"
+      data-zoom="in"
+      aria-label="Zoom in"
+    >
+      +
+    </button>
+    <button
+      class="bg-paper text-primary-700 border-primary-700"
+      type="button"
+      data-zoom="reset"
+    >
+      Reset zoom
+    </button>
+    <span class="zoom-hint">
+      Pinch or Ctrl/⌘ + scroll on the timeline to zoom; scroll sideways to pan.
+    </span>
+  </div>
+  <div
+    class="timeline bg-paper"
+    aria-label="Deadline timeline"
+    data-timeline-scroll
+  >
+    <div class="timeline-canvas" style="--zoom:1" data-timeline-canvas>
+      <div class="timeline-axis" aria-hidden="true">
+        {model.months.map((month) => (
+          <span
+            class:list={['month', { major: month.major }]}
+            style={`--at:${month.position}%`}
+          >
+            {month.label}
+          </span>
+        ))}
+      </div>
+      <div class="rules" aria-hidden="true">
+        {model.today && (
+          <div class="rule today" style={`--at:${model.today.position}%`}>
+            <span class="bg-primary-700 text-paper">{model.today.label}</span>
+          </div>
+        )}
+        {model.conference && (
+          <div
+            class="rule conference"
+            style={`--at:${model.conference.position}%`}
+          >
+            <span class="bg-accent-700 text-paper">
+              {model.conference.label}
+            </span>
+          </div>
+        )}
+      </div>
+      {model.lanes.map((lane) => (
+        <>
+          {firstOfGroup.has(lane.id) &&
+            model.lanes.some((l) => l.category === 'award') && (
+              <p class="lane-group text-accent-700">
+                {groupTitles[lane.category]}
+              </p>
+            )}
+          <div class="lane" data-lane={lane.id}>
+            <strong>{lane.title}</strong>
+            <div class="plot">
+              {model.marks
+                .filter((mark) => mark.track === lane.id)
+                .map((mark) => (
+                  <a
+                    class:list={['mark', mark.kind, { past: mark.isPast }]}
+                    style={`--at:${mark.position}%`}
+                    data-track={mark.track}
+                    data-mark-status={mark.status}
+                    href={`#${mark.id}`}
+                    aria-label={`${mark.label}, ${formatConferenceDate(mark.at)}, ${mark.status}${mark.referenceYear ? ` from ${mark.referenceYear}` : ''}`}
+                  >
+                    <span class="bg-paper text-primary-900">{mark.label}</span>
+                  </a>
+                ))}
+            </div>
+          </div>
+        </>
       ))}
     </div>
-    <div class="rules" aria-hidden="true">
-      {model.today && (
-        <div class="rule today" style={`--at:${model.today.position}%`}>
-          <span class="bg-primary-700 text-paper">{model.today.label}</span>
-        </div>
-      )}
-      {model.conference && (
-        <div
-          class="rule conference"
-          style={`--at:${model.conference.position}%`}
-        >
-          <span class="bg-accent-700 text-paper">{model.conference.label}</span>
-        </div>
-      )}
-    </div>
-    {model.lanes.map((lane) => (
-      <>
-        {firstOfGroup.has(lane.id) &&
-          model.lanes.some((l) => l.category === 'award') && (
-            <p class="lane-group text-accent-700">
-              {groupTitles[lane.category]}
-            </p>
-          )}
-        <div class="lane" data-lane={lane.id}>
-          <strong>{lane.title}</strong>
-          <div class="plot">
-            {model.marks
-              .filter((mark) => mark.track === lane.id)
-              .map((mark) => (
-                <a
-                  class:list={['mark', mark.kind, { past: mark.isPast }]}
-                  style={`--at:${mark.position}%`}
-                  data-track={mark.track}
-                  data-mark-status={mark.status}
-                  href={`#${mark.id}`}
-                  aria-label={`${mark.label}, ${formatConferenceDate(mark.at)}, ${mark.status}${mark.referenceYear ? ` from ${mark.referenceYear}` : ''}`}
-                >
-                  <span class="bg-paper text-primary-900">{mark.label}</span>
-                </a>
-              ))}
-          </div>
-        </div>
-      </>
-    ))}
   </div>
   <div class="exact-list">
     <h2>Exact dates</h2>
@@ -247,10 +288,59 @@ const firstOfGroup = new Set(
     height: 1rem;
     border-left: 3px solid var(--accent-700);
   }
+  .zoom-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.4rem;
+    margin: 0 0 0.6rem;
+  }
+  .zoom-controls[hidden] {
+    display: none;
+  }
+  .zoom-controls button {
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: 0.3rem 0.7rem;
+    border-width: 1px;
+    border-style: solid;
+    font-weight: 800;
+    cursor: pointer;
+  }
+  .zoom-hint {
+    margin-left: 0.4rem;
+    color: var(--primary-500);
+    font-size: 0.78rem;
+  }
   .timeline {
-    position: relative;
     border: 1px solid var(--primary-100);
     box-shadow: var(--shadow);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+  }
+  .timeline-canvas {
+    position: relative;
+    width: calc(12rem + (100% - 13rem) * var(--zoom, 1) + 1rem);
+    min-width: 100%;
+  }
+  .timeline-axis .month {
+    position: absolute;
+    top: 0.65rem;
+    left: var(--at);
+    display: none;
+    white-space: nowrap;
+  }
+  .timeline-axis .month.major,
+  [data-detail='months'] .timeline-axis .month {
+    display: block;
+  }
+  .timeline-axis .month::before {
+    position: absolute;
+    top: 1.15rem;
+    left: 0;
+    height: 0.45rem;
+    border-left: 1px solid var(--primary-100);
+    content: '';
   }
   .rules {
     position: absolute;
@@ -290,6 +380,9 @@ const firstOfGroup = new Set(
     right: 0.35rem;
   }
   .lane-group {
+    position: sticky;
+    left: 0;
+    width: max-content;
     margin: 0;
     padding: 0.9rem 1rem 0;
     font-size: 0.72rem;
@@ -298,9 +391,9 @@ const firstOfGroup = new Set(
     text-transform: uppercase;
   }
   .timeline-axis {
-    display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    padding: 0.65rem 1rem 0.65rem 12rem;
+    position: relative;
+    height: 2.4rem;
+    margin: 0 1rem 0 12rem;
     border-bottom: 1px solid var(--primary-100);
     color: var(--primary-500);
     font-size: 0.75rem;
@@ -311,9 +404,13 @@ const firstOfGroup = new Set(
     min-height: 4.2rem;
   }
   .lane > strong {
+    position: sticky;
+    z-index: 3;
+    left: 0;
     display: flex;
     align-items: center;
     padding: 0.75rem 1rem;
+    background: var(--paper);
   }
   .plot {
     position: relative;
@@ -409,8 +506,15 @@ const firstOfGroup = new Set(
   }
   @media (max-width: 720px) {
     .timeline-axis,
-    .rules {
+    .rules,
+    .zoom-controls {
       display: none;
+    }
+    .timeline-canvas {
+      width: auto;
+    }
+    .lane > strong {
+      position: static;
     }
     .mark.notification::after {
       display: none;
@@ -505,6 +609,7 @@ const firstOfGroup = new Set(
   }
 </style>
 <script>
+  import { clampZoom, scrollForZoom } from '../../lib/visualizations/zoom';
   document
     .querySelectorAll<HTMLElement>('[data-deadline-explorer]')
     .forEach((explorer) => {
@@ -563,6 +668,66 @@ const firstOfGroup = new Set(
           apply();
         }),
       );
+      const scroller = explorer.querySelector<HTMLElement>(
+        '[data-timeline-scroll]',
+      );
+      const canvas = explorer.querySelector<HTMLElement>(
+        '[data-timeline-canvas]',
+      );
+      const controls = explorer.querySelector<HTMLElement>(
+        '[data-zoom-controls]',
+      );
+      if (scroller && canvas && controls) {
+        controls.hidden = false;
+        let zoom = 1;
+        const plotGeometry = () => {
+          const rem = parseFloat(
+            getComputedStyle(document.documentElement).fontSize,
+          );
+          // Canvas at 1× = viewport; plot = canvas minus 12rem label + 1rem pad.
+          return {
+            plotOffset: 12 * rem,
+            plotWidth: scroller.clientWidth - 13 * rem,
+          };
+        };
+        const setZoom = (next: number, pointerX: number) => {
+          const clamped = clampZoom(next);
+          if (clamped === zoom) return;
+          const left = scrollForZoom(
+            { zoom, scrollLeft: scroller.scrollLeft, ...plotGeometry() },
+            clamped,
+            pointerX,
+          );
+          zoom = clamped;
+          canvas.style.setProperty('--zoom', String(zoom));
+          canvas.dataset.detail = zoom >= 2.5 ? 'months' : 'quarters';
+          scroller.scrollLeft = left;
+        };
+        scroller.addEventListener(
+          'wheel',
+          (event) => {
+            // Plain wheel keeps scrolling the page; pinch arrives as ctrl+wheel.
+            if (!event.ctrlKey && !event.metaKey) return;
+            event.preventDefault();
+            const box = scroller.getBoundingClientRect();
+            setZoom(
+              zoom * Math.exp(-event.deltaY * 0.0025),
+              event.clientX - box.left,
+            );
+          },
+          { passive: false },
+        );
+        controls.addEventListener('click', (event) => {
+          const button = (event.target as Element).closest<HTMLButtonElement>(
+            '[data-zoom]',
+          );
+          if (!button) return;
+          const center = scroller.clientWidth / 2;
+          if (button.dataset.zoom === 'in') setZoom(zoom * 1.6, center);
+          if (button.dataset.zoom === 'out') setZoom(zoom / 1.6, center);
+          if (button.dataset.zoom === 'reset') setZoom(1, center);
+        });
+      }
       explorer.querySelector('[data-reset]')?.addEventListener('click', () => {
         track = 'all';
         status = 'all';

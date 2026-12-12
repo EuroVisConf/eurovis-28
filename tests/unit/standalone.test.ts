@@ -31,3 +31,14 @@ describe('standalone site', () => {
     ).toEqual([]);
   });
 });
+
+describe('markdown links', () => {
+  it('uses no root-relative links in Markdown (they bypass pathFor under a subpath)', () => {
+    const offenders = files(
+      new URL('../../src/content/', import.meta.url).pathname,
+    )
+      .filter((path) => path.endsWith('.md'))
+      .filter((path) => /\]\(\/[^)]*\)/.test(readFileSync(path, 'utf8')));
+    expect(offenders).toEqual([]);
+  });
+});

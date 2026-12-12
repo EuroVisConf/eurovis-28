@@ -18,6 +18,12 @@ export interface TimelineTick {
   label: string;
   position: number;
 }
+export interface TimelineMonth {
+  label: string;
+  position: number;
+  /** Quarter start (Jan, Apr, Jul, Oct): shown at every zoom level. */
+  major: boolean;
+}
 export type TrackCategory = 'track' | 'award';
 export interface TimelineLane {
   id: string;
@@ -35,6 +41,7 @@ export interface TimelineModel {
   lanes: TimelineLane[];
   marks: TimelineMark[];
   ticks: TimelineTick[];
+  months: TimelineMonth[];
   today: TimelineRule | null;
   conference: TimelineRule | null;
 }
@@ -83,6 +90,7 @@ export function buildTimeline(
       lanes: [],
       marks: [],
       ticks: [],
+      months: [],
       today: null,
       conference: null,
     };
@@ -160,7 +168,38 @@ export function buildTimeline(
         Number(a.category === 'award') - Number(b.category === 'award') ||
         a.nextAt - b.nextAt,
     );
-  return { domain, lanes, marks, ticks, today, conference };
+  return {
+    domain,
+    lanes,
+    marks,
+    ticks,
+    months: monthTicks(domain),
+    today,
+    conference,
+  };
+}
+
+export function monthTicks(domain: TimelineDomain): TimelineMonth[] {
+  const months: TimelineMonth[] = [];
+  const cursor = new Date(domain.start);
+  cursor.setUTCDate(1);
+  cursor.setUTCHours(0, 0, 0, 0);
+  if (cursor.valueOf() < domain.start)
+    cursor.setUTCMonth(cursor.getUTCMonth() + 1);
+  while (cursor.valueOf() <= domain.end) {
+    const month = cursor.getUTCMonth();
+    months.push({
+      label: new Intl.DateTimeFormat('en-GB', {
+        month: 'short',
+        ...(month === 0 ? { year: 'numeric' } : {}),
+        timeZone: 'UTC',
+      }).format(cursor),
+      position: positionFor(cursor.toISOString(), domain),
+      major: month % 3 === 0,
+    });
+    cursor.setUTCMonth(month + 1);
+  }
+  return months;
 }
 
 export function filterTimeline(

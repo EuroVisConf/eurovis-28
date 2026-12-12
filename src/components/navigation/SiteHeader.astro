@@ -20,13 +20,7 @@ const authorTemplate = resolveAuthorTemplate(conference.authorTemplate);
         class:list={['logo-slot', { placeholder: logo.kind === 'placeholder' }]}
       >
         {logo.kind === 'image' ? (
-          <object
-            data={assetPath(logo.src)}
-            type="image/svg+xml"
-            aria-label={logo.alt}
-          >
-            <span>Conference logo</span>
-          </object>
+          <img src={assetPath(logo.src)} alt="" width="294" height="205" />
         ) : (
           <span>{logo.label}</span>
         )}
@@ -129,9 +123,10 @@ const authorTemplate = resolveAuthorTemplate(conference.authorTemplate);
     flex: 0 0 auto;
     place-items: center;
   }
-  .logo-slot object {
+  .logo-slot img {
     width: 100%;
     height: 100%;
+    object-fit: contain;
   }
   .logo-slot.placeholder {
     border: 1px dashed var(--primary-100);

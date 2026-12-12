@@ -133,6 +133,7 @@
     "src/lib/queries.ts",
     "src/lib/visualizations/program.ts",
     "src/lib/visualizations/timeline.ts",
+    "src/lib/visualizations/zoom.ts",
     "src/pages/404.astro",
     "src/pages/[page].astro",
     "src/pages/about/index.astro",
@@ -175,6 +176,7 @@
     "tests/unit/theme.test.ts",
     "tests/unit/tracks.test.ts",
     "tests/unit/timeline.test.ts",
+    "tests/unit/timeline-zoom.test.ts",
     "tests/unit/year-migration.test.ts",
     "tsconfig.json",
     "vitest.config.ts"
