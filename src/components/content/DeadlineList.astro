@@ -6,7 +6,6 @@ interface Deadline {
   label: string;
   status: 'published' | 'reference';
   referenceYear?: number;
-  provenanceUrl: string;
 }
 const typedDeadlines = deadlines as Deadline[];
 ---
@@ -24,7 +23,6 @@ const typedDeadlines = deadlines as Deadline[];
           · 23:59 AoE
         </small>
       </span>
-      <a href={deadline.provenanceUrl}>Source</a>
     </li>
   ))}
 </ol>
@@ -37,7 +35,7 @@ const typedDeadlines = deadlines as Deadline[];
   }
   li {
     display: grid;
-    grid-template-columns: 10rem 1fr auto;
+    grid-template-columns: 10rem 1fr;
     gap: 1rem;
     padding: 1rem 0;
     border-bottom: 1px solid var(--callout-400);
@@ -57,7 +55,7 @@ const typedDeadlines = deadlines as Deadline[];
   }
   @media (max-width: 600px) {
     li {
-      grid-template-columns: 1fr auto;
+      grid-template-columns: 1fr;
     }
     time {
       grid-column: 1 / -1;

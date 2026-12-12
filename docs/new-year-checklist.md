@@ -19,10 +19,10 @@
   decorative landmark clichés.
 - Reset every retained policy file's owner and review date.
 - Create tracks and calls as `draft` or `scheduled`.
-- For every track, update `editionStatus`, `editionYear`, and `provenanceUrl`
-  together. Use `current` only after that edition's source is confirmed;
-  otherwise keep the previous edition as a labelled `reference`.
-- Add only provenance-backed deadlines.
+- For every track, update `editionStatus` and `editionYear` together. Use
+  `current` only after that edition's source is confirmed; otherwise keep the
+  previous edition as a labelled `reference`.
+- Add only deadlines confirmed by the responsible chair.
 - Keep previous-year deadlines as `reference` with their real `referenceYear`;
   never let a reference become the homepage's next deadline.
 - Add public images and PDFs under `public/assets/`, record rights, and run

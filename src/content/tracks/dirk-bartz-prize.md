@@ -6,8 +6,8 @@ summary:
 state: scheduled
 expected: Future prize call to be announced
 nextAction:
-  label: Review the 2027 prize call
-  href: https://eurovis27.github.io/web/submissions/dirk-bartz-prize/
+  label: Review the call and planning dates
+  href: /calls/dirk-bartz-prize/
 call: dirk-bartz-prize
 contributionType: Prize submission
 reviewModel: Prize jury
@@ -15,7 +15,6 @@ limit: Up to 4 pages plus 1 page of references
 accent: orange
 editionStatus: reference
 editionYear: 2027
-provenanceUrl: https://eurovis27.github.io/web/submissions/dirk-bartz-prize/
 order: 70
 ---
 

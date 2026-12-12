@@ -7,8 +7,8 @@ summary:
 state: scheduled
 expected: EuroVis 2028 call to be announced
 nextAction:
-  label: View the 2027 reference page
-  href: https://eurovis27.github.io/web/submissions/panels-tutorials/
+  label: Review the call and planning dates
+  href: /calls/panels-tutorials/
 call: panels-tutorials
 contributionType: Panel or tutorial proposal
 reviewModel: Chair review
@@ -16,7 +16,6 @@ limit: To be announced
 accent: violet
 editionStatus: reference
 editionYear: 2027
-provenanceUrl: https://eurovis27.github.io/web/submissions/panels-tutorials/
 order: 50
 ---
 

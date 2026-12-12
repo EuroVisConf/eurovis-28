@@ -87,7 +87,7 @@ retain:
 
 - exact dates and `23:59 Anywhere on Earth` semantics;
 - published dates distinguished from previous-year planning references;
-- source/provenance links for every date;
+- a visible source year on every planning reference;
 - filtering by track;
 - a chronological desktop overview and an intentionally linear mobile view;
 - exact textual lookup alongside the visualization;
@@ -321,7 +321,6 @@ slug: full-papers
 state: published
 track: full-papers
 submissionUrl: https://new.precisionconference.com/
-provenanceUrl: https://example.org/official-call/
 deadlines:
   - id: abstract
     label: Abstract submission
@@ -336,10 +335,10 @@ deadlines:
 ---
 ```
 
-The `-12:00` offset encodes AoE exactly. Reference dates use
-`status: reference`, a `referenceYear`, and a provenance URL. Schema validation
-rejects published milestones without provenance and reference milestones without
-their source year.
+The `-12:00` offset encodes AoE exactly. Reference dates use `status: reference`
+and a `referenceYear`. Schema validation rejects reference milestones without
+their source year and published milestones with one. The site is the source of
+truth, so dates carry no outbound source links.
 
 ### Guidelines
 
@@ -382,7 +381,7 @@ not merely brand the page.
 - Desktop: tracks as lanes across a shared time scale.
 - Mobile: chronological vertical spines per track.
 - Filters: track, milestone kind, and published/reference status.
-- Marks expose exact label, date, timezone, status, and provenance.
+- Marks expose exact label, date, timezone, status, and reference year.
 - An accessible chronological list remains adjacent and synchronized.
 
 ### Track landscape
@@ -665,7 +664,7 @@ Provides contribution routes for:
 It includes frontmatter examples, local validation commands, content-state
 rules, image attribution/alt-text requirements, commit and pull-request
 expectations, and an editorial checklist. Policy changes require the responsible
-chair as a reviewer. Dates require a provenance URL and timezone.
+chair as a reviewer. Dates require a timezone; references require a source year.
 
 ### `AGENTS.md`
 
@@ -723,7 +722,7 @@ Starting a new year should require these deliberate steps:
 5. copy only intentionally retained policy Markdown, resetting its owners and
    `lastReviewed` value;
 6. create track and call Markdown files, initially `draft` or `scheduled`;
-7. add provenance-backed deadlines;
+7. add deadlines confirmed by the responsible chair;
 8. configure the custom domain and HTTPS;
 9. publish news, program, registration, and venue content as it becomes known;
 10. archive the site after the conference while preserving durable URLs.

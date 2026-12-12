@@ -10,8 +10,7 @@ export interface ConferenceEdition {
   note?: string;
 }
 
-// Approximate city-centre coordinates. Edition/link provenance:
-// https://eurovis27.github.io/web/archive/ (1990–2026); Stuttgart 2027 added for this 2028 template.
+// Approximate city-centre coordinates of every past edition (1990–2027).
 export const conferenceEditions: ConferenceEdition[] = [
   {
     year: 2027,

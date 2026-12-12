@@ -103,7 +103,6 @@ const model = buildTimeline(calls, new Date());
                     · {mark.kind.replace('-', ' ')} · 23:59 AoE
                   </small>
                 </span>
-                <a href={mark.provenanceUrl}>Source ↗</a>
               </li>
             ))}
         </ol>
@@ -232,7 +231,7 @@ const model = buildTimeline(calls, new Date());
   }
   .exact-list li {
     display: grid;
-    grid-template-columns: 10rem 1fr auto;
+    grid-template-columns: 10rem 1fr;
     gap: 1rem;
     padding: 0.8rem 0;
     border-bottom: 1px solid var(--callout-400);
@@ -322,7 +321,7 @@ const model = buildTimeline(calls, new Date());
       transform: none;
     }
     .exact-list li {
-      grid-template-columns: 1fr auto;
+      grid-template-columns: 1fr;
     }
     .exact-list time {
       grid-column: 1/-1;

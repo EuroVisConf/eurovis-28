@@ -23,7 +23,8 @@ maintenance and clear public information, not clever abstractions.
 - Never duplicate deadlines. `calls/*.md` owns them.
 - Never publish `draft` entries.
 - `scheduled` content needs an expectation and useful next action.
-- Published/reference dates need provenance; reference dates need a source year.
+- Reference dates need a source year. The site is standalone: do not link to
+  earlier editions' sites as a source (the archive may link to past editions).
 - Preserve root and repository-subpath deployment via `pathFor`.
 - Essential information must render without JavaScript.
 - Easter eggs must remain optional, dismissible, and must never capture normal

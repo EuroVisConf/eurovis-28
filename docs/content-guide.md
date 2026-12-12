@@ -33,9 +33,10 @@ Copy the closest Markdown example and keep one editorial subject per file.
 Calls own deadlines; tracks own scope and format; guidelines own policy;
 sessions own time and room; contributions own accepted-work metadata.
 Cross-reference records by their filename ID. Each track's `call` must point to
-a call whose `track` points back to that track. Update a track's
-`editionStatus`, `editionYear`, and `provenanceUrl` as one unit when promoting
-reference material to the current edition.
+a call whose `track` points back to that track. Update a track's `editionStatus`
+and `editionYear` together when promoting reference material to the current
+edition. This site is the source of truth: never link back to an earlier
+edition's site as a source.
 
 Use plain, active language. A placeholder explains what is missing, when it is
 expected, and where the visitor can go next. Never ship an empty heading.

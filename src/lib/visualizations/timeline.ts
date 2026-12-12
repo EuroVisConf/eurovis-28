@@ -11,7 +11,6 @@ export interface TimelineMark {
   kind: string;
   status: string;
   referenceYear?: number;
-  provenanceUrl: string;
   position: number;
   isPast: boolean;
 }
@@ -43,7 +42,6 @@ interface CallInput {
       kind: string;
       status: string;
       referenceYear?: number;
-      provenanceUrl: string;
     }>;
   };
 }
