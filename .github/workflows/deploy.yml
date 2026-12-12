@@ -3,6 +3,12 @@ name: Deploy to GitHub Pages
 on:
   push:
     branches: [main]
+  # Date-dependent output (next deadline, next date per track, Today line,
+  # past marks) is computed at build time. Rebuild daily just after deadlines
+  # close: 23:59 AoE is 11:59 UTC the next day. GitHub pauses scheduled runs
+  # after 60 days without repository activity; re-enable them under Actions.
+  schedule:
+    - cron: '15 12 * * *'
   workflow_dispatch:
 
 permissions:
