@@ -7,7 +7,8 @@ maintenance and clear public information, not clever abstractions.
 ## Authoritative sources
 
 - Conference identity: `src/data/conference.ts`
-- Theme and brand roles: `src/data/theme.ts`, `public/brand/`
+- Theme, palette and brand roles: `src/data/theme.ts`, `public/brand/`,
+  `public/favicon.svg`; color utilities: `src/styles/utilities.css`
 - Public browser assets: `public/assets/`
 - Downloadable template contents: `template-files.json`
 - Navigation: `src/data/navigation.ts`
@@ -28,6 +29,11 @@ maintenance and clear public information, not clever abstractions.
 - Easter eggs must remain optional, dismissible, and must never capture normal
   typing, form input, or navigation while closed.
 - Visual marks need exact accessible text and may not rely on color alone.
+- Colors only through palette utility classes (`bg-`, `text-`, `border-`,
+  `fill-`, `stroke-` + token, see `src/styles/utilities.css`) or
+  `var(--<token>)` for states; never raw color literals. `primary` = structure,
+  `accent` = default accent, `callout` (sand) only for the template download,
+  reviewer guidelines and deadlines unless the owner agrees.
 - Keep author/reviewer policy changes small and request the responsible owner.
 - Preserve user changes and avoid destructive Git operations.
 - Never commit the generated template ZIP; `npm run build` regenerates it from

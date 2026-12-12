@@ -10,8 +10,11 @@
 - Change year, city, country, provisional venue, timezone, contacts, and URLs.
 - Leave `startDate` and `endDate` unset until confirmed; the configured fallback
   must explain that dates are not announced.
-- Replace the logos in `public/brand/` (and `public/favicon.svg`) or enable the deliberate placeholder state in
-  `src/data/theme.ts`; keep year and city out of the image.
+- Replace the logos in `public/brand/` and `public/favicon.svg`, or enable the
+  deliberate placeholder state in `src/data/theme.ts`.
+- Rebrand by changing the palette values in `src/data/theme.ts` (keep the token
+  names; markup uses them), recheck contrast pairs listed in `design.md`, and
+  run `npm run test:unit`.
 - Adapt the visual field to the host identity without adding factual labels or
   decorative landmark clichés.
 - Reset every retained policy file's owner and review date.

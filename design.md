@@ -420,16 +420,34 @@ surfaces remain calm and typographically disciplined.
 The design avoids decorative gradients, repetitive floating cards, arbitrary
 dashboard metrics, and motion applied to every section.
 
-### Default tokens
+### Palette and color utilities
 
-The starter ships with replaceable defaults, not a fixed yearly identity:
+Colors come from a tiered palette in `src/data/theme.ts`, named by role so a
+yearly rebrand changes values there and nothing in markup. The EuroVis 2028
+values come from the conference designer:
 
-- `conference-blue`: `#003B7A` — primary brand and navigation;
-- `data-cyan`: `#00A8D6` — focus, active plot marks, and links on dark fields;
-- `signal-orange`: `#E97700` — deadlines and high-salience calls to action;
-- `ink`: `#17232D` — main text;
-- `mist`: `#EDF3F6` — quiet section surfaces;
-- `paper`: `#FFFFFF` — primary reading surface.
+| Tier               | Tokens                                                                                                                                                        | Role                                                                                |
+| ------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------- |
+| `primary` (blues)  | `primary-900` `#111b20`, `primary-700` `#223540`, `primary-500` `#436b80`, `primary-300` `#7fafca`, `primary-100` `#b1cfdf`, `primary-50` `#e4eef4` (derived) | Structure: text, headings, bands, links, lines, quiet surfaces                      |
+| `accent` (purples) | `accent-700` `#806e89`, `accent-400` `#b396be`, `accent-100` `#d8d0dd`                                                                                        | The default accent: active navigation, hover, focus ring, pills, plot marks         |
+| `callout` (sands)  | `callout-700` `#77674b`, `callout-400` `#e8cb91`, `callout-100` `#eae4d7`                                                                                     | Reserved for what must stand out: template download, reviewer guidelines, deadlines |
+| `paper`            | `#ffffff`                                                                                                                                                     | Reading surface                                                                     |
+
+`themeCss()` emits each token as a CSS variable (`--primary-700`) on `<html>`.
+`src/styles/utilities.css` provides `bg-`, `text-`, `border-`, `fill-` and
+`stroke-` classes for every token. Apply colors in markup, for example
+`class="bg-primary-700 text-paper"`. States that markup cannot express (hover,
+focus, pseudo-elements, translucency via `color-mix`) use `var(--<token>)` in
+component CSS. Raw color literals are rejected by
+`tests/unit/palette-usage.test.ts`. When a utility sets a border color, the
+component sets only `border-*-width` and `border-*-style`; a colorless
+`border: 1px solid` shorthand would reset the color.
+
+Contrast on white: `primary-900` 17.5, `primary-700` 12.7, `primary-500` 5.7,
+`callout-700` 5.5, `accent-700` 4.7. `primary-300`, `accent-400` and
+`callout-400` are for dark surfaces, large marks, or backgrounds under dark
+text. Text on sand stays `primary-900`/`primary-700`. On dark surfaces the focus
+ring switches to `accent-400`.
 
 Every semantic pairing is checked to WCAG AA. Track colors are never the only
 status channel; labels, shapes, and patterns carry the same meaning.
@@ -441,9 +459,9 @@ contrasting, restrained display face only if it materially supports that year's
 identity. Font files and license notices live in `public/fonts/`. Body measure
 is limited to approximately 72 characters.
 
-`src/data/theme.ts` maps semantic roles to CSS custom properties. A yearly
-update changes this file and assets under `public/brand/`; components never
-contain raw brand colors or logo paths.
+`src/data/theme.ts` owns the palette and logo. A yearly update changes this
+file, `public/brand/` and `public/favicon.svg`; components never contain raw
+colors or logo paths.
 
 ### Responsive composition
 
