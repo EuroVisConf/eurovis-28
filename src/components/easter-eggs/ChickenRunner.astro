@@ -100,7 +100,7 @@ import { conference } from '../../data/conference';
     display: grid;
     align-items: end;
     padding: 1rem;
-    background: rgb(18 63 102 / 28%);
+    background: color-mix(in srgb, var(--primary-700) 28%, transparent);
   }
   .runner[hidden] {
     display: none;
@@ -108,9 +108,10 @@ import { conference } from '../../data/conference';
   .runner-panel {
     width: min(52rem, 100%);
     margin-inline: auto;
-    border: 2px solid var(--color-ink);
-    background: #fffef4;
-    box-shadow: 8px 8px 0 rgb(18 63 102 / 20%);
+    border: 2px solid var(--primary-900);
+    background: var(--paper);
+    box-shadow: 8px 8px 0
+      color-mix(in srgb, var(--primary-700) 20%, transparent);
   }
   .runner-header {
     min-height: 4.25rem;
@@ -119,11 +120,11 @@ import { conference } from '../../data/conference';
     align-items: center;
     gap: 1rem;
     padding: 0.65rem 0.8rem;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--primary-100);
   }
   .runner-kicker {
     margin: 0;
-    color: var(--color-signal);
+    color: var(--accent-700);
     font-size: 0.68rem;
     font-weight: 800;
     letter-spacing: 0.12em;
@@ -143,24 +144,24 @@ import { conference } from '../../data/conference';
     text-transform: uppercase;
   }
   .runner-score b {
-    color: var(--color-brand);
+    color: var(--primary-700);
     font-size: 1.05rem;
   }
   .runner-close,
   .runner-action {
     min-width: 44px;
     min-height: 44px;
-    border: 1px solid var(--color-ink);
-    background: white;
-    color: var(--color-ink);
+    border: 1px solid var(--primary-900);
+    background: var(--paper);
+    color: var(--primary-900);
     cursor: pointer;
   }
   .runner-step {
     display: none;
     min-height: 44px;
-    border: 1px solid var(--color-ink);
-    background: white;
-    color: var(--color-ink);
+    border: 1px solid var(--primary-900);
+    background: var(--paper);
+    color: var(--primary-900);
     cursor: pointer;
   }
   .runner-close {
@@ -172,14 +173,14 @@ import { conference } from '../../data/conference';
     overflow: hidden;
     cursor: pointer;
     touch-action: manipulation;
-    background: linear-gradient(#e8f2f5 0 72%, #fffef4 72%);
+    background: linear-gradient(var(--primary-50) 0 72%, var(--paper) 72%);
   }
   .runner-ground {
     position: absolute;
     right: 0;
     bottom: 2rem;
     left: 0;
-    border-top: 3px solid var(--color-ink);
+    border-top: 3px solid var(--primary-900);
   }
   .paris-landmarks {
     position: absolute;
@@ -189,7 +190,7 @@ import { conference } from '../../data/conference';
     left: 0;
     width: 100%;
     height: calc(100% - 2.2rem);
-    color: var(--color-brand);
+    color: var(--primary-700);
     opacity: 0.13;
     pointer-events: none;
   }
@@ -198,7 +199,7 @@ import { conference } from '../../data/conference';
   }
   .paris-landmarks .arc-lines {
     fill: none;
-    stroke: #fff;
+    stroke: var(--paper);
     stroke-width: 3;
   }
   .runner-chicken {
@@ -214,9 +215,9 @@ import { conference } from '../../data/conference';
     position: absolute;
     inset: 0;
     box-sizing: border-box;
-    border: 3px solid var(--color-ink);
+    border: 3px solid var(--primary-900);
     border-radius: 55% 55% 45% 45%;
-    background: white;
+    background: var(--paper);
     animation: none;
   }
   .chicken-comb {
@@ -225,7 +226,7 @@ import { conference } from '../../data/conference';
     left: 0.75rem;
     width: 1rem;
     height: 0.7rem;
-    background: #d13232;
+    background: #d13232; /* palette-exempt: illustration (chicken comb) */
     clip-path: polygon(0 100%, 15% 10%, 50% 55%, 78% 0, 100% 100%);
   }
   .chicken-eye {
@@ -235,7 +236,7 @@ import { conference } from '../../data/conference';
     width: 0.28rem;
     height: 0.28rem;
     border-radius: 50%;
-    background: var(--color-ink);
+    background: var(--primary-900);
   }
   .chicken-beak {
     position: absolute;
@@ -243,7 +244,7 @@ import { conference } from '../../data/conference';
     right: -0.65rem;
     width: 0.7rem;
     height: 0.55rem;
-    background: var(--color-signal);
+    background: var(--accent-700);
     clip-path: polygon(0 0, 100% 50%, 0 100%);
   }
   .chicken-wing {
@@ -252,7 +253,7 @@ import { conference } from '../../data/conference';
     left: 0.25rem;
     width: 1.25rem;
     height: 0.9rem;
-    border: 2px solid var(--color-brand);
+    border: 2px solid var(--primary-700);
     border-radius: 50%;
     transform: rotate(-12deg);
     transform-origin: 80% 50%;
@@ -262,7 +263,7 @@ import { conference } from '../../data/conference';
     bottom: -0.68rem;
     width: 2px;
     height: 0.72rem;
-    background: var(--color-ink);
+    background: var(--primary-900);
     transform-origin: 50% 0;
   }
   .leg-a {
@@ -296,19 +297,19 @@ import { conference } from '../../data/conference';
   :global(.runner-entity[data-kind='egg']) {
     min-width: 15px;
     max-width: 22px;
-    border: 2px solid var(--color-signal);
+    border: 2px solid var(--accent-700);
     border-radius: 50% 50% 45% 45%;
-    background: #fff8d6;
+    background: var(--callout-100);
   }
   :global(.runner-entity[data-kind='obstacle']) {
     min-width: 16px;
-    border: 2px solid var(--color-brand);
+    border: 2px solid var(--primary-700);
     background: repeating-linear-gradient(
       0deg,
-      #fff 0 5px,
-      var(--color-line) 5px 7px
+      var(--paper) 0 5px,
+      var(--primary-100) 5px 7px
     );
-    box-shadow: 4px 0 0 var(--color-signal);
+    box-shadow: 4px 0 0 var(--accent-700);
   }
   .runner-curtain {
     position: absolute;
@@ -320,7 +321,7 @@ import { conference } from '../../data/conference';
     gap: 0.75rem;
     padding: 1rem;
     text-align: center;
-    background: rgb(255 254 244 / 82%);
+    background: color-mix(in srgb, var(--paper) 82%, transparent);
   }
   .runner-curtain[hidden] {
     display: none;
@@ -333,21 +334,21 @@ import { conference } from '../../data/conference';
   }
   .runner-action {
     padding-inline: 1.2rem;
-    background: var(--color-brand);
-    color: white;
+    background: var(--primary-700);
+    color: var(--paper);
     font-weight: 750;
   }
   .runner-help {
     margin: 0;
     padding: 0.55rem 0.8rem;
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.72rem;
   }
   kbd {
     padding: 0.05rem 0.3rem;
-    border: 1px solid var(--color-line);
+    border: 1px solid var(--primary-100);
     border-bottom-width: 2px;
-    background: white;
+    background: var(--paper);
     font-family: inherit;
   }
   @keyframes chicken-gait {

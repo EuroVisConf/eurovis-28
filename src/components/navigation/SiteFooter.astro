@@ -6,7 +6,7 @@ import ChickenRunner from '../easter-eggs/ChickenRunner.astro';
 const dateLabel = conferenceDateLabel(conference);
 ---
 
-<footer class="site-footer">
+<footer class="site-footer bg-primary-50 text-primary-900">
   <div class="shell footer-grid">
     <div>
       <strong>{conference.name}</strong>
@@ -18,11 +18,11 @@ const dateLabel = conferenceDateLabel(conference);
     </div>
     <section class="standards" aria-labelledby="standards-heading">
       <h2 id="standards-heading">Community standards</h2>
-      <a href={pathFor('/guidelines/reviewers/')}>
+      <a class="bg-paper" href={pathFor('/guidelines/reviewers/')}>
         <strong>Reviewer guidelines</strong>
         <span>How to write fair, useful reviews.</span>
       </a>
-      <a href={pathFor('/code-of-conduct/')}>
+      <a class="bg-paper" href={pathFor('/code-of-conduct/')}>
         <strong>Code of conduct</strong>
         <span>The behavior and reporting standard for everyone.</span>
       </a>
@@ -32,7 +32,7 @@ const dateLabel = conferenceDateLabel(conference);
     </section>
     <div class="footer-end">
       <button
-        class="plot-mark"
+        class="plot-mark text-accent-700"
         type="button"
         aria-label="A curious plotted data point"
       >
@@ -52,9 +52,7 @@ const dateLabel = conferenceDateLabel(conference);
   .site-footer {
     margin-top: 4rem;
     padding-block: 2rem;
-    border-top: 1px solid var(--color-line);
-    color: var(--color-ink);
-    background: var(--color-surface-muted);
+    border-top: 1px solid var(--primary-100);
   }
   .footer-grid {
     display: grid;
@@ -63,11 +61,11 @@ const dateLabel = conferenceDateLabel(conference);
   }
   .site-footer p {
     margin: 0.35rem 0 0;
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.82rem;
   }
   .site-footer a {
-    color: var(--color-brand);
+    color: var(--primary-700);
   }
   .standards h2 {
     margin: 0 0 0.55rem;
@@ -78,12 +76,11 @@ const dateLabel = conferenceDateLabel(conference);
     display: grid;
     margin-top: 0.4rem;
     padding: 0.55rem 0.65rem;
-    border-left: 3px solid var(--color-signal);
-    background: white;
+    border-left: 3px solid var(--accent-700);
     text-decoration: none;
   }
   .standards > a span {
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.72rem;
   }
   .standards > p {
@@ -97,7 +94,6 @@ const dateLabel = conferenceDateLabel(conference);
     min-height: 44px;
     padding: 0.25rem 0.5rem;
     border: 0;
-    color: var(--color-signal);
     background: transparent;
     cursor: help;
     font-size: 1.4rem;

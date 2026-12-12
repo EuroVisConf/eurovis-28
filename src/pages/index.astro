@@ -36,12 +36,12 @@ const dateLabel = conferenceDateLabel(conference);
   title={conference.name}
   description={`${conference.name} in ${conference.city}, ${conference.country}. ${dateLabel}.`}
 >
-  <header class="conference-intro">
+  <header class="conference-intro bg-primary-700 text-paper">
     <div class="shell intro-grid">
       <div class="intro-copy">
-        <p>{conference.description}</p>
+        <p class="text-primary-100">{conference.description}</p>
         <h1>{conference.name}</h1>
-        <p class="location">
+        <p class="location text-primary-100">
           {dateLabel}
           <br />
           {conference.city}, {conference.country}
@@ -73,7 +73,7 @@ const dateLabel = conferenceDateLabel(conference);
                 ? 'Confirmed EuroVis 2028 milestones appear first; historical dates remain labelled as planning references.'
                 : 'EuroVis 2028 dates are not announced. The dates below are retained as planning references.'}
             </p>
-            <ol class="date-list">
+            <ol class="date-list bg-callout-100 border-callout-700">
               {milestones.slice(0, 5).map((item) => (
                 <li>
                   <time datetime={item.at}>
@@ -171,8 +171,6 @@ const dateLabel = conferenceDateLabel(conference);
 <style>
   .conference-intro {
     padding-block: clamp(2rem, 5vw, 4.5rem);
-    color: white;
-    background: var(--color-brand);
   }
   .intro-grid {
     display: grid;
@@ -183,7 +181,6 @@ const dateLabel = conferenceDateLabel(conference);
   .intro-copy > p:first-child {
     max-width: 36rem;
     margin: 0 0 1rem;
-    color: #d7edf2;
     font-size: 0.82rem;
     font-weight: 700;
   }
@@ -197,7 +194,6 @@ const dateLabel = conferenceDateLabel(conference);
   }
   .location {
     margin: 1.1rem 0;
-    color: #d7edf2;
     font-weight: 700;
   }
   .welcome {
@@ -225,7 +221,7 @@ const dateLabel = conferenceDateLabel(conference);
     justify-content: space-between;
     gap: 1rem;
     padding-bottom: 0.65rem;
-    border-bottom: 2px solid var(--color-brand);
+    border-bottom: 2px solid var(--primary-700);
   }
   .section-heading h2,
   .visit h2 {
@@ -240,12 +236,14 @@ const dateLabel = conferenceDateLabel(conference);
   }
   .context-note {
     max-width: 65ch;
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.9rem;
   }
   .date-list {
     margin: 0;
-    padding: 0;
+    padding: 0.25rem 1rem;
+    border-left-width: 0.35rem;
+    border-left-style: solid;
     list-style: none;
   }
   .date-list li {
@@ -253,10 +251,13 @@ const dateLabel = conferenceDateLabel(conference);
     grid-template-columns: 10rem 1fr;
     gap: 1rem;
     padding: 0.75rem 0;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--callout-400);
+  }
+  .date-list li:last-child {
+    border-bottom: 0;
   }
   .date-list time {
-    color: var(--color-brand);
+    color: var(--primary-700);
     font-size: 0.84rem;
     font-weight: 700;
   }
@@ -266,7 +267,7 @@ const dateLabel = conferenceDateLabel(conference);
   .date-list small,
   .call-list small,
   .news-list time {
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.76rem;
   }
   .call-list {
@@ -275,10 +276,10 @@ const dateLabel = conferenceDateLabel(conference);
   }
   .call-list article {
     padding: 1rem 1.25rem 1rem 0;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--primary-100);
   }
   .call-list article:nth-child(odd) {
-    border-right: 1px solid var(--color-line);
+    border-right: 1px solid var(--primary-100);
   }
   .call-list article:nth-child(even) {
     padding-left: 1.25rem;
@@ -291,7 +292,7 @@ const dateLabel = conferenceDateLabel(conference);
   .call-list p,
   .news-list p {
     margin: 0.35rem 0;
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.86rem;
   }
   .news-list article {
@@ -299,7 +300,7 @@ const dateLabel = conferenceDateLabel(conference);
     grid-template-columns: 9rem 1fr;
     gap: 1rem;
     padding: 0.85rem 0;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--primary-100);
   }
   .visit {
     display: flex;
@@ -307,8 +308,8 @@ const dateLabel = conferenceDateLabel(conference);
     justify-content: space-between;
     gap: 2rem;
     padding: 1.5rem;
-    border-left: 0.35rem solid var(--color-signal);
-    background: var(--color-surface-muted);
+    border-left: 0.35rem solid var(--accent-700);
+    background: var(--primary-50);
   }
   .visit p {
     max-width: 54ch;

@@ -36,7 +36,7 @@ const tooltipVisibilityRules = hosts
       </span>
     </div>
   </div>
-  <div class="map-stage">
+  <div class="map-stage bg-primary-50">
     <svg
       class="map-plot"
       viewBox={archiveMapFrame.viewBox}
@@ -53,14 +53,14 @@ const tooltipVisibilityRules = hosts
         y={archiveMapFrame.top}
         width={archiveMapFrame.right - archiveMapFrame.left}
         height={archiveMapFrame.bottom - archiveMapFrame.top}
-        class="sea"
+        class="sea fill-primary-50"
       />
-      <g class="grid" aria-hidden="true">
+      <g class="grid stroke-primary-100" aria-hidden="true">
         <path d="M92 53H668M92 143H668M92 233H668M92 323H668M92 413H668M238.3 17V503M332.8 17V503M427.2 17V503M521.7 17V503" />
       </g>
       <g class="land" aria-hidden="true">
         {landPaths.map((path) => (
-          <path class="land-shape" d={path} />
+          <path class="land-shape fill-paper stroke-primary-300" d={path} />
         ))}
       </g>
       <g class="markers">
@@ -147,8 +147,8 @@ const tooltipVisibilityRules = hosts
   .archive-map {
     max-width: 68rem;
     margin-inline: auto;
-    border: 1px solid var(--color-line);
-    background: var(--color-paper);
+    border: 1px solid var(--primary-100);
+    background: var(--paper);
   }
   .map-heading {
     display: flex;
@@ -156,7 +156,7 @@ const tooltipVisibilityRules = hosts
     justify-content: space-between;
     gap: 2rem;
     padding: 1rem 1.2rem;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--primary-100);
   }
   h2 {
     margin: 0;
@@ -165,7 +165,7 @@ const tooltipVisibilityRules = hosts
   }
   p {
     margin: 0.25rem 0 0;
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.85rem;
   }
   .legend {
@@ -183,35 +183,28 @@ const tooltipVisibilityRules = hosts
     width: 0.65rem;
     height: 0.65rem;
     border-radius: 50%;
-    background: var(--color-brand);
+    background: var(--primary-700);
   }
   .legend i.repeat {
-    outline: 2px solid var(--color-signal);
+    outline: 2px solid var(--accent-700);
     outline-offset: 3px;
   }
   .map-stage {
     display: grid;
     place-items: center;
-    background: #e8f2f5;
   }
   .map-stage svg {
     display: block;
     width: 100%;
     height: auto;
-    background: #e8f2f5;
-  }
-  .sea {
-    fill: #e8f2f5;
+    background: var(--primary-50);
   }
   .grid path {
     fill: none;
-    stroke: #b9d2da;
     stroke-width: 1;
     stroke-dasharray: 3 7;
   }
   .land-shape {
-    fill: #fffdf5;
-    stroke: #8fa5ae;
     stroke-width: 1.5;
     stroke-linecap: round;
     stroke-linejoin: round;
@@ -221,48 +214,48 @@ const tooltipVisibilityRules = hosts
     fill: transparent;
   }
   .leader {
-    stroke: var(--color-ink);
+    stroke: var(--primary-900);
     stroke-width: 1;
     vector-effect: non-scaling-stroke;
   }
   .anchor {
-    fill: var(--color-paper);
-    stroke: var(--color-ink);
+    fill: var(--paper);
+    stroke: var(--primary-900);
     stroke-width: 1.5;
   }
   .mark {
-    fill: var(--color-brand);
-    stroke: var(--color-paper);
+    fill: var(--primary-700);
+    stroke: var(--paper);
     stroke-width: 2;
   }
   .mark.repeat {
-    fill: var(--color-signal);
+    fill: var(--accent-700);
   }
   .ring {
     fill: none;
-    stroke: var(--color-ink);
+    stroke: var(--primary-900);
     stroke-width: 2;
   }
   .markers a:focus .hit {
-    fill: rgb(229 107 47 / 28%);
-    stroke: var(--color-ink);
+    fill: color-mix(in srgb, var(--accent-400) 40%, transparent);
+    stroke: var(--primary-900);
     stroke-width: 2;
   }
   .markers a:hover .mark {
-    fill: var(--color-ink);
+    fill: var(--primary-900);
   }
   .marker-tooltip {
     opacity: 0;
     pointer-events: none;
   }
   .marker-tooltip rect {
-    fill: var(--color-ink);
-    stroke: var(--color-paper);
+    fill: var(--primary-900);
+    stroke: var(--paper);
     stroke-width: 1;
     vector-effect: non-scaling-stroke;
   }
   .marker-tooltip text {
-    fill: var(--color-paper);
+    fill: var(--paper);
     font-family: var(--font-sans);
     font-size: 9px;
   }
@@ -271,11 +264,11 @@ const tooltipVisibilityRules = hosts
     font-weight: 700;
   }
   .tooltip-edition {
-    fill: var(--color-surface-muted);
+    fill: var(--primary-50);
     font-size: 8px;
   }
   .tooltip-action {
-    fill: var(--color-signal);
+    fill: var(--accent-400);
     font-size: 8px;
     font-weight: 700;
   }
@@ -284,14 +277,14 @@ const tooltipVisibilityRules = hosts
   }
   figcaption {
     padding: 0.55rem 1.2rem;
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.72rem;
   }
   figcaption a {
     color: inherit;
   }
   .archive-map a:focus-visible {
-    outline: 2px solid var(--color-signal);
+    outline: 2px solid var(--accent-700);
     outline-offset: 2px;
   }
   @media (max-width: 560px) {
@@ -315,19 +308,19 @@ const tooltipVisibilityRules = hosts
       grid-template-columns: 1fr 1fr;
       gap: 1px;
       padding: 1px;
-      background: var(--color-line);
+      background: var(--primary-100);
     }
     .city-index a {
       display: grid;
       min-height: 44px;
       padding: 0.5rem;
-      color: var(--color-ink);
-      background: var(--color-paper);
+      color: var(--primary-900);
+      background: var(--paper);
       font-size: 0.78rem;
       text-decoration: none;
     }
     .city-index span {
-      color: var(--color-muted);
+      color: var(--primary-500);
       font-size: 0.68rem;
     }
     figcaption {

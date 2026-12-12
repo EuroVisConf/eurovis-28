@@ -132,8 +132,8 @@ const availability = (track: CollectionEntry<'tracks'>) => {
 <style>
   .index-hero {
     padding-block: clamp(2rem, 5vw, 3.6rem);
-    border-bottom: 1px solid var(--color-line);
-    background: var(--color-surface-muted);
+    border-bottom: 1px solid var(--primary-100);
+    background: var(--primary-50);
   }
   .index-hero > div {
     display: grid;
@@ -143,7 +143,7 @@ const availability = (track: CollectionEntry<'tracks'>) => {
   .index-hero p {
     grid-row: 1/4;
     margin: 0.2rem 0;
-    color: var(--color-brand);
+    color: var(--primary-700);
     font-size: 0.78rem;
     font-weight: 700;
   }
@@ -169,7 +169,7 @@ const availability = (track: CollectionEntry<'tracks'>) => {
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.72rem;
   }
   .comparison,
@@ -177,7 +177,7 @@ const availability = (track: CollectionEntry<'tracks'>) => {
     padding-block: 2rem 3rem;
   }
   .comparison {
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--primary-100);
   }
   h2 {
     font-family: var(--font-display);
@@ -195,7 +195,7 @@ const availability = (track: CollectionEntry<'tracks'>) => {
   th,
   td {
     padding: 0.75rem;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--primary-100);
     font-size: 0.88rem;
   }
   tbody th {
@@ -206,21 +206,21 @@ const availability = (track: CollectionEntry<'tracks'>) => {
     margin-bottom: 0.35rem;
   }
   thead {
-    border-top: 2px solid var(--color-brand);
-    background: var(--color-surface-muted);
+    border-top: 2px solid var(--primary-700);
+    background: var(--primary-50);
   }
   .call-list {
-    border-top: 2px solid var(--color-brand);
+    border-top: 2px solid var(--primary-700);
   }
   article {
     display: grid;
     grid-template-columns: 1fr auto;
     gap: 2rem;
     padding: 1rem 0;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--primary-100);
   }
   article span {
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.72rem;
     font-weight: 700;
   }

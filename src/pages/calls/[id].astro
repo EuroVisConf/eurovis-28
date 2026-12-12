@@ -38,7 +38,10 @@ const { Content } = await render(entry);
       milestones
     </p>
     {entry.data.submissionUrl && (
-      <a class="submit" href={entry.data.submissionUrl}>
+      <a
+        class="submit bg-primary-700 text-paper"
+        href={entry.data.submissionUrl}
+      >
         Open submission system ↗
       </a>
     )}
@@ -58,8 +61,6 @@ const { Content } = await render(entry);
   .submit {
     display: block;
     padding: 0.8rem;
-    color: white;
-    background: var(--color-brand);
     font-weight: 800;
     text-align: center;
     text-decoration: none;

@@ -17,8 +17,8 @@ const { title, message, action, href } = Astro.props;
   .empty-state {
     max-width: 42rem;
     padding: 1.5rem 0;
-    border-top: 2px solid var(--color-brand);
-    border-bottom: 1px solid var(--color-line);
+    border-top: 2px solid var(--primary-700);
+    border-bottom: 1px solid var(--primary-100);
   }
   .empty-plot {
     display: flex;
@@ -26,20 +26,20 @@ const { title, message, action, href } = Astro.props;
     gap: 0.45rem;
     height: 3rem;
     margin-bottom: 1rem;
-    border-bottom: 2px solid var(--color-ink);
+    border-bottom: 2px solid var(--primary-900);
   }
   .empty-plot i {
     width: 0.7rem;
     height: 0.7rem;
     border-radius: 50%;
-    background: var(--color-focus);
+    background: var(--accent-400);
   }
   .empty-plot i:nth-child(2) {
     margin-bottom: 0.6rem;
-    background: var(--color-signal);
+    background: var(--accent-700);
   }
   .empty-plot i:nth-child(3) {
     margin-bottom: 1.4rem;
-    background: var(--color-brand);
+    background: var(--primary-700);
   }
 </style>

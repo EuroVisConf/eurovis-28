@@ -21,16 +21,16 @@ const canonical = new URL(
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="description" content={description} />
-    <meta name="theme-color" content={theme.palette["primary-700"]} />
+    <meta name="theme-color" content={theme.palette['primary-700']} />
     <link rel="icon" href={assetPath('/favicon.svg')} />
     <link rel="canonical" href={canonical} />
     <title>{pageTitle}</title>
   </head>
   <body>
-    <a class="skip-link" href="#main">
+    <a class="skip-link bg-primary-900 text-paper" href="#main">
       Skip to content
     </a>
-    <div class="navigation-progress" aria-hidden="true"></div>
+    <div class="navigation-progress bg-accent-700" aria-hidden="true"></div>
     <SiteHeader />
     <main id="main">
       <slot />
@@ -59,8 +59,6 @@ const canonical = new URL(
     top: 0.5rem;
     left: 0.5rem;
     padding: 0.7rem 1rem;
-    color: white;
-    background: var(--color-ink);
     transform: translateY(-150%);
   }
   .skip-link:focus {
@@ -73,7 +71,6 @@ const canonical = new URL(
     left: 0;
     width: 0;
     height: 3px;
-    background: var(--color-signal);
   }
   .is-navigating .navigation-progress {
     width: 90%;

@@ -1,14 +1,5 @@
 :root {
-  /* Palette values come from src/data/theme.ts (inline on <html>).
-     Legacy aliases below are removed once components use utilities. */
-  --color-brand: var(--primary-700);
-  --color-focus: var(--accent-400);
-  --color-signal: var(--accent-700);
-  --color-ink: var(--primary-900);
-  --color-muted: var(--primary-500);
-  --color-surface-muted: var(--primary-50);
-  --color-paper: var(--paper);
-  --color-line: var(--primary-100);
+  /* Colors: palette tokens from src/data/theme.ts, set inline on <html>. */
   --font-sans: 'Avenir Next', Avenir, 'Segoe UI', sans-serif;
   --font-display:
     'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, serif;

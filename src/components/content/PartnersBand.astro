@@ -36,7 +36,10 @@ const groups =
           <h3>{tierLabel(tier as PartnerRecord['tier'])}</h3>
           <div class="partner-list">
             {entries?.map((partner) => (
-              <a href={partner.website} class={`partner partner-${tier}`}>
+              <a
+                href={partner.website}
+                class={`partner partner-${tier} bg-paper text-primary-900`}
+              >
                 {partner.logo ? (
                   <img
                     src={assetPath(partner.logo)}
@@ -61,7 +64,7 @@ const groups =
   .partners {
     margin-block: 0 4rem;
     padding-top: 2rem;
-    border-top: 3px solid var(--color-brand);
+    border-top: 3px solid var(--primary-700);
   }
   .partners-heading {
     display: flex;
@@ -77,7 +80,7 @@ const groups =
   }
   .partners-heading p {
     margin: 0;
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.84rem;
   }
   .partners-pending {
@@ -85,12 +88,12 @@ const groups =
     gap: 0.2rem;
     margin-top: 1rem;
     padding: 1.25rem;
-    border: 1px solid var(--color-line);
-    border-left: 0.35rem solid var(--color-signal);
-    background: var(--color-surface-muted);
+    border: 1px solid var(--primary-100);
+    border-left: 0.35rem solid var(--accent-700);
+    background: var(--primary-50);
   }
   .partners-pending span {
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.85rem;
   }
   .partner-groups {
@@ -100,7 +103,7 @@ const groups =
   }
   .partner-groups h3 {
     margin: 0 0 0.6rem;
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.78rem;
   }
   .partner-list {
@@ -114,9 +117,7 @@ const groups =
     min-height: 5rem;
     place-items: center;
     padding: 1rem;
-    border: 1px solid var(--color-line);
-    color: var(--color-ink);
-    background: white;
+    border: 1px solid var(--primary-100);
     text-decoration: none;
   }
   .partner-partner,

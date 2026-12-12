@@ -7,30 +7,55 @@ const model = buildTimeline(calls, new Date());
 
 <div class="deadline-explorer" data-deadline-explorer>
   <div class="filters" aria-label="Filter deadlines">
-    <button class="active" type="button" data-filter="all" aria-pressed="true">
+    <button
+      class="active bg-paper text-primary-700 border-primary-700"
+      type="button"
+      data-filter="all"
+      aria-pressed="true"
+    >
       All tracks
     </button>
     {model.lanes.map((lane) => (
-      <button type="button" data-filter={lane.id} aria-pressed="false">
+      <button
+        class="bg-paper text-primary-700 border-primary-700"
+        type="button"
+        data-filter={lane.id}
+        aria-pressed="false"
+      >
         {lane.title}
       </button>
     ))}
   </div>
   <div class="filters status-filters" aria-label="Filter by publication status">
-    <button class="active" type="button" data-status="all" aria-pressed="true">
+    <button
+      class="active bg-paper text-primary-700 border-primary-700"
+      type="button"
+      data-status="all"
+      aria-pressed="true"
+    >
       All statuses
     </button>
-    <button type="button" data-status="published" aria-pressed="false">
+    <button
+      class="bg-paper text-primary-700 border-primary-700"
+      type="button"
+      data-status="published"
+      aria-pressed="false"
+    >
       Published
     </button>
-    <button type="button" data-status="reference" aria-pressed="false">
+    <button
+      class="bg-paper text-primary-700 border-primary-700"
+      type="button"
+      data-status="reference"
+      aria-pressed="false"
+    >
       Planning references
     </button>
   </div>
   <p class="result-count" aria-live="polite">
     Showing {model.marks.length} milestones across {model.lanes.length} tracks
   </p>
-  <div class="timeline" aria-label="Deadline timeline">
+  <div class="timeline bg-paper" aria-label="Deadline timeline">
     <div class="timeline-axis" aria-hidden="true">
       {model.ticks.map((tick) => (
         <span>{tick.label}</span>
@@ -51,7 +76,7 @@ const model = buildTimeline(calls, new Date());
                 href={`#${mark.id}`}
                 aria-label={`${mark.label}, ${formatConferenceDate(mark.at)}, ${mark.status}${mark.referenceYear ? ` from ${mark.referenceYear}` : ''}`}
               >
-                <span>{mark.label}</span>
+                <span class="bg-paper text-primary-900">{mark.label}</span>
               </a>
             ))}
         </div>
@@ -63,7 +88,7 @@ const model = buildTimeline(calls, new Date());
     {model.lanes.map((lane) => (
       <section data-list={lane.id}>
         <h3>{lane.title}</h3>
-        <ol>
+        <ol class="bg-callout-100 border-callout-700">
           {model.marks
             .filter((mark) => mark.track === lane.id)
             .map((mark) => (
@@ -85,9 +110,13 @@ const model = buildTimeline(calls, new Date());
       </section>
     ))}
   </div>
-  <div class="no-results" hidden>
+  <div class="no-results bg-primary-50" hidden>
     <strong>No milestones match this view.</strong>
-    <button type="button" data-reset>
+    <button
+      class="bg-paper text-primary-700 border-primary-700"
+      type="button"
+      data-reset
+    >
       Show all tracks
     </button>
   </div>
@@ -103,43 +132,42 @@ const model = buildTimeline(calls, new Date());
   .no-results button {
     min-height: 2.75rem;
     padding: 0.5rem 0.8rem;
-    border: 1px solid var(--color-brand);
-    color: var(--color-brand);
-    background: white;
+    border-width: 1px;
+    border-style: solid;
     cursor: pointer;
   }
   .filters button.active {
-    color: white;
-    background: var(--color-brand);
+    border-color: var(--accent-700);
+    color: var(--paper);
+    background: var(--accent-700);
   }
   .result-count {
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.85rem;
   }
   .timeline {
-    border: 1px solid var(--color-line);
-    background: white;
+    border: 1px solid var(--primary-100);
     box-shadow: var(--shadow);
   }
   .timeline-axis {
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     padding: 0.65rem 1rem 0.65rem 12rem;
-    border-bottom: 1px solid var(--color-line);
-    color: var(--color-muted);
+    border-bottom: 1px solid var(--primary-100);
+    color: var(--primary-500);
     font-size: 0.75rem;
   }
   .lane {
     display: grid;
     grid-template-columns: 11rem 1fr;
     min-height: 5.2rem;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--primary-100);
   }
   .lane > strong {
     display: flex;
     align-items: center;
     padding: 1rem;
-    border-right: 1px solid var(--color-line);
+    border-right: 1px solid var(--primary-100);
   }
   .plot {
     position: relative;
@@ -151,7 +179,7 @@ const model = buildTimeline(calls, new Date());
     right: 0;
     left: 0;
     height: 2px;
-    background: var(--color-line);
+    background: var(--primary-100);
     content: '';
   }
   .mark {
@@ -160,15 +188,15 @@ const model = buildTimeline(calls, new Date());
     left: var(--at);
     width: 1.15rem;
     height: 1.15rem;
-    border: 3px solid white;
+    border: 3px solid var(--paper);
     border-radius: 50%;
-    background: var(--color-signal);
-    box-shadow: 0 0 0 1px var(--color-signal);
+    background: var(--callout-400);
+    box-shadow: 0 0 0 1.5px var(--primary-900);
     transform: translate(-50%, -50%);
   }
   .mark.notification {
-    background: var(--color-focus);
-    box-shadow: 0 0 0 1px var(--color-focus);
+    background: var(--accent-400);
+    box-shadow: 0 0 0 1.5px var(--accent-700);
   }
   .mark.past {
     filter: grayscale(1);
@@ -181,8 +209,6 @@ const model = buildTimeline(calls, new Date());
     width: max-content;
     max-width: 8rem;
     padding: 0.25rem;
-    color: var(--color-ink);
-    background: white;
     font-size: 0.68rem;
     font-weight: 700;
     opacity: 0;
@@ -199,27 +225,30 @@ const model = buildTimeline(calls, new Date());
     margin-block: 2rem;
   }
   .exact-list ol {
-    padding: 0;
+    padding: 0 1rem;
+    border-left-width: 0.35rem;
+    border-left-style: solid;
     list-style: none;
-    border-top: 1px solid var(--color-line);
   }
   .exact-list li {
     display: grid;
     grid-template-columns: 10rem 1fr auto;
     gap: 1rem;
     padding: 0.8rem 0;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--callout-400);
+  }
+  .exact-list li:last-child {
+    border-bottom: 0;
   }
   .exact-list li span {
     display: grid;
   }
   .exact-list small {
-    color: var(--color-muted);
+    color: var(--primary-500);
   }
   .no-results {
     margin-top: 1rem;
     padding: 1rem;
-    background: #fff7e8;
   }
   .no-results strong {
     margin-right: 1rem;
@@ -235,11 +264,11 @@ const model = buildTimeline(calls, new Date());
     .lane {
       display: block;
       margin-block: 1.5rem;
-      border: 1px solid var(--color-line);
+      border: 1px solid var(--primary-100);
     }
     .lane > strong {
       border: 0;
-      border-bottom: 1px solid var(--color-line);
+      border-bottom: 1px solid var(--primary-100);
     }
     .plot {
       display: grid;
@@ -276,10 +305,10 @@ const model = buildTimeline(calls, new Date());
       left: 0.1rem;
       width: 0.9rem;
       height: 0.9rem;
-      border: 3px solid white;
+      border: 3px solid var(--paper);
       border-radius: 50%;
-      background: var(--color-signal);
-      box-shadow: 0 0 0 1px var(--color-signal);
+      background: var(--callout-400);
+      box-shadow: 0 0 0 1.5px var(--primary-900);
       content: '';
     }
     .mark span {
@@ -300,14 +329,14 @@ const model = buildTimeline(calls, new Date());
     }
   }
   .timeline {
-    border-top: 2px solid var(--color-brand);
+    border-top: 2px solid var(--primary-700);
     border-right: 0;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--primary-100);
     border-left: 0;
     box-shadow: none;
   }
   .no-results {
-    background: var(--color-surface-muted);
+    background: var(--primary-50);
   }
 </style>
 <script>

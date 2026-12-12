@@ -7,7 +7,7 @@ import { assetPath, pathFor } from '../../lib/paths';
 const logo = resolveLogoView(theme.logo);
 ---
 
-<header class="site-header">
+<header class="site-header bg-paper">
   <div class="masthead shell">
     <a
       class="conference-identity"
@@ -43,7 +43,7 @@ const logo = resolveLogoView(theme.logo);
           <li>
             <details>
               <summary>{group.label}</summary>
-              <div class="nav-panel">
+              <div class="nav-panel bg-paper">
                 <a class="nav-lead" href={pathFor(group.href)}>
                   <strong>{group.label}</strong>
                   <span>{group.description}</span>
@@ -62,7 +62,7 @@ const logo = resolveLogoView(theme.logo);
     </nav>
 
     <a
-      class="template-download"
+      class="template-download bg-callout-400 text-primary-900 border-primary-900"
       href={assetPath('/assets/downloads/eurovis-template.zip')}
       download
       aria-label="Download website template (.zip)"
@@ -74,11 +74,11 @@ const logo = resolveLogoView(theme.logo);
     </a>
 
     <details class="mobile-nav">
-      <summary>
+      <summary class="bg-paper">
         <span class="menu-label">Menu</span>
         <span class="close-label">Close menu</span>
       </summary>
-      <nav aria-label="Mobile navigation">
+      <nav class="bg-paper" aria-label="Mobile navigation">
         <div class="mobile-menu-title">
           <strong>{conference.name}</strong>
           <span>
@@ -102,9 +102,8 @@ const logo = resolveLogoView(theme.logo);
   .site-header {
     position: relative;
     z-index: 20;
-    border-top: 0.35rem solid var(--color-brand);
-    border-bottom: 1px solid var(--color-line);
-    background: var(--color-paper);
+    border-top: 0.35rem solid var(--primary-700);
+    border-bottom: 1px solid var(--primary-100);
   }
   .masthead {
     display: flex;
@@ -118,7 +117,7 @@ const logo = resolveLogoView(theme.logo);
     min-width: 0;
     align-items: center;
     gap: 0.85rem;
-    color: var(--color-ink);
+    color: var(--primary-900);
     text-decoration: none;
   }
   .logo-slot {
@@ -133,15 +132,15 @@ const logo = resolveLogoView(theme.logo);
     height: 100%;
   }
   .logo-slot.placeholder {
-    border: 1px dashed var(--color-line);
-    color: var(--color-muted);
+    border: 1px dashed var(--primary-100);
+    color: var(--primary-500);
     font-size: 0.7rem;
     text-align: center;
   }
   .conference-label {
     display: grid;
     padding-left: 0.85rem;
-    border-left: 1px solid var(--color-line);
+    border-left: 1px solid var(--primary-100);
     line-height: 1.15;
   }
   .conference-label strong {
@@ -151,7 +150,7 @@ const logo = resolveLogoView(theme.logo);
   }
   .conference-label small {
     margin-top: 0.25rem;
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.72rem;
   }
   .desktop-nav > ul {
@@ -177,11 +176,11 @@ const logo = resolveLogoView(theme.logo);
   }
   .desktop-nav summary::after {
     margin-left: 0.3rem;
-    color: var(--color-muted);
+    color: var(--primary-500);
     content: '⌄';
   }
   .desktop-nav details[open] summary {
-    box-shadow: inset 0 -2px var(--color-signal);
+    box-shadow: inset 0 -2px var(--accent-700);
   }
   .nav-panel {
     position: absolute;
@@ -190,25 +189,24 @@ const logo = resolveLogoView(theme.logo);
     display: grid;
     width: 20rem;
     padding: 0.45rem;
-    border: 1px solid var(--color-line);
-    background: white;
+    border: 1px solid var(--primary-100);
     box-shadow: var(--shadow);
   }
   .nav-panel a {
     display: grid;
     padding: 0.65rem 0.7rem;
-    color: var(--color-ink);
+    color: var(--primary-900);
     text-decoration: none;
   }
   .nav-panel a:hover {
-    background: var(--color-surface-muted);
+    background: var(--primary-50);
   }
   .nav-panel span {
-    color: var(--color-muted);
+    color: var(--primary-500);
     font-size: 0.78rem;
   }
   .nav-lead {
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--primary-100);
   }
   .mobile-nav {
     display: none;
@@ -225,10 +223,9 @@ const logo = resolveLogoView(theme.logo);
     justify-content: center;
     gap: 0.45rem;
     padding: 0.55rem 0.8rem;
-    border: 2px solid var(--color-ink);
-    color: var(--color-ink);
-    background: var(--color-signal);
-    box-shadow: 3px 3px 0 var(--color-ink);
+    border-width: 2px;
+    border-style: solid;
+    box-shadow: 3px 3px 0 var(--primary-900);
     font-size: 0.84rem;
     font-weight: 800;
     line-height: 1;
@@ -236,11 +233,11 @@ const logo = resolveLogoView(theme.logo);
   }
   .template-download:hover {
     transform: translate(-1px, -1px);
-    box-shadow: 4px 4px 0 var(--color-ink);
+    box-shadow: 4px 4px 0 var(--primary-900);
   }
   .template-download:active {
     transform: translate(2px, 2px);
-    box-shadow: 1px 1px 0 var(--color-ink);
+    box-shadow: 1px 1px 0 var(--primary-900);
   }
   .template-download svg {
     width: 1.2rem;
@@ -280,15 +277,14 @@ const logo = resolveLogoView(theme.logo);
       z-index: 92;
       min-width: 44px;
       min-height: 44px;
-      border: 1px solid var(--color-line);
-      background: white;
+      border: 1px solid var(--primary-100);
     }
     .mobile-nav[open] > summary {
       position: fixed;
       top: max(1rem, env(safe-area-inset-top));
       right: max(1rem, env(safe-area-inset-right));
-      color: white;
-      background: var(--color-brand);
+      color: var(--paper);
+      background: var(--primary-700);
     }
     .mobile-nav[open] .menu-label {
       display: none;
@@ -308,7 +304,6 @@ const logo = resolveLogoView(theme.logo);
         max(6rem, calc(5rem + env(safe-area-inset-bottom)))
         max(1rem, env(safe-area-inset-left));
       border: 0;
-      background: white;
       overflow: auto;
     }
     .mobile-nav[open] nav {
@@ -318,26 +313,26 @@ const logo = resolveLogoView(theme.logo);
       display: grid;
       min-height: 4rem;
       padding: 0 5rem 1rem 0;
-      border-bottom: 3px solid var(--color-brand);
+      border-bottom: 3px solid var(--primary-700);
     }
     .mobile-menu-title strong {
       font-family: var(--font-display);
       font-size: 1.35rem;
     }
     .mobile-menu-title span {
-      color: var(--color-muted);
+      color: var(--primary-500);
       font-size: 0.75rem;
     }
     .mobile-nav section {
       display: grid;
       grid-template-columns: 1fr 1fr;
       padding: 1rem 0;
-      border-bottom: 1px solid var(--color-line);
+      border-bottom: 1px solid var(--primary-100);
     }
     .mobile-nav section > a:first-child {
       grid-column: 1/-1;
       padding-bottom: 0.65rem;
-      color: var(--color-ink);
+      color: var(--primary-900);
       font-family: var(--font-display);
       font-size: 1.2rem;
       font-weight: 800;
@@ -345,7 +340,7 @@ const logo = resolveLogoView(theme.logo);
     .mobile-nav a {
       min-height: 44px;
       padding: 0.55rem;
-      color: var(--color-brand);
+      color: var(--primary-700);
       font-size: 0.88rem;
       text-decoration: none;
     }
@@ -391,7 +386,7 @@ const logo = resolveLogoView(theme.logo);
       gap: 0.4rem;
     }
     .logo-slot {
-      height: 2.4rem;
+      height: 1.85rem;
     }
     .conference-label {
       padding-left: 0.4rem;
@@ -404,7 +399,7 @@ const logo = resolveLogoView(theme.logo);
       gap: 0.3rem;
       padding: 0.45rem 0.35rem;
       font-size: 0.72rem;
-      box-shadow: 2px 2px 0 var(--color-ink);
+      box-shadow: 2px 2px 0 var(--primary-900);
     }
     .template-download svg {
       width: 1rem;

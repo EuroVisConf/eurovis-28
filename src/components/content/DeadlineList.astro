@@ -11,7 +11,7 @@ interface Deadline {
 const typedDeadlines = deadlines as Deadline[];
 ---
 
-<ol class="deadline-list">
+<ol class="deadline-list bg-callout-100 border-callout-700">
   {typedDeadlines.map((deadline) => (
     <li>
       <time datetime={deadline.at}>{formatConferenceDate(deadline.at)}</time>
@@ -30,26 +30,30 @@ const typedDeadlines = deadlines as Deadline[];
 </ol>
 <style>
   .deadline-list {
-    padding: 0;
+    padding: 0 1rem;
+    border-left-width: 0.35rem;
+    border-left-style: solid;
     list-style: none;
-    border-top: 1px solid var(--color-line);
   }
   li {
     display: grid;
     grid-template-columns: 10rem 1fr auto;
     gap: 1rem;
     padding: 1rem 0;
-    border-bottom: 1px solid var(--color-line);
+    border-bottom: 1px solid var(--callout-400);
+  }
+  li:last-child {
+    border-bottom: 0;
   }
   time {
-    color: var(--color-brand);
+    color: var(--primary-700);
     font-weight: 800;
   }
   span {
     display: grid;
   }
   small {
-    color: var(--color-muted);
+    color: var(--primary-500);
   }
   @media (max-width: 600px) {
     li {
