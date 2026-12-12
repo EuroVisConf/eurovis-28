@@ -1,8 +1,25 @@
 ---
+import { getCollection } from 'astro:content';
 import { buildTimeline } from '../../lib/visualizations/timeline';
-import { formatConferenceDate } from '../../lib/dates';
+import { conferenceDateLabel, formatConferenceDate } from '../../lib/dates';
+import { conference } from '../../data/conference';
 const { calls } = Astro.props;
-const model = buildTimeline(calls, new Date());
+const tracks = await getCollection('tracks');
+const model = buildTimeline(calls, new Date(), {
+  conference: {
+    startDate: conference.startDate,
+    label: `Conference · ${conferenceDateLabel(conference)}`,
+  },
+  categories: Object.fromEntries(
+    tracks.map((track) => [track.id, track.data.category]),
+  ),
+});
+const groupTitles = { track: 'Official tracks', award: 'Awards & nominations' };
+const firstOfGroup = new Set(
+  model.lanes
+    .filter((lane, index) => lane.category !== model.lanes[index - 1]?.category)
+    .map((lane) => lane.id),
+);
 ---
 
 <div class="deadline-explorer" data-deadline-explorer>
@@ -55,32 +72,71 @@ const model = buildTimeline(calls, new Date());
   <p class="result-count" aria-live="polite">
     Showing {model.marks.length} milestones across {model.lanes.length} tracks
   </p>
+  <ul class="legend" aria-label="Timeline legend">
+    <li>
+      <i class="key submission" aria-hidden="true"></i>Authors submit
+    </li>
+    <li>
+      <i class="key notification" aria-hidden="true"></i>Decisions come back
+    </li>
+    <li>
+      <i class="key today" aria-hidden="true"></i>Today
+    </li>
+    {model.conference && (
+      <li>
+        <i class="key conference" aria-hidden="true"></i>Conference starts
+      </li>
+    )}
+  </ul>
   <div class="timeline bg-paper" aria-label="Deadline timeline">
     <div class="timeline-axis" aria-hidden="true">
       {model.ticks.map((tick) => (
         <span>{tick.label}</span>
       ))}
     </div>
-    {model.lanes.map((lane) => (
-      <div class="lane" data-lane={lane.id}>
-        <strong>{lane.title}</strong>
-        <div class="plot">
-          {model.marks
-            .filter((mark) => mark.track === lane.id)
-            .map((mark) => (
-              <a
-                class:list={['mark', mark.kind, { past: mark.isPast }]}
-                style={`--at:${mark.position}%`}
-                data-track={mark.track}
-                data-mark-status={mark.status}
-                href={`#${mark.id}`}
-                aria-label={`${mark.label}, ${formatConferenceDate(mark.at)}, ${mark.status}${mark.referenceYear ? ` from ${mark.referenceYear}` : ''}`}
-              >
-                <span class="bg-paper text-primary-900">{mark.label}</span>
-              </a>
-            ))}
+    <div class="rules" aria-hidden="true">
+      {model.today && (
+        <div class="rule today" style={`--at:${model.today.position}%`}>
+          <span class="bg-primary-700 text-paper">{model.today.label}</span>
         </div>
-      </div>
+      )}
+      {model.conference && (
+        <div
+          class="rule conference"
+          style={`--at:${model.conference.position}%`}
+        >
+          <span class="bg-accent-700 text-paper">{model.conference.label}</span>
+        </div>
+      )}
+    </div>
+    {model.lanes.map((lane) => (
+      <>
+        {firstOfGroup.has(lane.id) &&
+          model.lanes.some((l) => l.category === 'award') && (
+            <p class="lane-group text-accent-700">
+              {groupTitles[lane.category]}
+            </p>
+          )}
+        <div class="lane" data-lane={lane.id}>
+          <strong>{lane.title}</strong>
+          <div class="plot">
+            {model.marks
+              .filter((mark) => mark.track === lane.id)
+              .map((mark) => (
+                <a
+                  class:list={['mark', mark.kind, { past: mark.isPast }]}
+                  style={`--at:${mark.position}%`}
+                  data-track={mark.track}
+                  data-mark-status={mark.status}
+                  href={`#${mark.id}`}
+                  aria-label={`${mark.label}, ${formatConferenceDate(mark.at)}, ${mark.status}${mark.referenceYear ? ` from ${mark.referenceYear}` : ''}`}
+                >
+                  <span class="bg-paper text-primary-900">{mark.label}</span>
+                </a>
+              ))}
+          </div>
+        </div>
+      </>
     ))}
   </div>
   <div class="exact-list">
@@ -149,9 +205,97 @@ const model = buildTimeline(calls, new Date());
     color: var(--primary-500);
     font-size: 0.85rem;
   }
+  .legend {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.4rem 1.25rem;
+    margin: 0 0 0.75rem;
+    padding: 0;
+    color: var(--primary-700);
+    font-size: 0.8rem;
+    list-style: none;
+  }
+  .legend li {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .key {
+    display: inline-block;
+    width: 0.9rem;
+    height: 0.9rem;
+  }
+  .key.submission {
+    border: 2px solid var(--callout-700);
+    border-radius: 50%;
+    background: var(--callout-400);
+  }
+  .key.notification {
+    width: 0.7rem;
+    height: 0.7rem;
+    margin-inline: 0.1rem;
+    background: var(--accent-700);
+    transform: rotate(45deg);
+  }
+  .key.today {
+    width: 0;
+    height: 1rem;
+    border-left: 2px dashed var(--primary-700);
+  }
+  .key.conference {
+    width: 0;
+    height: 1rem;
+    border-left: 3px solid var(--accent-700);
+  }
   .timeline {
+    position: relative;
     border: 1px solid var(--primary-100);
     box-shadow: var(--shadow);
+  }
+  .rules {
+    position: absolute;
+    z-index: 1;
+    top: 2.4rem;
+    right: 1rem;
+    bottom: 0;
+    left: 12rem;
+    pointer-events: none;
+  }
+  .rule {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: var(--at);
+  }
+  .rule.today {
+    border-left: 2px dashed var(--primary-700);
+  }
+  .rule.conference {
+    border-left: 3px solid var(--accent-700);
+  }
+  .rule span {
+    position: absolute;
+    top: 0.35rem;
+    padding: 0.1rem 0.45rem;
+    border-radius: 999px;
+    font-size: 0.68rem;
+    font-weight: 800;
+    white-space: nowrap;
+  }
+  .rule.today span {
+    left: 0;
+    transform: translateX(-50%);
+  }
+  .rule.conference span {
+    right: 0.35rem;
+  }
+  .lane-group {
+    margin: 0;
+    padding: 0.9rem 1rem 0;
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
   .timeline-axis {
     display: grid;
@@ -164,14 +308,12 @@ const model = buildTimeline(calls, new Date());
   .lane {
     display: grid;
     grid-template-columns: 11rem 1fr;
-    min-height: 5.2rem;
-    border-bottom: 1px solid var(--primary-100);
+    min-height: 4.2rem;
   }
   .lane > strong {
     display: flex;
     align-items: center;
-    padding: 1rem;
-    border-right: 1px solid var(--primary-100);
+    padding: 0.75rem 1rem;
   }
   .plot {
     position: relative;
@@ -190,17 +332,29 @@ const model = buildTimeline(calls, new Date());
     position: absolute;
     top: 50%;
     left: var(--at);
-    width: 1.15rem;
-    height: 1.15rem;
-    border: 3px solid var(--paper);
+    z-index: 2;
+    width: 1.25rem;
+    height: 1.25rem;
+    border: 2.5px solid var(--callout-700);
     border-radius: 50%;
     background: var(--callout-400);
-    box-shadow: 0 0 0 1.5px var(--primary-900);
+    box-shadow: 0 0 0 2px var(--paper);
     transform: translate(-50%, -50%);
   }
   .mark.notification {
-    background: var(--accent-400);
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none;
+  }
+  .mark.notification::after {
+    position: absolute;
+    inset: 0.15rem;
+    border: 2px solid var(--paper);
+    background: var(--accent-700);
     box-shadow: 0 0 0 1.5px var(--accent-700);
+    transform: rotate(45deg);
+    content: '';
   }
   .mark.past {
     filter: grayscale(1);
@@ -254,7 +408,11 @@ const model = buildTimeline(calls, new Date());
     margin-right: 1rem;
   }
   @media (max-width: 720px) {
-    .timeline-axis {
+    .timeline-axis,
+    .rules {
+      display: none;
+    }
+    .mark.notification::after {
       display: none;
     }
     .timeline {
@@ -305,11 +463,18 @@ const model = buildTimeline(calls, new Date());
       left: 0.1rem;
       width: 0.9rem;
       height: 0.9rem;
-      border: 3px solid var(--paper);
+      border: 2.5px solid var(--callout-700);
       border-radius: 50%;
       background: var(--callout-400);
-      box-shadow: 0 0 0 1.5px var(--primary-900);
+      box-shadow: 0 0 0 2px var(--paper);
       content: '';
+    }
+    .mark.notification::before {
+      border: 2px solid var(--paper);
+      border-radius: 0;
+      background: var(--accent-700);
+      box-shadow: 0 0 0 1.5px var(--accent-700);
+      transform: rotate(45deg) scale(0.85);
     }
     .mark span {
       position: static;

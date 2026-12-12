@@ -65,6 +65,43 @@ describe('deadline timeline', () => {
       lanes: [],
       marks: [],
       ticks: [],
+      today: null,
+      conference: null,
     });
+  });
+
+  it('marks today and the conference start inside the shared domain', () => {
+    const now = new Date('2026-12-12T12:00:00Z');
+    const model = buildTimeline(calls, now, {
+      conference: {
+        startDate: '2028-05-29',
+        label: 'Conference · 29 May–2 June 2028',
+      },
+    });
+    expect(model.today?.label).toBe('Today');
+    expect(model.today?.position).toBeCloseTo(
+      positionFor(now.toISOString(), model.domain),
+    );
+    expect(model.conference?.label).toBe('Conference · 29 May–2 June 2028');
+    expect(model.conference?.position).toBeGreaterThan(90);
+    expect(model.conference?.position).toBeLessThanOrEqual(100);
+    expect(model.today!.position).toBeLessThan(model.conference!.position);
+  });
+
+  it('omits the conference line when no start date is configured', () => {
+    const model = buildTimeline(calls, new Date('2026-11-19T00:00:00Z'), {
+      conference: { label: 'Conference' },
+    });
+    expect(model.conference).toBeNull();
+  });
+
+  it('groups lanes: official tracks first, then awards and nominations', () => {
+    const model = buildTimeline(calls, new Date('2026-11-19T00:00:00Z'), {
+      categories: { earlier: 'award', later: 'track' },
+    });
+    expect(model.lanes.map((lane) => [lane.id, lane.category])).toEqual([
+      ['later', 'track'],
+      ['earlier', 'award'],
+    ]);
   });
 });

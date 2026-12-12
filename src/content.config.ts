@@ -90,6 +90,8 @@ const trackFields = z
     reviewModel: z.string(),
     limit: z.string().optional(),
     accent: z.string(),
+    /** `track` = official call for papers; `award` = awards & nominations. */
+    category: z.enum(['track', 'award']).default('track'),
     editionStatus: z.enum(['current', 'reference']),
     editionYear: z.number().int(),
   })

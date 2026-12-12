@@ -13,6 +13,7 @@ contributionType: Prize submission
 reviewModel: Prize jury
 limit: Up to 4 pages plus 1 page of references
 accent: orange
+category: award
 editionStatus: reference
 editionYear: 2027
 order: 70

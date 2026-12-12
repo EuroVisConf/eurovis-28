@@ -46,3 +46,54 @@ export function buildHomeMilestones(calls: HomeCall[]) {
       return new Date(a.at).valueOf() - new Date(b.at).valueOf();
     });
 }
+
+interface TitledCall extends HomeCall {
+  data: HomeCall['data'] & { title: string };
+}
+
+export interface NextTrackDate {
+  callId: string;
+  title: string;
+  deadline: HomeCall['data']['deadlines'][number] | null;
+  statusLabel: string;
+}
+
+/**
+ * The next known date for every call: the soonest future published deadline,
+ * else the soonest future planning reference, else "to be announced".
+ * Rows with a date come first, soonest first.
+ */
+export function buildNextPerTrack(
+  calls: TitledCall[],
+  now = new Date(),
+): NextTrackDate[] {
+  const soonest = (items: HomeCall['data']['deadlines']) =>
+    items
+      .filter((item) => new Date(item.at) >= now)
+      .sort((a, b) => new Date(a.at).valueOf() - new Date(b.at).valueOf())[0];
+  return calls
+    .map((call) => {
+      const deadlines = call.data.deadlines;
+      const deadline =
+        soonest(deadlines.filter((item) => item.status === 'published')) ??
+        soonest(deadlines.filter((item) => item.status === 'reference')) ??
+        null;
+      return {
+        callId: call.id,
+        title: call.data.title.replace('Call for ', ''),
+        deadline,
+        statusLabel: !deadline
+          ? 'Next date to be announced'
+          : deadline.status === 'published'
+            ? 'Published deadline'
+            : `${deadline.referenceYear} planning reference`,
+      };
+    })
+    .sort((a, b) => {
+      if (!a.deadline || !b.deadline)
+        return Number(!a.deadline) - Number(!b.deadline);
+      return (
+        new Date(a.deadline.at).valueOf() - new Date(b.deadline.at).valueOf()
+      );
+    });
+}

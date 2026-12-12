@@ -7,7 +7,7 @@ import EditionStatusPill from '../components/content/EditionStatusPill.astro';
 import { conference } from '../data/conference';
 import { theme } from '../data/theme';
 import { conferenceDateLabel, formatConferenceDate } from '../lib/dates';
-import { buildHomeMilestones, buildHomeStatus } from '../lib/home';
+import { buildHomeStatus, buildNextPerTrack } from '../lib/home';
 import { assetPath, pathFor } from '../lib/paths';
 import { visibleEntries } from '../lib/queries';
 
@@ -21,13 +21,22 @@ const partners = (await getCollection('partners')).map((entry) => ({
 const news = visibleEntries(await getCollection('news')).sort(
   (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
 );
+const callGroups = [
+  { id: 'track', title: 'Official tracks' },
+  { id: 'award', title: 'Awards & nominations' },
+]
+  .map((group) => ({
+    ...group,
+    calls: calls.filter(
+      (call) =>
+        (trackById.get(call.data.track)?.data.category ?? 'track') === group.id,
+    ),
+  }))
+  .filter((group) => group.calls.length);
 const status = buildHomeStatus(calls);
-const milestones = buildHomeMilestones(calls);
-const callTitles = new Map(
-  calls.map((call) => [call.id, call.data.title.replace('Call for ', '')]),
-);
-const hasPublishedDates = milestones.some(
-  (item) => item.status === 'published',
+const nextPerTrack = buildNextPerTrack(calls);
+const hasPublishedDates = calls.some((call) =>
+  call.data.deadlines.some((deadline) => deadline.status === 'published'),
 );
 const dateLabel = conferenceDateLabel(conference);
 ---
@@ -86,77 +95,6 @@ const dateLabel = conferenceDateLabel(conference);
   <div class="home-content shell">
     <ConferenceUtilityRail {status} />
     <div class="home-stream">
-      <section aria-labelledby="dates-heading">
-        <div class="section-heading">
-          <h2 id="dates-heading">Important dates</h2>
-          <a href={pathFor('/submit/important-dates/')}>
-            View the complete timeline
-          </a>
-        </div>
-        {milestones.length ? (
-          <>
-            <p class="context-note">
-              {hasPublishedDates
-                ? 'Confirmed EuroVis 2028 milestones appear first; historical dates remain labelled as planning references.'
-                : 'EuroVis 2028 dates are not announced. The dates below are retained as planning references.'}
-            </p>
-            <ol class="date-list">
-              {milestones.slice(0, 5).map((item) => (
-                <li>
-                  <time
-                    class="date-chip bg-callout-400 text-primary-900"
-                    datetime={item.at}
-                  >
-                    {formatConferenceDate(item.at)}
-                  </time>
-                  <span>
-                    <strong>{item.label}</strong>
-                    <small>
-                      {callTitles.get(item.callId)} · {item.statusLabel}
-                    </small>
-                  </span>
-                </li>
-              ))}
-            </ol>
-          </>
-        ) : (
-          <p class="context-note">Dates will appear here after confirmation.</p>
-        )}
-      </section>
-
-      <section aria-labelledby="participate-heading">
-        <div class="section-heading">
-          <h2 id="participate-heading">Contribute to EuroVis</h2>
-          <a href={pathFor('/calls/')}>Compare all tracks</a>
-        </div>
-        <div class="call-list">
-          {calls.map((call) => {
-            const track = trackById.get(call.data.track);
-            return (
-              <article>
-                <h3>
-                  <a href={pathFor(`/calls/${call.id}/`)}>
-                    {call.data.title.replace('Call for ', '')}
-                  </a>
-                </h3>
-                {track && (
-                  <EditionStatusPill
-                    status={track.data.editionStatus}
-                    year={track.data.editionYear}
-                  />
-                )}
-                <p>{call.data.summary}</p>
-                <small>
-                  {call.data.state === 'scheduled'
-                    ? call.data.expected
-                    : 'Published call'}
-                </small>
-              </article>
-            );
-          })}
-        </div>
-      </section>
-
       <section aria-labelledby="news-heading">
         <div class="section-heading">
           <h2 id="news-heading">Latest news</h2>
@@ -181,6 +119,84 @@ const dateLabel = conferenceDateLabel(conference);
             </article>
           ))}
         </div>
+      </section>
+
+      <section aria-labelledby="participate-heading">
+        <div class="section-heading">
+          <h2 id="participate-heading">Contribute to EuroVis</h2>
+          <a href={pathFor('/calls/')}>Compare all tracks</a>
+        </div>
+        {callGroups.map((group) => (
+          <>
+            <h3 class="call-group text-accent-700">{group.title}</h3>
+            <div class="call-list">
+              {group.calls.map((call) => {
+                const track = trackById.get(call.data.track);
+                return (
+                  <article>
+                    <h4>
+                      <a href={pathFor(`/calls/${call.id}/`)}>
+                        {call.data.title.replace('Call for ', '')}
+                      </a>
+                    </h4>
+                    {track && (
+                      <EditionStatusPill
+                        status={track.data.editionStatus}
+                        year={track.data.editionYear}
+                      />
+                    )}
+                    <p>{call.data.summary}</p>
+                    <small>
+                      {call.data.state === 'scheduled'
+                        ? call.data.expected
+                        : 'Published call'}
+                    </small>
+                  </article>
+                );
+              })}
+            </div>
+          </>
+        ))}
+      </section>
+
+      <section aria-labelledby="dates-heading">
+        <div class="section-heading">
+          <h2 id="dates-heading">Important dates</h2>
+          <a href={pathFor('/submit/important-dates/')}>
+            View the complete timeline
+          </a>
+        </div>
+        <p class="context-note">
+          The next date we know for each track.{' '}
+          {hasPublishedDates
+            ? 'Planning references from earlier editions are labelled.'
+            : 'EuroVis 2028 dates are not announced yet; dates shown are planning references from earlier editions.'}
+        </p>
+        <ol class="date-list">
+          {nextPerTrack.map((item) => (
+            <li>
+              {item.deadline ? (
+                <time
+                  class="date-chip bg-callout-400 text-primary-900"
+                  datetime={item.deadline.at}
+                >
+                  {formatConferenceDate(item.deadline.at)}
+                </time>
+              ) : (
+                <span class="date-chip tba bg-primary-50 text-primary-700">
+                  To be announced
+                </span>
+              )}
+              <span>
+                <strong>
+                  <a href={pathFor(`/calls/${item.callId}/`)}>{item.title}</a>
+                  {item.deadline && ` · ${item.deadline.label}`}
+                </strong>
+                <small>{item.statusLabel}</small>
+              </span>
+            </li>
+          ))}
+        </ol>
       </section>
 
       <section class="visit" aria-labelledby="visit-heading">
@@ -312,7 +328,7 @@ const dateLabel = conferenceDateLabel(conference);
     padding: 0.75rem 0;
     border-bottom: 1px solid var(--primary-100);
   }
-  .date-list time {
+  .date-list .date-chip {
     font-size: 0.84rem;
   }
   .date-list span {
@@ -323,6 +339,13 @@ const dateLabel = conferenceDateLabel(conference);
   .news-list time {
     color: var(--primary-500);
     font-size: 0.76rem;
+  }
+  .call-group {
+    margin: 1.4rem 0 0;
+    font-size: 0.78rem;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
   }
   .call-list {
     display: grid;
@@ -335,10 +358,13 @@ const dateLabel = conferenceDateLabel(conference);
   .call-list article:nth-child(odd) {
     border-right: 1px solid var(--primary-100);
   }
+  .call-list article:nth-child(odd):last-child {
+    border-right: 0;
+  }
   .call-list article:nth-child(even) {
     padding-left: 1.25rem;
   }
-  .call-list h3,
+  .call-list h4,
   .news-list h3 {
     margin: 0;
     font-size: 1rem;

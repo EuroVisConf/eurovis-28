@@ -63,4 +63,13 @@ describe('track reference content', () => {
       }
     }
   });
+  it('separates official tracks from awards and nominations', async () => {
+    const tracks = await frontmatter('src/content/tracks');
+    const awards = tracks
+      .filter(({ data }) => data.category === 'award')
+      .map(({ id }) => id);
+    expect(awards).toEqual(['dirk-bartz-prize']);
+    for (const { data } of tracks)
+      expect(['track', 'award', undefined]).toContain(data.category);
+  });
 });
