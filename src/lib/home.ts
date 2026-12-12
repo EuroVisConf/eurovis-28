@@ -22,11 +22,12 @@ export type HomeStatus =
 export function buildHomeStatus(
   calls: HomeCall[],
   now = new Date(),
+  year = new Date().getFullYear() + 1,
 ): HomeStatus {
   const next = upcomingDeadlines(calls, now)[0];
   return next
     ? { kind: 'deadline', label: next.label, at: next.at }
-    : { kind: 'pending', label: '2028 dates are being prepared' };
+    : { kind: 'pending', label: `${year} dates are being prepared` };
 }
 
 export function buildHomeMilestones(calls: HomeCall[]) {

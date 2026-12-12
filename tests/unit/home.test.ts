@@ -23,7 +23,9 @@ describe('homepage conference status', () => {
         },
       },
     ];
-    expect(buildHomeStatus(calls, new Date('2027-01-01T00:00:00Z'))).toEqual({
+    expect(
+      buildHomeStatus(calls, new Date('2027-01-01T00:00:00Z'), 2028),
+    ).toEqual({
       kind: 'pending',
       label: '2028 dates are being prepared',
     });
@@ -47,7 +49,7 @@ describe('homepage conference status', () => {
       },
     ];
     expect(
-      buildHomeStatus(calls, new Date('2027-01-01T00:00:00Z')),
+      buildHomeStatus(calls, new Date('2027-01-01T00:00:00Z'), 2028),
     ).toMatchObject({ kind: 'deadline', label: 'Paper submission' });
   });
 

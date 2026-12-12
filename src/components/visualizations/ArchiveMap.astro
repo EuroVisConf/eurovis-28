@@ -8,6 +8,7 @@ import {
 } from '../../lib/archive';
 
 const hosts = groupEditionHosts(conferenceEditions);
+const years = conferenceEditions.map((edition) => edition.year);
 const landPaths = buildArchiveLandPaths();
 const yearLabel = (years: number[]) =>
   years.length === 1
@@ -25,7 +26,10 @@ const tooltipVisibilityRules = hosts
   <div class="map-heading">
     <div>
       <h2>EuroVis across Europe</h2>
-      <p>A schematic view of host cities from 1990 to 2027.</p>
+      <p>
+        A schematic view of host cities from {Math.min(...years)} to{' '}
+        {Math.max(...years)}.
+      </p>
     </div>
     <div class="legend">
       <span>

@@ -4,6 +4,7 @@ import ContentLayout from '../../layouts/ContentLayout.astro';
 import DeadlineExplorer from '../../components/visualizations/DeadlineExplorer.astro';
 import EmptyState from '../../components/states/EmptyState.astro';
 import { visibleEntries } from '../../lib/queries';
+import { conference } from '../../data/conference';
 const calls = visibleEntries(await getCollection('calls')).filter(
   (call) => call.data.deadlines.length,
 );
@@ -19,8 +20,8 @@ const hasPublished = calls.some((call) =>
 >
   <p>
     {hasPublished
-      ? 'Confirmed EuroVis 2028 deadlines and historical planning references are shown together, each labelled with its status.'
-      : 'EuroVis 2028 deadlines are not announced. The timeline currently shows inherited 2027 planning references, each labelled with its source year.'}{' '}
+      ? `Confirmed ${conference.name} deadlines and historical planning references are shown together, each labelled with its status.`
+      : `${conference.name} deadlines are not announced. The timeline currently shows planning references from earlier editions, each labelled with its source year.`}{' '}
     Confirmed deadlines close at 23:59 Anywhere on Earth (AoE) unless a call
     states otherwise.
   </p>

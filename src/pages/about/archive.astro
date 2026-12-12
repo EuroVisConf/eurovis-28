@@ -5,6 +5,8 @@ import { conferenceEditions } from '../../data/archive';
 import { groupEditionHosts, groupEditionsByDecade } from '../../lib/archive';
 
 const decades = groupEditionsByDecade(conferenceEditions);
+const years = conferenceEditions.map((edition) => edition.year);
+const span = `${Math.min(...years)} to ${Math.max(...years)}`;
 const repeatYears = new Map(
   groupEditionHosts(conferenceEditions).flatMap((host) =>
     host.years.map(
@@ -16,7 +18,7 @@ const repeatYears = new Map(
 
 <BaseLayout
   title="Previous EuroVis editions"
-  description="A map and chronological archive of EuroVis, VisSym, and EG ViSC conferences from 1990 to 2027."
+  description={`A map and chronological archive of EuroVis, VisSym, and EG ViSC conferences from ${span}.`}
 >
   <div class="archive-page shell">
     <header class="archive-intro">

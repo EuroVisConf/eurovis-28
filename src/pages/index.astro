@@ -33,7 +33,7 @@ const callGroups = [
     ),
   }))
   .filter((group) => group.calls.length);
-const status = buildHomeStatus(calls);
+const status = buildHomeStatus(calls, new Date(), conference.year);
 const nextPerTrack = buildNextPerTrack(calls);
 const hasPublishedDates = calls.some((call) =>
   call.data.deadlines.some((deadline) => deadline.status === 'published'),
@@ -170,7 +170,7 @@ const dateLabel = conferenceDateLabel(conference);
           The next date we know for each track.{' '}
           {hasPublishedDates
             ? 'Planning references from earlier editions are labelled.'
-            : 'EuroVis 2028 dates are not announced yet; dates shown are planning references from earlier editions.'}
+            : `${conference.name} dates are not announced yet; dates shown are planning references from earlier editions.`}
         </p>
         <ol class="date-list">
           {nextPerTrack.map((item) => (
@@ -201,11 +201,10 @@ const dateLabel = conferenceDateLabel(conference);
 
       <section class="visit" aria-labelledby="visit-heading">
         <div>
-          <h2 id="visit-heading">Meet in Paris</h2>
+          <h2 id="visit-heading">Meet in {conference.city}</h2>
           <p>
-            {conference.venue}, on the Pierre et Marie Curie campus in the heart
-            of the Latin Quarter. Travel, access, and registration details
-            follow as they are confirmed.
+            {conference.venue}. {conference.venueNote} Travel, access, and
+            registration details follow as they are confirmed.
           </p>
         </div>
         <a href={pathFor('/venue/')}>Venue and travel</a>

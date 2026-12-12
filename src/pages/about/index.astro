@@ -14,7 +14,11 @@ const items = [
     href: '/news/',
     description: 'Confirmed conference updates.',
   },
-  { title: 'Venue', href: '/venue/', description: 'EuroVis 2028 in Paris.' },
+  {
+    title: 'Venue',
+    href: '/venue/',
+    description: `${conference.name} in ${conference.city}.`,
+  },
   {
     title: 'Previous editions',
     href: '/about/archive/',

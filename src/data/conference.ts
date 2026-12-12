@@ -8,6 +8,8 @@ export interface ConferenceConfig {
   city: string;
   country: string;
   venue: string;
+  /** One sentence about the venue's setting, shown on the home page. */
+  venueNote: string;
   timezone: string;
   description: string;
   contact: string;
@@ -66,6 +68,8 @@ export const conference: ConferenceConfig = {
   country: 'France',
   venue:
     'International Conference Center of Sorbonne Université (CICSU), Paris',
+  venueNote:
+    'On the Pierre et Marie Curie campus in the heart of the Latin Quarter.',
   timezone: 'Europe/Paris',
   description: 'The Eurographics Conference on Visualization',
   contact: 'conference@example.org',

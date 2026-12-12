@@ -1,5 +1,6 @@
 ---
 import SectionIndex from '../../components/content/SectionIndex.astro';
+import { conference } from '../../data/conference';
 const items = [
   {
     title: 'Registration',
@@ -25,7 +26,7 @@ const items = [
 ---
 
 <SectionIndex
-  kicker="Meet in Paris"
+  kicker={`Meet in ${conference.city}`}
   title="Attend"
   summary="Everything you need to arrive prepared, participate fully, and make the most of EuroVis."
   {items}
