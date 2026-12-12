@@ -15,6 +15,7 @@ order: 20
 **International Conference Center of Sorbonne Université (CICSU)**<br /> Campus
 Pierre et Marie Curie<br /> 4 place Jussieu<br /> 75005 Paris, France
 
+- [Open the venue in OpenStreetMap](https://www.openstreetmap.org/way/678136660)
 - [Open the venue in Google Maps](https://maps.app.goo.gl/AHk4fz9cbJaNK2mU6)
 - [Spaces at the conference centre (Sorbonne Université)](https://www.sorbonne-universite.fr/universite/location-despaces/espaces-du-centre-international-de-conferences)
 
