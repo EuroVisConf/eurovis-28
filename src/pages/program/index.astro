@@ -17,7 +17,7 @@ const contributions = await getCollection('contributions');
   title="Program"
   description="The EuroVis conference program and schedule status"
 >
-  <header class="program-header">
+  <header class="program-header bg-accent-100 border-accent-400">
     <div class="shell">
       <p>{conferenceDateLabel(conference)}</p>
       <h1>Program</h1>
@@ -48,8 +48,8 @@ const contributions = await getCollection('contributions');
 <style>
   .program-header {
     padding-block: clamp(2rem, 5vw, 3.6rem);
-    border-bottom: 1px solid var(--primary-100);
-    background: var(--primary-50);
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
   }
   .program-header > div {
     display: grid;

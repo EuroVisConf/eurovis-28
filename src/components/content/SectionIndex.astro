@@ -18,7 +18,7 @@ const { kicker, title, summary, items = [] } = Astro.props as Props;
 ---
 
 <BaseLayout {title} description={summary}>
-  <header class="section-hero bg-primary-50">
+  <header class="section-hero bg-accent-100 border-accent-400">
     <div class="shell">
       <p>{kicker}</p>
       <h1>{title}</h1>
@@ -48,7 +48,8 @@ const { kicker, title, summary, items = [] } = Astro.props as Props;
 <style>
   .section-hero {
     padding-block: clamp(2rem, 5vw, 3.6rem);
-    border-bottom: 1px solid var(--primary-100);
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
   }
   .section-hero > div {
     display: grid;
@@ -99,7 +100,7 @@ const { kicker, title, summary, items = [] } = Astro.props as Props;
   }
   .section-links a:hover {
     border-color: var(--accent-700);
-    background: var(--primary-50);
+    background: var(--accent-100);
   }
   .section-links strong {
     font-family: var(--font-display);

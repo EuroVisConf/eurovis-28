@@ -22,6 +22,12 @@ Until then, always follow the published track call.
 Submit original work that fits the selected track. Clearly identify the
 contribution and disclose closely related submissions or prior versions.
 
+## LaTeX template
+
+All tracks listed above use the EuroVis 2028 LaTeX author template. It will be
+available to download here and from the **Template** button at the top of every
+page as soon as the papers chairs publish it.
+
 ## Formatting and submission
 
 Use the official EuroVis LaTeX template and submit through PCS. Verify that the

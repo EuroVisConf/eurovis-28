@@ -16,6 +16,13 @@ export interface ConferenceConfig {
   issueUrl: string;
   /** Official social profiles; leave a value empty to hide that network. */
   socials: Partial<Record<SocialNetwork, string>>;
+  /** Organizations and archives worth linking from the footer and About page. */
+  relatedLinks: { label: string; url: string }[];
+  /**
+   * LaTeX author template, served from public/. Until the file exists the
+   * site links to the author guidelines section instead.
+   */
+  authorTemplate: string;
   registrationExpected: string;
   programExpected: string;
 }
@@ -65,10 +72,18 @@ export const conference: ConferenceConfig = {
   repositoryUrl: 'https://github.com/EuroVisConf/eurovis-28',
   issueUrl: 'https://github.com/EuroVisConf/eurovis-28/issues/new',
   socials: {
-    linkedin: '',
-    bluesky: '',
+    linkedin: 'https://www.linkedin.com/company/eurovis-2026',
+    bluesky: 'https://bsky.app/profile/eurovisconf.bsky.social',
     github: 'https://github.com/EuroVisConf',
   },
+  relatedLinks: [
+    { label: 'Eurographics Association', url: 'https://www.eurographics.org' },
+    {
+      label: 'Eurographics Digital Library (proceedings)',
+      url: 'https://diglib.eg.org',
+    },
+  ],
+  authorTemplate: '/assets/downloads/eurovis28-latex-template.zip',
   registrationExpected: 'to be announced',
   programExpected: 'to be announced',
 };

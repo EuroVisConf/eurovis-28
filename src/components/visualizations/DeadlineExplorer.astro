@@ -88,12 +88,17 @@ const model = buildTimeline(calls, new Date());
     {model.lanes.map((lane) => (
       <section data-list={lane.id}>
         <h3>{lane.title}</h3>
-        <ol class="bg-callout-100 border-callout-700">
+        <ol>
           {model.marks
             .filter((mark) => mark.track === lane.id)
             .map((mark) => (
               <li id={mark.id} data-item-status={mark.status}>
-                <time datetime={mark.at}>{formatConferenceDate(mark.at)}</time>
+                <time
+                  class="date-chip bg-callout-400 text-primary-900"
+                  datetime={mark.at}
+                >
+                  {formatConferenceDate(mark.at)}
+                </time>
                 <span>
                   <strong>{mark.label}</strong>
                   <small>
@@ -224,20 +229,16 @@ const model = buildTimeline(calls, new Date());
     margin-block: 2rem;
   }
   .exact-list ol {
-    padding: 0 1rem;
-    border-left-width: 0.35rem;
-    border-left-style: solid;
+    padding: 0;
     list-style: none;
+    border-top: 1px solid var(--primary-100);
   }
   .exact-list li {
     display: grid;
     grid-template-columns: 10rem 1fr;
     gap: 1rem;
     padding: 0.8rem 0;
-    border-bottom: 1px solid var(--callout-400);
-  }
-  .exact-list li:last-child {
-    border-bottom: 0;
+    border-bottom: 1px solid var(--primary-100);
   }
   .exact-list li span {
     display: grid;

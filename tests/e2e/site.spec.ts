@@ -38,14 +38,14 @@ test('primary journeys work on desktop and mobile', async ({ page }) => {
   expect(overflow).toBe(false);
 });
 
-test('the compact homepage exposes the source template download', async ({
+test('the footer exposes the website source download', async ({
   page,
   request,
 }) => {
   await page.goto('./');
-  const download = page
-    .getByRole('link', { name: 'Download website template (.zip)' })
-    .first();
+  const download = page.getByRole('link', {
+    name: 'Download website source (.zip)',
+  });
   await expect(download).toHaveAttribute('download', '');
   const href = await download.getAttribute('href');
   expect(href).toMatch(/\/assets\/downloads\/eurovis-template\.zip$/);
@@ -54,20 +54,20 @@ test('the compact homepage exposes the source template download', async ({
   expect((await response.body()).subarray(0, 2).toString()).toBe('PK');
 });
 
-test('the header keeps the template download unmistakable', async ({
+test('the header Template button points to the LaTeX author template', async ({
   page,
-  request,
 }) => {
   await page.goto('./');
-  const download = page.locator('.template-download');
-  await expect(download).toBeVisible();
-  await expect(download).toHaveAccessibleName(
-    'Download website template (.zip)',
+  const template = page.locator('.template-download');
+  await expect(template).toBeVisible();
+  // Until the zip is in public/assets the button explains it is coming soon.
+  await expect(template).toHaveAccessibleName(
+    /LaTeX author template|Download the LaTeX author template \(\.zip\)/,
   );
-  await expect(download).toHaveAttribute('download', '');
-  const href = await download.getAttribute('href');
-  expect(href).toMatch(/\/assets\/downloads\/eurovis-template\.zip$/);
-  expect((await request.get(href!)).ok()).toBe(true);
+  const href = await template.getAttribute('href');
+  expect(href).toMatch(
+    /(\/guidelines\/authors\/#latex-template|eurovis28-latex-template\.zip)$/,
+  );
   expect(
     await page.evaluate(
       () =>
@@ -75,10 +75,6 @@ test('the header keeps the template download unmistakable', async ({
         document.documentElement.clientWidth,
     ),
   ).toBe(false);
-  const downloadEvent = page.waitForEvent('download');
-  await download.click();
-  await downloadEvent;
-  await expect(page.locator('body')).not.toHaveClass(/is-navigating/);
 });
 
 test('the homepage gives partners an honest pending region', async ({

@@ -38,7 +38,7 @@ const availability = (track: CollectionEntry<'tracks'>) => {
   title="Calls & tracks"
   description="Compare every way to participate in EuroVis."
 >
-  <header class="index-hero">
+  <header class="index-hero bg-accent-100 border-accent-400">
     <div class="shell">
       <p>Contribute</p>
       <h1>Calls and tracks</h1>
@@ -132,8 +132,8 @@ const availability = (track: CollectionEntry<'tracks'>) => {
 <style>
   .index-hero {
     padding-block: clamp(2rem, 5vw, 3.6rem);
-    border-bottom: 1px solid var(--primary-100);
-    background: var(--primary-50);
+    border-bottom-width: 1px;
+    border-bottom-style: solid;
   }
   .index-hero > div {
     display: grid;
@@ -169,7 +169,7 @@ const availability = (track: CollectionEntry<'tracks'>) => {
     display: flex;
     align-items: center;
     gap: 0.4rem;
-    color: var(--primary-500);
+    color: var(--primary-700);
     font-size: 0.72rem;
   }
   .comparison,

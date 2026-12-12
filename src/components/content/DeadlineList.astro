@@ -10,10 +10,15 @@ interface Deadline {
 const typedDeadlines = deadlines as Deadline[];
 ---
 
-<ol class="deadline-list bg-callout-100 border-callout-700">
+<ol class="deadline-list">
   {typedDeadlines.map((deadline) => (
     <li>
-      <time datetime={deadline.at}>{formatConferenceDate(deadline.at)}</time>
+      <time
+        class="date-chip bg-callout-400 text-primary-900"
+        datetime={deadline.at}
+      >
+        {formatConferenceDate(deadline.at)}
+      </time>
       <span>
         <strong>{deadline.label}</strong>
         <small>
@@ -28,24 +33,16 @@ const typedDeadlines = deadlines as Deadline[];
 </ol>
 <style>
   .deadline-list {
-    padding: 0 1rem;
-    border-left-width: 0.35rem;
-    border-left-style: solid;
+    padding: 0;
     list-style: none;
+    border-top: 1px solid var(--primary-100);
   }
   li {
     display: grid;
     grid-template-columns: 10rem 1fr;
     gap: 1rem;
     padding: 1rem 0;
-    border-bottom: 1px solid var(--callout-400);
-  }
-  li:last-child {
-    border-bottom: 0;
-  }
-  time {
-    color: var(--primary-700);
-    font-weight: 800;
+    border-bottom: 1px solid var(--primary-100);
   }
   span {
     display: grid;

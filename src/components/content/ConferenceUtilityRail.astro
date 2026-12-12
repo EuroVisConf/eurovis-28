@@ -3,8 +3,10 @@ import { conference } from '../../data/conference';
 import { assetPath, pathFor } from '../../lib/paths';
 import { conferenceDateLabel, formatConferenceDate } from '../../lib/dates';
 import type { HomeStatus } from '../../lib/home';
+import { resolveAuthorTemplate } from '../../lib/author-template';
 
 const { status } = Astro.props as { status: HomeStatus };
+const authorTemplate = resolveAuthorTemplate(conference.authorTemplate);
 ---
 
 <aside class="utility-rail" aria-label="Conference essentials">
@@ -32,10 +34,10 @@ const { status } = Astro.props as { status: HomeStatus };
     <a href={pathFor('/news/')}>Latest news</a>
     <a
       class="template-link bg-callout-400 text-primary-900"
-      href={assetPath('/assets/downloads/eurovis-template.zip')}
-      download
+      href={assetPath(authorTemplate.href)}
+      download={authorTemplate.available ? '' : undefined}
     >
-      Download website template (.zip)
+      {authorTemplate.label}
     </a>
   </nav>
 </aside>
@@ -43,6 +45,8 @@ const { status } = Astro.props as { status: HomeStatus };
 <style>
   .utility-rail {
     display: grid;
+    align-content: start;
+    align-self: start;
     border-top: 2px solid var(--primary-700);
   }
   .utility-rail > div {

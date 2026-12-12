@@ -38,3 +38,55 @@ describe('conference identity', () => {
     ).toEqual([]);
   });
 });
+
+describe('author LaTeX template', () => {
+  it('links the zip directly once it exists in public/assets', async () => {
+    const { resolveAuthorTemplate } =
+      await import('../../src/lib/author-template');
+    expect(conference.authorTemplate).toBe(
+      '/assets/downloads/eurovis28-latex-template.zip',
+    );
+    expect(
+      resolveAuthorTemplate(conference.authorTemplate, () => true),
+    ).toEqual({
+      available: true,
+      href: '/assets/downloads/eurovis28-latex-template.zip',
+      label: 'Download the LaTeX author template (.zip)',
+    });
+  });
+
+  it('falls back to the author guidelines section while the zip is missing', async () => {
+    const { resolveAuthorTemplate } =
+      await import('../../src/lib/author-template');
+    expect(
+      resolveAuthorTemplate(conference.authorTemplate, () => false),
+    ).toEqual({
+      available: false,
+      href: '/guidelines/authors/#latex-template',
+      label: 'LaTeX author template (coming soon)',
+    });
+  });
+});
+
+describe('community links', () => {
+  it('lists LinkedIn, Bluesky and GitHub profiles', () => {
+    expect(socialLinks(conference).map((link) => link.url)).toEqual([
+      'https://www.linkedin.com/company/eurovis-2026',
+      'https://bsky.app/profile/eurovisconf.bsky.social',
+      'https://github.com/EuroVisConf',
+    ]);
+  });
+
+  it('lists the Eurographics Association and Digital Library', () => {
+    expect(conference.relatedLinks).toEqual([
+      {
+        label: 'Eurographics Association',
+        url: 'https://www.eurographics.org',
+      },
+      {
+        label: 'Eurographics Digital Library (proceedings)',
+        url: 'https://diglib.eg.org',
+      },
+    ]);
+  });
+});

@@ -3,8 +3,10 @@ import { conference } from '../../data/conference';
 import { navigation } from '../../data/navigation';
 import { theme, resolveLogoView } from '../../data/theme';
 import { assetPath, pathFor } from '../../lib/paths';
+import { resolveAuthorTemplate } from '../../lib/author-template';
 
 const logo = resolveLogoView(theme.logo);
+const authorTemplate = resolveAuthorTemplate(conference.authorTemplate);
 ---
 
 <header class="site-header bg-paper">
@@ -63,9 +65,9 @@ const logo = resolveLogoView(theme.logo);
 
     <a
       class="template-download bg-callout-400 text-primary-900 border-primary-900"
-      href={assetPath('/assets/downloads/eurovis-template.zip')}
-      download
-      aria-label="Download website template (.zip)"
+      href={assetPath(authorTemplate.href)}
+      download={authorTemplate.available ? '' : undefined}
+      aria-label={authorTemplate.label}
     >
       <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
         <path d="M12 3v11m0 0 4-4m-4 4-4-4M5 17v3h14v-3" />
@@ -102,7 +104,7 @@ const logo = resolveLogoView(theme.logo);
   .site-header {
     position: relative;
     z-index: 20;
-    border-top: 0.35rem solid var(--primary-700);
+    border-top: 0.35rem solid var(--accent-700);
     border-bottom: 1px solid var(--primary-100);
   }
   .masthead {
@@ -199,7 +201,7 @@ const logo = resolveLogoView(theme.logo);
     text-decoration: none;
   }
   .nav-panel a:hover {
-    background: var(--primary-50);
+    background: var(--accent-100);
   }
   .nav-panel span {
     color: var(--primary-500);
@@ -268,6 +270,10 @@ const logo = resolveLogoView(theme.logo);
     .desktop-nav {
       display: none;
     }
+    .template-download {
+      min-height: 44px;
+      margin-left: auto;
+    }
     .mobile-nav {
       position: relative;
       display: block;
@@ -275,9 +281,16 @@ const logo = resolveLogoView(theme.logo);
     .mobile-nav > summary {
       position: relative;
       z-index: 92;
+      display: flex;
       min-width: 44px;
       min-height: 44px;
-      border: 1px solid var(--primary-100);
+      align-items: center;
+      justify-content: center;
+      padding-inline: 0.75rem;
+      border: 2px solid var(--primary-900);
+      box-shadow: 3px 3px 0 var(--primary-900);
+      font-size: 0.84rem;
+      font-weight: 800;
     }
     .mobile-nav[open] > summary {
       position: fixed;
@@ -407,6 +420,7 @@ const logo = resolveLogoView(theme.logo);
     }
     .mobile-nav > summary {
       padding: 0.55rem 0.45rem;
+      box-shadow: 2px 2px 0 var(--primary-900);
       font-size: 0.78rem;
     }
   }

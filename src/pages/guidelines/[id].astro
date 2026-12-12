@@ -1,6 +1,7 @@
 ---
 import { getCollection, render } from 'astro:content';
 import ContentLayout from '../../layouts/ContentLayout.astro';
+import AuthorTemplateCallout from '../../components/content/AuthorTemplateCallout.astro';
 import { visibleEntries } from '../../lib/queries';
 export async function getStaticPaths() {
   return visibleEntries(await getCollection('guidelines')).map((entry) => ({
@@ -32,6 +33,7 @@ const { Content, headings } = await render(entry);
       <strong>{entry.data.lastReviewed.toLocaleDateString('en-GB')}</strong>
     </p>
   </Fragment>
+  {entry.data.audience === 'authors' && <AuthorTemplateCallout />}
   <Content />
 </ContentLayout>
 <style>

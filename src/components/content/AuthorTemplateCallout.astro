@@ -1,0 +1,33 @@
+---
+import { conference } from '../../data/conference';
+import { resolveAuthorTemplate } from '../../lib/author-template';
+import { assetPath } from '../../lib/paths';
+const template = resolveAuthorTemplate(conference.authorTemplate);
+---
+
+<aside
+  class="author-template bg-callout-100 border-callout-700 text-primary-900"
+  aria-label="LaTeX author template"
+>
+  <strong>LaTeX author template</strong>
+  {template.available ? (
+    <a href={assetPath(template.href)} download>
+      {template.label}
+    </a>
+  ) : (
+    <span>
+      Coming soon. It will be linked here and from the Template button in the
+      header.
+    </span>
+  )}
+</aside>
+<style>
+  .author-template {
+    display: grid;
+    gap: 0.25rem;
+    margin-block: 1rem;
+    padding: 0.9rem 1rem;
+    border-left-width: 0.35rem;
+    border-left-style: solid;
+  }
+</style>

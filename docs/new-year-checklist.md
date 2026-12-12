@@ -15,8 +15,11 @@
 - Rebrand by changing the palette values in `src/data/theme.ts` (keep the token
   names; markup uses them), recheck contrast pairs listed in `design.md`, and
   run `npm run test:unit`.
-- Adapt the visual field to the host identity without adding factual labels or
-  decorative landmark clichés.
+- Supply a wide logo for the home page heading (`heroLogo` in
+  `src/data/theme.ts`); it sits on a light background.
+- Put the LaTeX author template at the `authorTemplate` path in
+  `src/data/conference.ts` (under `public/assets/downloads/`). Until it exists,
+  the header Template button links to the author guidelines instead.
 - Reset every retained policy file's owner and review date.
 - Create tracks and calls as `draft` or `scheduled`.
 - For every track, update `editionStatus` and `editionYear` together. Use

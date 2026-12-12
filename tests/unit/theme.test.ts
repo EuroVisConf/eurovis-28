@@ -78,3 +78,12 @@ describe('theme tokens', () => {
     });
   });
 });
+
+describe('hero logo', () => {
+  it('uses the extended EuroVis 2028 Paris logo with exact alt text', () => {
+    expect(theme.heroLogo).toEqual({
+      src: '/brand/eurovis28logo_extended.svg',
+      alt: 'EuroVis 2028 Paris',
+    });
+  });
+});

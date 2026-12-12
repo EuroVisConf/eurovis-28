@@ -31,6 +31,8 @@ export const paletteTokens = Object.keys(palette) as PaletteToken[];
 export interface ThemeConfig {
   palette: Record<PaletteToken, string>;
   logo: LogoConfig;
+  /** Wide logo shown as the home page heading (needs a light background). */
+  heroLogo: { src: string; alt: string };
 }
 
 export interface LogoConfig {
@@ -48,6 +50,10 @@ export const theme: ThemeConfig = {
     src: '/brand/eurovis28logo_mini.svg',
     alt: 'EuroVis 2028 Paris',
     placeholder: false,
+  },
+  heroLogo: {
+    src: '/brand/eurovis28logo_extended.svg',
+    alt: 'EuroVis 2028 Paris',
   },
 };
 

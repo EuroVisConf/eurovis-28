@@ -1,10 +1,12 @@
 ---
 import { conference, socialLinks } from '../../data/conference';
-import { pathFor } from '../../lib/paths';
+import { assetPath, pathFor } from '../../lib/paths';
 import { conferenceDateLabel } from '../../lib/dates';
 import ChickenRunner from '../easter-eggs/ChickenRunner.astro';
+import SocialIcon from '../content/SocialIcon.astro';
 const dateLabel = conferenceDateLabel(conference);
 const socials = socialLinks(conference);
+const related = conference.relatedLinks;
 ---
 
 <footer class="site-footer bg-primary-50 text-primary-900">
@@ -36,15 +38,34 @@ const socials = socialLinks(conference);
         <ul class="socials" aria-label="Follow EuroVis">
           {socials.map((link) => (
             <li>
-              <a href={link.url} aria-label={link.label} rel="me noopener">
-                {link.name}
+              <a
+                class="text-primary-700"
+                href={link.url}
+                aria-label={link.label}
+                title={link.name}
+                rel="me noopener"
+              >
+                <SocialIcon network={link.network} />
               </a>
+            </li>
+          ))}
+        </ul>
+      )}
+      {related.length > 0 && (
+        <ul class="related" aria-label="Eurographics">
+          {related.map((link) => (
+            <li>
+              <a href={link.url}>{link.label}</a>
             </li>
           ))}
         </ul>
       )}
       <p>
         <a href={conference.issueUrl}>Report a website issue</a>
+        <br />
+        <a href={assetPath('/assets/downloads/eurovis-template.zip')} download>
+          Download website source (.zip)
+        </a>
       </p>
       <button
         class="plot-mark text-accent-700"
@@ -108,7 +129,7 @@ const socials = socialLinks(conference);
     display: flex;
     flex-wrap: wrap;
     justify-content: flex-end;
-    gap: 0.35rem 1rem;
+    gap: 0.25rem;
     margin: 0;
     padding: 0;
     font-size: 0.85rem;
@@ -116,8 +137,22 @@ const socials = socialLinks(conference);
     list-style: none;
   }
   .socials a {
-    display: inline-block;
-    padding-block: 0.6rem;
+    display: inline-grid;
+    min-width: 44px;
+    min-height: 44px;
+    place-items: center;
+  }
+  .site-footer .socials a:hover {
+    color: var(--accent-700);
+  }
+  .related {
+    margin: 0.2rem 0 0.4rem;
+    padding: 0;
+    font-size: 0.8rem;
+    list-style: none;
+  }
+  .related li + li {
+    margin-top: 0.3rem;
   }
   .plot-mark {
     min-width: 44px;

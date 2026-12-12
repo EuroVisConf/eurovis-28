@@ -3,6 +3,7 @@ import { getCollection, render } from 'astro:content';
 import ContentLayout from '../../layouts/ContentLayout.astro';
 import DeadlineList from '../../components/content/DeadlineList.astro';
 import EditionStatusPill from '../../components/content/EditionStatusPill.astro';
+import AuthorTemplateCallout from '../../components/content/AuthorTemplateCallout.astro';
 import { visibleEntries } from '../../lib/queries';
 import { pathFor } from '../../lib/paths';
 export async function getStaticPaths() {
@@ -48,6 +49,7 @@ const { Content } = await render(entry);
     <p>
       <a href={pathFor(`/tracks/${entry.data.track}/`)}>About this track</a>
     </p>
+    <AuthorTemplateCallout />
   </Fragment>
   <Content />
   <h2>Important dates</h2>

@@ -87,3 +87,11 @@ select {
 .bg-primary-700 :focus-visible {
   outline-color: var(--accent-400);
 }
+/* Deadline date chip: pair with bg-callout-400 text-primary-900 (sand marks deadlines). */
+.date-chip {
+  justify-self: start;
+  align-self: start;
+  padding: 0.15rem 0.5rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
