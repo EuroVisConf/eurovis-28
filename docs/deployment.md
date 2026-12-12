@@ -1,12 +1,13 @@
 # Deployment
 
-## Dependency lockfile before the first public deploy
+How the workflows run is described in [ci-cd.md](ci-cd.md). This page covers the
+one-time setup of GitHub Pages and a custom domain.
 
-This sandbox could not reach the npm registry, so it could not produce a
-trustworthy `package-lock.json`. From a network-enabled checkout, run
-`npm install`, commit the generated lockfile, change the CI install step to
-`npm ci`, and then enable branch protection. Until then CI deliberately uses
-`npm install`; it is functional but not reproducible byte-for-byte.
+## Dependency lockfile
+
+`package-lock.json` is committed. The link-check workflow already installs with
+`npm ci`; the validate workflow still uses `npm install`. Switching it to
+`npm ci` makes CI reproducible byte-for-byte.
 
 ## GitHub Pages at the repository URL
 
@@ -18,7 +19,8 @@ BASE_PATH=/<repository>/
 ```
 
 Choose GitHub Actions as the Pages source. The deploy workflow publishes
-protected `main`; pull requests only validate and build artifacts.
+protected `main` on every push and once a day; pull requests only validate and
+build artifacts.
 
 ## Custom domain
 

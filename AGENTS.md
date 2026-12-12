@@ -1,6 +1,6 @@
 # Instructions for coding agents
 
-Read `design.md` and the active implementation plan before changing
+Read `docs/design-2028.md` and `docs/website-structure.md` before changing
 architecture. This is a yearly conference template: optimize for safe volunteer
 maintenance and clear public information, not clever abstractions.
 
@@ -14,7 +14,7 @@ maintenance and clear public information, not clever abstractions.
 - Navigation: `src/data/navigation.ts`
 - Content: Markdown under `src/content/`
 - Content contracts: `src/content.config.ts`
-- Product intent: `design.md`
+- Product intent: `docs/design-2028.md`; documentation index: `docs/README.md`
 - Yearly handover for chairs: `docs/yearly-update-guide.md` (keep it in step
   with configuration, palette and content-contract changes)
 
