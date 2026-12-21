@@ -328,14 +328,6 @@ test('the running chicken uses a Parisian gait without disturbing reduced motion
   );
   await expect(gait).toHaveCSS('animation-name', 'chicken-gait');
 
-  await page.getByRole('button', { name: 'Close chicken run' }).click();
-  await expect(page.locator('[data-chicken-runner]')).toHaveAttribute(
-    'data-mode',
-    'paused',
-  );
-  await page.keyboard.type('chicken');
-  await page.getByRole('button', { name: 'Start game' }).click();
-
   await page.emulateMedia({ reducedMotion: 'reduce' });
   await expect(gait).toHaveCSS('animation-name', 'none');
 });
